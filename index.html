@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261215.152205">
+<meta name="versao" content="20261215.153114">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes de um apartamento em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -97,7 +97,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 </style>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menu">
-  <div class="top"><img src="img/logo-sm.webp" alt="Tapajós Stay" style="width:132px;height:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))"><button class="xbtn" id="closeMenu" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="top"><div class="logo" data-logo></div><button class="xbtn" id="closeMenu" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
   <nav id="dnav"></nav>
   <hr>
   <div class="dcard" id="dwifi"></div>
@@ -134,13 +134,22 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 </style>
 <!-- logo -->
 <template id="tplLogo">
-<img class="logoimg" src="img/logo.webp" alt="Tapajós Stay" width="969" height="572" decoding="async">
+<div class="brand" role="img" aria-label="Tapajós Stay"><img class="brand-sym" src="img/logo-simbolo.webp" alt="" width="654" height="294" decoding="async"><div class="brand-t" aria-hidden="true">TAPAJÓS</div><div class="brand-s" aria-hidden="true"><i></i><span>STAY</span><i></i></div></div>
 </template>
 <style>
+@font-face{font-family:"Cinzel Logo";font-weight:700;font-display:block;src:url(fonts/cinzel-700.woff2) format("woff2")}
+@font-face{font-family:"Cinzel Logo";font-weight:900;font-display:block;src:url(fonts/cinzel-900.woff2) format("woff2")}
+.brand{container-type:inline-size;width:min(50%,245px);margin:0 auto;position:relative;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.55)) drop-shadow(0 9px 16px rgba(0,0,0,.32))}
+.brand-sym{display:block;width:68cqw;height:auto;margin:0 auto -4.2cqw}
+.brand-t{font:700 22.4cqw/1.12 "Cinzel Logo",Cinzel,serif;text-align:center;white-space:nowrap;letter-spacing:0;background:linear-gradient(180deg,#fffdf2 8%,#fbf1d6 42%,#efdcaa 72%,#d5b46e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-s{display:flex;align-items:center;justify-content:center;gap:5.5cqw;margin-top:-1.8cqw}
+.brand-s span{font:900 12cqw/1 "Cinzel Logo",Cinzel,serif;letter-spacing:.27em;margin-right:-.27em;background:linear-gradient(180deg,#ffe066 0%,#f5bd1f 38%,#dc9a0c 70%,#a96a02 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-s i{flex:0 0 19.5cqw;height:1.4cqw;border-radius:2cqw;background:linear-gradient(180deg,#ffe37a,#f0b21f 50%,#b07806)}
+.splash .brand{width:min(70vw,330px)}
+.splash .brand{opacity:0;animation:logoIn 1.3s .15s var(--ease) forwards}
+.drawer .brand{width:128px;margin:0}
 .logoimg{display:block;margin:0 auto;width:46%;max-width:236px;height:auto;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.5)) drop-shadow(0 8px 16px rgba(0,0,0,.35))}
 .splash .logo{position:relative;width:min(72vw,340px)}
-.splash .logoimg{width:100%;max-width:none;opacity:0;animation:logoIn 1.3s .15s var(--ease) forwards}
-.splash .logo::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%) -150% 0/250% 100% no-repeat;-webkit-mask:url(img/logo.webp) center/100% 100% no-repeat;mask:url(img/logo.webp) center/100% 100% no-repeat;animation:logoShine 1.4s 1.1s ease-in-out forwards;opacity:.9}
 @keyframes logoIn{from{opacity:0;transform:scale(.86);filter:blur(8px) drop-shadow(0 8px 16px rgba(0,0,0,.35))}to{opacity:1;transform:none;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.5)) drop-shadow(0 8px 16px rgba(0,0,0,.35))}}
 @keyframes logoShine{to{background-position:150% 0}}
 .wordmark{font:800 clamp(44px,13.5vw,62px)/.9 Cinzel,serif;letter-spacing:.02em;margin-top:-30px;background:linear-gradient(180deg,#fffaf0 0%,#f8ecc8 55%,#d9b25a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(90,60,10,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.35));position:relative}
