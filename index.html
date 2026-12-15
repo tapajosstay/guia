@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261215.145016">
+<meta name="versao" content="20261215.145728">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes de um apartamento em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -114,7 +114,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 @keyframes vin{from{opacity:0;transform:translateX(40px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes vback{from{opacity:0;transform:translateX(-40px) scale(.98)}to{opacity:1;transform:none}}
 #home{background:var(--cream)}
-.hhead{position:relative;z-index:3;background:radial-gradient(ellipse 80% 45% at 50% 0%,rgba(30,110,64,.55),transparent 100%),linear-gradient(180deg,#0a3420 0%,#0c3a23 34%,rgba(12,60,40,.9) 52%,rgba(13,66,62,.62) 70%,rgba(16,78,100,.25) 88%,rgba(16,78,100,0) 100%);padding:calc(env(safe-area-inset-top) + 18px) 18px 10px;text-align:center}
+.hhead{position:relative;z-index:3;background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(30,110,64,.4),rgba(30,110,64,0) 100%),linear-gradient(180deg,#0a3420 0%,#0c3a23 34%,rgba(12,60,40,.9) 52%,rgba(13,66,62,.62) 70%,rgba(16,78,100,.25) 88%,rgba(16,78,100,0) 100%);padding:calc(env(safe-area-inset-top) + 18px) 18px 10px;text-align:center}
 .topbar{position:absolute;inset:calc(env(safe-area-inset-top) + 16px) 16px auto 16px;display:flex;justify-content:space-between;align-items:flex-start;z-index:5}
 .burger{width:48px;height:48px;display:grid;place-items:center;color:var(--gold2)}
 .burger span{display:block;width:30px;height:3px;border-radius:3px;background:var(--goldg);background-size:200% 100%;margin:3px 0;transition:.3s var(--ease);animation:sheen 5s linear infinite}
@@ -148,7 +148,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .wordmark{font:800 clamp(44px,13.5vw,62px)/.9 Cinzel,serif;letter-spacing:.02em;margin-top:-30px;background:linear-gradient(180deg,#fffaf0 0%,#f8ecc8 55%,#d9b25a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(90,60,10,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.35));position:relative}
 .stay{display:flex;align-items:center;justify-content:center;gap:14px;font:700 clamp(26px,8vw,36px)/1 Cinzel,serif;letter-spacing:.32em;padding-left:.32em;background:var(--goldg);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite;margin-top:4px}
 .stay i{display:block;height:4px;width:clamp(40px,14vw,72px);border-radius:3px;background:var(--goldg);background-size:200% 100%;animation:sheen 6s linear infinite}
-.hero{position:relative;height:clamp(370px,94vw,470px);margin-top:-150px;overflow:hidden;z-index:1;background:linear-gradient(180deg,#174f86 0%,#2f74bb 45%,#4f8fd4 100%)}
+.hero{position:relative;height:clamp(370px,94vw,470px);margin-top:-150px;overflow:hidden;z-index:1;background:linear-gradient(180deg,#174f86 0%,#2f74bb 45%,#4f8fd4 100%);-webkit-mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 40px,#000 120px);mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 40px,#000 120px)}
 .hero .ph{position:absolute;inset:clamp(48px,16vw,78px) -3% 0;background:url(img/hero.webp) center 0%/cover,url(img/hero.jpg) center 0%/cover;-webkit-mask:linear-gradient(180deg,transparent 0,#000 46px);mask:linear-gradient(180deg,transparent 0,#000 46px);animation:kb 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-3%,2%)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,58,35,.95) 0%,rgba(13,66,62,.55) 18%,rgba(16,78,100,.15) 32%,transparent 42%)}
@@ -157,7 +157,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 @keyframes glare{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}}
 .panel{position:relative;z-index:3;margin-top:-58px;background:var(--cream);padding:6px 18px 0}
 .panel .curve{position:absolute;left:0;right:0;top:-52px;height:74px;width:100%;pointer-events:none;filter:drop-shadow(0 -2px 3px rgba(0,0,0,.18))}
-.panel .pleaf{position:absolute;right:-18px;top:-74px;width:min(60%,300px);height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transform-origin:100% 60%;animation:sway 7s ease-in-out -1s infinite;pointer-events:none}
+.panel .pleaf{position:absolute;right:-14px;top:-58px;width:min(43%,210px);height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transform-origin:100% 60%;animation:sway 7s ease-in-out -1s infinite;pointer-events:none}
 .lf{position:absolute;z-index:2;pointer-events:none;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
 .lf-l{left:-26px;top:-34px;width:min(31%,150px);transform:rotate(-8deg);transform-origin:0 0;animation:sway 7s ease-in-out infinite}
 .lf-r{right:-10px;top:clamp(74px,20vw,100px);width:min(17%,82px);transform-origin:100% 0;animation:sway 6s ease-in-out -2s infinite}
