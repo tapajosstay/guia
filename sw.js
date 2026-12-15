@@ -1,6 +1,6 @@
 // Tapajós Stay — service worker (funciona offline)
-const CACHE='tapajos-stay-v5';
-const ASSETS=['./','./index.html','./manifest.json','./img/hero.webp','./img/rio.jpg','./img/rodape.jpg','./img/folhas-esq.png','./img/folhas-dir.png','./img/folha-praia.png','./img/costela.png','./img/heliconia.png','./img/icon-192.png','./img/icon-512.png','./img/icon-maskable.png','./img/apple-touch-icon.png'];
+const CACHE='tapajos-stay-v6';
+const ASSETS=['./','./index.html','./manifest.json','./img/hero.webp','./img/rio.jpg','./img/rodape.jpg','./img/folhas-esq.webp','./img/folhas-dir.webp','./img/folha-praia.webp','./img/costela.webp','./img/heliconia.webp','./img/icon-192.png','./img/icon-512.png','./img/icon-maskable.png','./img/apple-touch-icon.png'];
 // guarda cada arquivo separado: se um faltar, os outros continuam funcionando offline
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(a=>c.add(a).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});

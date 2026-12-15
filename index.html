@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261215.143853">
+<meta name="versao" content="20261215.145016">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes de um apartamento em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -157,10 +157,10 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 @keyframes glare{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}}
 .panel{position:relative;z-index:3;margin-top:-58px;background:var(--cream);padding:6px 18px 0}
 .panel .curve{position:absolute;left:0;right:0;top:-52px;height:74px;width:100%;pointer-events:none;filter:drop-shadow(0 -2px 3px rgba(0,0,0,.18))}
-.panel .pleaf{position:absolute;right:-6px;top:-118px;width:min(58%,290px);height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transform-origin:100% 60%;animation:sway 7s ease-in-out -1s infinite;pointer-events:none}
+.panel .pleaf{position:absolute;right:-18px;top:-74px;width:min(60%,300px);height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transform-origin:100% 60%;animation:sway 7s ease-in-out -1s infinite;pointer-events:none}
 .lf{position:absolute;z-index:2;pointer-events:none;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
-.lf-l{left:0;top:0;width:min(46%,230px);transform-origin:0 0;animation:sway 7s ease-in-out infinite}
-.lf-r{right:0;top:clamp(64px,17vw,92px);width:min(20%,96px);transform-origin:100% 0;animation:sway 6s ease-in-out -2s infinite}
+.lf-l{left:-26px;top:-34px;width:min(31%,150px);transform:rotate(-8deg);transform-origin:0 0;animation:sway 7s ease-in-out infinite}
+.lf-r{right:-10px;top:clamp(74px,20vw,100px);width:min(17%,82px);transform-origin:100% 0;animation:sway 6s ease-in-out -2s infinite}
 .welcome{text-align:center;position:relative}
 .welcome h1{margin:0;font:700 clamp(22px,7vw,34px)/1.1 Lora,serif;color:var(--g8);letter-spacing:.01em;white-space:nowrap}
 .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 6px;color:var(--g6)}
@@ -188,8 +188,8 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
 .hfoot{position:relative;height:clamp(170px,46vw,215px);margin:6px -18px 0;overflow:hidden}
 .hfoot .river{position:absolute;left:0;right:0;bottom:30px;height:78%;background:center 62%/cover no-repeat;-webkit-mask:linear-gradient(180deg,transparent 0%,#000 45%);mask:linear-gradient(180deg,transparent 0%,#000 45%)}
 .hfoot .haze{position:absolute;left:0;right:0;bottom:30px;height:78%;background:linear-gradient(180deg,var(--cream) 0%,rgba(248,241,222,.55) 45%,rgba(240,215,160,.25) 100%);mix-blend-mode:normal;pointer-events:none}
-.hfoot .costela{position:absolute;left:-8px;bottom:-6px;width:min(46%,215px);height:auto;transform-origin:0 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));z-index:2}
-.hfoot .helic{position:absolute;right:-4px;bottom:-4px;width:min(42%,200px);height:auto;transform-origin:100% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));z-index:2}
+.hfoot .costela{position:absolute;left:-22px;bottom:-26px;width:min(46%,210px);height:auto;transform-origin:0 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));z-index:2}
+.hfoot .helic{position:absolute;right:-14px;bottom:-30px;width:min(33%,150px);height:auto;transform-origin:100% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));z-index:2}
 .hfoot .wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:1;filter:drop-shadow(0 -2px 3px rgba(0,0,0,.15))}
 .hfoot .m{position:absolute;left:-30px;bottom:-30px;width:150px;height:150px;transform:rotate(18deg)}
 .hfoot .h{position:absolute;right:20px;bottom:24px;width:70px;height:84px;transform:rotate(-12deg)}
@@ -199,8 +199,8 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
 </style>
 <section class="view" id="home">
   <header class="hhead">
-    <img class="lf lf-l" src="img/folhas-esq.png" alt="" aria-hidden="true">
-    <img class="lf lf-r" src="img/folhas-dir.png" alt="" aria-hidden="true">
+    <img class="lf lf-l" src="img/folhas-esq.webp" alt="" aria-hidden="true">
+    <img class="lf lf-r" src="img/folhas-dir.webp" alt="" aria-hidden="true">
     <div class="topbar">
       <button class="burger" id="openMenu" aria-label="Menu"><span></span><span></span><span></span></button>
       <div class="lang" data-lang><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button></div>
@@ -210,7 +210,7 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
   <div class="hero"><div class="ph" id="heroPh"></div><canvas id="fire"></canvas><div class="glare"></div></div>
   <div class="panel">
     <svg class="curve" viewBox="0 0 500 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C130 40 250 30 350 22S470 6 500 2V70H0Z" fill="#f8f1de"/><path d="M0 52C130 40 250 30 350 22S470 6 500 2" stroke="rgba(70,45,5,.35)" stroke-width="9" fill="none" transform="translate(0 2.5)"/><path d="M0 52C130 40 250 30 350 22S470 6 500 2" stroke="url(#gMetal)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 52C130 40 250 30 350 22S470 6 500 2" stroke="#fff6d2" stroke-opacity=".85" stroke-width="1.3" fill="none" transform="translate(0 -1.8)"/><path d="M0 62C130 50 250 40 350 32S470 16 500 12" stroke="#c9a04a" stroke-opacity=".55" stroke-width="1.4" fill="none"/></svg>
-    <img class="pleaf" src="img/folha-praia.png" alt="" aria-hidden="true">
+    <img class="pleaf" src="img/folha-praia.webp" alt="" aria-hidden="true">
     <div class="welcome">
       <h1>BEM-VINDO / WELCOME</h1>
       <div class="orn"><i></i><svg width="34" height="16" viewBox="0 0 34 16"><defs><linearGradient id="orG" x1="0" x2="1"><stop offset="0" stop-color="#1d6b33"/><stop offset=".6" stop-color="#3f9a3c"/><stop offset="1" stop-color="#7cc24e"/></linearGradient></defs><path d="M17 15C12 5 5 2 0 3c2.5 7 9.5 12 17 12Z" fill="url(#orG)"/><path d="M17 15c5-10 12-13 17-12-2.5 7-9.5 12-17 12Z" fill="url(#orG)"/><path d="M17 15C12 9 7 6 2 4M17 15c5-6 10-9 15-11" stroke="#c8ec9a" stroke-width=".7" fill="none" opacity=".8"/></svg><i></i></div>
@@ -222,9 +222,9 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
     <div class="hfoot">
       <div class="river" id="rodPh" data-src="img/rodape.jpg"></div><div class="haze"></div>
       <svg class="wave" viewBox="0 0 500 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C70 12 120 22 180 44S300 72 360 60 460 22 500 18V90H0Z" fill="#0c3a23"/><path d="M0 14C70 12 120 22 180 44S300 72 360 60 460 22 500 18" stroke="rgba(70,45,5,.35)" stroke-width="9" fill="none" transform="translate(0 2.5)"/><path d="M0 14C70 12 120 22 180 44S300 72 360 60 460 22 500 18" stroke="url(#gMetal)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 14C70 12 120 22 180 44S300 72 360 60 460 22 500 18" stroke="#fff6d2" stroke-opacity=".85" stroke-width="1.3" fill="none" transform="translate(0 -1.8)"/></svg>
-      <img class="costela sway" src="img/costela.png" alt="" aria-hidden="true">
+      <img class="costela sway" src="img/costela.webp" alt="" aria-hidden="true">
 
-      <img class="helic sway2" src="img/heliconia.png" alt="" aria-hidden="true">
+      <img class="helic sway2" src="img/heliconia.webp" alt="" aria-hidden="true">
       <div class="cr">Santarém · Pará · Amazônia</div>
     </div>
   </div>
