@@ -1,12 +1,17 @@
 // Tapajós Stay — service worker (funciona offline)
-const CACHE='tapajos-stay-v1';
+const CACHE='tapajos-stay-v3';
 const ASSETS=['./','./index.html','./manifest.json','./img/hero.jpg','./img/rio.jpg','./img/icon-192.png','./img/icon-512.png','./img/icon-maskable.png','./img/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET')return;
-  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{
-    if(res.ok&&(e.request.url.startsWith(self.location.origin)||e.request.url.includes('fonts.g'))){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp))}
-    return res;
-  }).catch(()=>caches.match('./index.html'))));
+  const r=e.request,u=new URL(r.url);
+  if(r.method!=='GET')return;
+  const same=u.origin===self.location.origin,font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+  if(!same&&!font)return; // Firebase e demais serviços passam direto
+  // página: rede primeiro (pega atualizações), cache se estiver offline
+  if(r.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname.endsWith('/')||u.pathname.endsWith('firebase-config.js')){
+    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res})));
 });
