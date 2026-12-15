@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="versao" content="20261215.131519">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes de um apartamento em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa turístico, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -116,10 +117,10 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .burger{width:48px;height:48px;display:grid;place-items:center;color:var(--gold2)}
 .burger span{display:block;width:30px;height:3px;border-radius:3px;background:var(--goldg);background-size:200% 100%;margin:3px 0;transition:.3s var(--ease);animation:sheen 5s linear infinite}
 .burger:hover span:nth-child(2){width:22px}
-.lang{display:flex;align-items:center;height:44px;border:1.5px solid var(--gold);border-radius:999px;padding:3px;position:relative;font:600 15px Lora,serif;color:var(--cream);background:rgba(7,42,24,.4);backdrop-filter:blur(6px)}
-.lang button{position:relative;z-index:1;width:46px;height:36px;border-radius:999px;transition:color .3s}
-.lang::before{content:"";position:absolute;top:3px;left:3px;width:46px;height:36px;border-radius:999px;background:var(--goldg);transition:transform .45s var(--ease)}
-.lang.en::before{transform:translateX(46px)}
+.lang{--w:46px;--h:36px;display:flex;align-items:center;box-sizing:content-box;height:var(--h);border:1.5px solid var(--gold);border-radius:999px;padding:3px;position:relative;font:600 15px Lora,serif;color:var(--cream);background:rgba(7,42,24,.4);backdrop-filter:blur(6px)}
+.lang button{position:relative;z-index:1;width:var(--w);height:var(--h);padding:0;line-height:var(--h);border-radius:999px;transition:color .3s}
+.lang::before{content:"";position:absolute;top:3px;left:3px;width:var(--w);height:var(--h);border-radius:999px;background:var(--goldg);transition:transform .45s var(--ease)}
+.lang.en::before{transform:translateX(var(--w))}
 .lang button[aria-pressed=true]{color:#20180a}
 .lang .sep{width:1px;height:16px;background:var(--gold);opacity:.6;position:absolute;left:50%}
 .hhead .logo{margin:6px auto 0;position:relative;z-index:4}
@@ -228,7 +229,7 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
 .phead .back{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--gold2)}
 .phead .back:hover{background:rgba(255,255,255,.08)}
 .phead h2{flex:1;margin:0;font:700 18px/1.2 Cinzel,serif;letter-spacing:.04em;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.phead .lang{height:40px;transform:scale(.88);transform-origin:right}
+.phead .lang{--w:40px;--h:32px;font-size:14px;flex:none}
 .pband{position:relative;overflow:hidden;padding:30px 22px 58px;color:var(--cream);background:radial-gradient(120% 100% at 80% 0%,#1d6b40,var(--g8) 55%,var(--g9))}
 .pband .big{width:66px;height:66px;display:grid;place-items:center;border-radius:20px;border:1.5px solid var(--gold);color:var(--gold2);background:rgba(255,255,255,.05);margin-bottom:14px;animation:pop .7s var(--ease) both}
 .pband .big svg{width:38px;height:38px}
@@ -389,8 +390,12 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .sheet h4{margin:0 0 10px;font:700 22px Lora,serif;color:var(--g8)}
 .sheet ol{margin:0 0 16px;padding-left:22px;display:grid;gap:8px}
 .grab{width:44px;height:5px;border-radius:3px;background:#d8cfb6;margin:-8px auto 16px}
+.novav{position:absolute;z-index:75;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;border-radius:999px;background:var(--g9);border:1px solid var(--gold);color:var(--cream);font:500 14px Outfit,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.4);white-space:nowrap;animation:rise .5s var(--ease)}
+.novav[hidden]{display:none}
+.novav button{min-height:38px;padding:0 16px;border-radius:999px;background:var(--goldg);color:#20180a;font:600 14px Outfit,sans-serif}
 </style>
 <div class="toast" id="toast"></div>
+<div class="novav" id="novaV" role="status" hidden><span id="novaVTxt">Nova versão disponível</span><button id="novaVBtn">Atualizar</button></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
 </div><!-- /app -->
@@ -685,12 +690,13 @@ async function show(id,dir){
  if(cur==='admin'&&id!=='admin'&&dirty&&!(await ask('Há alterações não salvas. Sair do painel e descartá-las?','Descartar'))){try{history.replaceState(null,'','#admin')}catch(_){}return}
  if(id==='admin'){if(!store.user){openLogin();if(cur!=='admin')try{history.replaceState(null,'',cur?'#'+cur:location.pathname)}catch(_){}return}if(cur!=='admin'){draft=clone(DATA);setDirty(false)}renderAdmin();showView($('#admin'),dir);$('#admin').scrollTop=0;cur='admin';mark();return}
  const s=S.find(x=>x.id===id);
- if(!s){showView($('#home'),'back');cur='';mark();return}
+ if(!s){showView($('#home'),'back');cur='';mark();setTimeout(()=>{conferirVersao(false);conferirConteudo(false)},400);return}
  const page=$('#page');
  page.innerHTML=`<header class="phead"><button class="back" data-go="" aria-label="${L(T.back)}">${I('back')}</button><h2>${L(s.t)}</h2>${langSw()}</header>${band(s.ic,L(s.t),L(s.s))}<div class="pbody">${R[id]()}</div>`;
  showView(page,dir);page.scrollTop=0;cur=id;
  if(id==='mapa')pinSel(0);if(id==='comer')food('all');
  hydrate(page);reveal();mark();
+ setTimeout(()=>{conferirVersao(false);conferirConteudo(false)},400);
 }
 function mark(){document.querySelectorAll('#dnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===cur))}
 function pinSel(i){
@@ -794,6 +800,7 @@ const TAB={
  contato:()=>box('chat','Contato do anfitrião','Usado em Fale conosco e nos botões de reserva.',fld('WhatsApp','contato.whatsapp',{num:1,ph:'5593999999999',help:'Somente números, com 55 e DDD.'})+`<div class="row2">${fld('Telefone exibido','contato.phone')}${fld('E-mail','contato.email',{type:'email'})}</div>`+fld('Mensagem','contato.texto',{bi:1,area:1,rows:2}))
   +box('alert','Telefones de emergência','',list('emergencias','Adicionar telefone',it=>`${it.num} — ${PT(it.l)}`,k=>`<div class="row2">${fld('Número',k+'.num',{num:1})}${fld('Nome (PT)',k+'.l.pt')}</div>`+fld('Nome (EN)',k+'.l.en'))),
  backup:()=>`<div class="mode ${store.mode==='firebase'?'fb':'demo'}">${I(store.mode==='firebase'?'cloud':'alert')}<div>${store.mode==='firebase'?`<b>Conectado ao Firebase.</b> As alterações salvas aparecem para todos os hóspedes.<br>Logado como ${esc(store.user?.email||'')}`:`<b>Modo demonstração.</b> As alterações ficam salvas só neste navegador. Para que todos os hóspedes vejam, configure o Firebase (veja o README.md).${store.err?'<br>Erro: '+esc(store.err):''}`}</div></div>`
+  +box('dl','Versão do app',`Versão em uso: <b>${esc(versaoLegivel(VERSAO))}</b>. Os hóspedes recebem as versões novas automaticamente.`,`<button class="act" id="atuAgora" style="width:100%">${I('dl')}Buscar atualização agora</button>`)
   +box('save','Cópia de segurança','Baixe ou copie todo o conteúdo do site. As fotos enviadas ficam no banco e não entram na cópia.',`<div class="btn2"><button class="act" id="bkCopy">${I('copy')}Copiar</button><button class="act" id="bkDl">${I('dl')}Baixar .json</button></div>`)
   +box('upload','Restaurar','Cole uma cópia salva ou escolha o arquivo .json.',`<textarea id="bkTxt" rows="4" placeholder='{"wifi": …}'></textarea><div class="btn2" style="margin-top:10px"><label class="act" style="cursor:pointer">${I('upload')}Arquivo<input type="file" accept=".json,application/json" id="bkFile" hidden></label><button class="act gold" id="bkApply">Aplicar</button></div>`)
   +box('alert','Restaurar o conteúdo original','Volta todos os textos para o modelo inicial (só depois de salvar).',`<button class="act danger" id="bkReset" style="width:100%">Restaurar conteúdo original</button>`)
@@ -844,6 +851,7 @@ async function adminClick(e){
  const svg=t.closest('#mapEdit svg');
  if(svg){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());const x=Math.round(Math.max(8,Math.min(352,q.x))),y=Math.round(Math.max(8,Math.min(422,q.y)));
   const base=mapSel?`lugares.${mapSel-1}`:'endereco';setP(draft,base+'.x',x);setP(draft,base+'.y',y);setDirty(true);rerenderTab();return true}
+ if(t.closest('#atuAgora')){if(dirty&&!(await ask('Há alterações não salvas. Atualizar mesmo assim?','Atualizar')))return true;dirty=false;recarregar('');return true}
  if(t.closest('#bkCopy')){copy(JSON.stringify(draft,null,1));return true}
  if(t.closest('#bkDl')){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draft,null,1)],{type:'application/json'}));a.download='tapajos-stay-backup.json';document.body.appendChild(a);a.click();a.remove()}catch(_){toast('Use o botão Copiar')}return true}
  if(t.closest('#bkApply')){try{const d=JSON.parse($('#bkTxt').value);if(!d||typeof d!=='object'||!d.wifi)throw 0;draft=norm(d);setDirty(true);toast('Cópia carregada — clique em Salvar');rerenderTab()}catch(_){toast('Conteúdo inválido')}return true}
@@ -906,6 +914,61 @@ for(let i=0;i<26;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*1
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tick(t){cx.clearRect(0,0,W,H);for(const p of pts){p.y-=p.s;p.x+=Math.sin(t/2000+p.p)*.0004;if(p.y<0){p.y=1;p.x=Math.random()}const a=.35+.45*Math.sin(t/600+p.p);cx.beginPath();cx.fillStyle=`rgba(255,226,140,${a})`;cx.shadowColor='rgba(255,210,110,.9)';cx.shadowBlur=8;cx.arc(p.x*W,p.y*H,p.r,0,6.28);cx.fill()}if(!still&&!$('#home').classList.contains('hide'))requestAnimationFrame(tick);else setTimeout(()=>requestAnimationFrame(tick),400)}
 requestAnimationFrame(tick);
+
+/* =====================================================
+   ATUALIZAÇÃO AUTOMÁTICA (igual à Corrida do Rolo)
+   - o index.html tem um carimbo <meta name="versao">; a cada publicação ele muda
+   - o app confere o carimbo publicado e recarrega sozinho quando o hóspede não está mexendo em nada
+   - o conteúdo do painel (Firebase) também é conferido de tempos em tempos
+   ===================================================== */
+const VERSAO=(document.querySelector('meta[name="versao"]')||{}).content||'';
+let versaoNova='',versaoEm=0,conteudoEm=Date.now();
+async function versaoPublicada(){
+ const r=await fetch(location.pathname+'?nv='+Date.now(),{cache:'no-store'});if(!r.ok)return '';
+ let txt='';
+ if(r.body&&r.body.getReader){const rd=r.body.getReader(),dec=new TextDecoder();while(txt.length<1500){const {done,value}=await rd.read();if(done)break;txt+=dec.decode(value,{stream:true})}try{rd.cancel()}catch(_){}}
+ else txt=(await r.text()).slice(0,1500);
+ const m=txt.match(/<meta name="versao" content="([0-9.]+)"/);return m?m[1]:'';
+}
+const versaoLegivel=v=>{const m=/^(\d{4})(\d{2})(\d{2})\.(\d{2})(\d{2})/.exec(v||'');if(!m)return v||'';const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])),z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`};
+function ocupado(){
+ const a=document.activeElement,dig=!!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+ const fb=$('#fb');
+ return dig||cur==='admin'||dirty||$('#modal').classList.contains('on')||app.classList.contains('menu-open')||!!(fb&&fb.value)||!!($('#rate')&&$('#rate').dataset.v);
+}
+function recarregar(v){
+ LS.set('ts-versao',JSON.stringify({v:v||'',em:Date.now()}));
+ const u=new URL(location.href);u.searchParams.set('v',(v||String(Date.now())).replace(/\D/g,''));
+ setTimeout(()=>location.replace(u.toString()),300);
+}
+function aplicarVersao(manual){
+ if(!versaoNova)return;
+ let t=null;try{t=JSON.parse(LS.get('ts-versao')||'null')}catch(_){}
+ if(!manual&&t&&t.v===versaoNova&&Date.now()-t.em<15*60000){$('#novaV').hidden=false;return} // servidor ainda entregou a antiga: não fica em círculo
+ recarregar(versaoNova);
+}
+async function conferirVersao(forcar){
+ if(!VERSAO||location.protocol==='file:'||!/^https?:/.test(location.protocol))return;
+ if(forcar||Date.now()-versaoEm>=120000){versaoEm=Date.now();try{const v=await versaoPublicada();if(v&&v>VERSAO)versaoNova=v}catch(_){}}
+ if(!versaoNova)return;
+ if(!ocupado())aplicarVersao(false);else $('#novaV').hidden=cur==='admin'&&dirty;
+}
+async function conferirConteudo(forcar){
+ if(store.mode!=='firebase'||cur==='admin'||(!forcar&&Date.now()-conteudoEm<60000))return;
+ conteudoEm=Date.now();
+ try{const d=await store.load();if(!d)return;const nd=norm(d),j=JSON.stringify(nd);if(j===JSON.stringify(DATA))return;
+  DATA=nd;LS.set('ts-cache',j);renderHome();if(cur&&!ocupado())show(cur,'none')}catch(_){}
+}
+$('#novaVBtn').onclick=()=>aplicarVersao(true);
+(()=>{
+ try{const u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(null,'',u.toString())}}catch(_){}
+ let t=null;try{t=JSON.parse(LS.get('ts-versao')||'null')}catch(_){}
+ if(t&&t.v&&t.v===VERSAO){LS.del('ts-versao');setTimeout(()=>toast(lang==='pt'?'App atualizado ✓':'App updated ✓'),2800)}
+ setTimeout(()=>conferirVersao(true),8000);
+ setInterval(()=>{if(!document.hidden){conferirVersao(false);conferirConteudo(false)}},5*60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){conferirVersao(false);conferirConteudo(false)}});
+ addEventListener('focus',()=>conferirVersao(false));
+})();
 
 /* ---------- inicialização ---------- */
 setLang(lang);
