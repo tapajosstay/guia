@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261215.145728">
+<meta name="versao" content="20261215.150754">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes de um apartamento em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -63,7 +63,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <style>
 .splash{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#145a34,#06210f 75%);transition:opacity .8s var(--ease),visibility .8s}
 .splash.out{opacity:0;visibility:hidden}
-.splash .logo{transform:scale(1.15)}
+.splash .logo{}
 .splash .roof{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.4s .2s var(--ease) forwards}
 .splash .wv{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.2s .8s var(--ease) forwards}
 .splash .lf,.splash .win{opacity:0;transform-origin:center;animation:pop .6s 1.2s var(--ease) forwards}
@@ -97,7 +97,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 </style>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menu">
-  <div class="top"><div class="mini">TAPAJÓS<small>STAY</small></div><button class="xbtn" id="closeMenu" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="top"><img src="img/logo-sm.webp" alt="Tapajós Stay" style="width:132px;height:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))"><button class="xbtn" id="closeMenu" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
   <nav id="dnav"></nav>
   <hr>
   <div class="dcard" id="dwifi"></div>
@@ -134,22 +134,20 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 </style>
 <!-- logo -->
 <template id="tplLogo">
-<svg viewBox="0 0 300 118" width="270" style="display:block;margin:auto;overflow:visible" aria-hidden="true">
-  <path class="roof" d="M92 66 150 20 205 62" stroke="url(#gGold)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="roof" d="M110 52V36h10v8" stroke="url(#gGold)" stroke-width="6" fill="none" stroke-linejoin="round"/>
-  <g class="win" fill="url(#gGold)"><rect x="140" y="40" width="9" height="9" rx="1"/><rect x="151" y="40" width="9" height="9" rx="1"/><rect x="140" y="51" width="9" height="9" rx="1"/><rect x="151" y="51" width="9" height="9" rx="1"/></g>
-  <g class="lf"><path d="M198 50c-2-22 16-38 40-40-2 24-16 40-40 40Z" fill="url(#gLeaf)"/><path d="M200 48c10-12 20-22 34-34" stroke="#bfe79a" stroke-width="1.6" fill="none"/></g>
-  <path class="wv" d="M84 82c24-14 44-14 66-2s46 12 70-4" stroke="url(#gWave)" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <path class="wv" d="M104 94c18-8 34-8 50 0s36 6 52-4" stroke="#fff" stroke-opacity=".9" stroke-width="3" fill="none" stroke-linecap="round"/>
-</svg>
-<div class="wm"><div class="wordmark">TAPAJÓS</div><div class="stay"><i></i>STAY<i></i></div></div>
+<img class="logoimg" src="img/logo.webp" alt="Tapajós Stay" width="969" height="572" decoding="async">
 </template>
 <style>
+.logoimg{display:block;margin:0 auto;width:64%;max-width:330px;height:auto;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.5)) drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.splash .logo{position:relative;width:min(72vw,340px)}
+.splash .logoimg{width:100%;max-width:none;opacity:0;animation:logoIn 1.3s .15s var(--ease) forwards}
+.splash .logo::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%) -150% 0/250% 100% no-repeat;-webkit-mask:url(img/logo.webp) center/100% 100% no-repeat;mask:url(img/logo.webp) center/100% 100% no-repeat;animation:logoShine 1.4s 1.1s ease-in-out forwards;opacity:.9}
+@keyframes logoIn{from{opacity:0;transform:scale(.86);filter:blur(8px) drop-shadow(0 8px 16px rgba(0,0,0,.35))}to{opacity:1;transform:none;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.5)) drop-shadow(0 8px 16px rgba(0,0,0,.35))}}
+@keyframes logoShine{to{background-position:150% 0}}
 .wordmark{font:800 clamp(44px,13.5vw,62px)/.9 Cinzel,serif;letter-spacing:.02em;margin-top:-30px;background:linear-gradient(180deg,#fffaf0 0%,#f8ecc8 55%,#d9b25a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(90,60,10,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.35));position:relative}
 .stay{display:flex;align-items:center;justify-content:center;gap:14px;font:700 clamp(26px,8vw,36px)/1 Cinzel,serif;letter-spacing:.32em;padding-left:.32em;background:var(--goldg);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite;margin-top:4px}
 .stay i{display:block;height:4px;width:clamp(40px,14vw,72px);border-radius:3px;background:var(--goldg);background-size:200% 100%;animation:sheen 6s linear infinite}
 .hero{position:relative;height:clamp(370px,94vw,470px);margin-top:-150px;overflow:hidden;z-index:1;background:linear-gradient(180deg,#174f86 0%,#2f74bb 45%,#4f8fd4 100%);-webkit-mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 40px,#000 120px);mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 40px,#000 120px)}
-.hero .ph{position:absolute;inset:clamp(48px,16vw,78px) -3% 0;background:url(img/hero.webp) center 0%/cover,url(img/hero.jpg) center 0%/cover;-webkit-mask:linear-gradient(180deg,transparent 0,#000 46px);mask:linear-gradient(180deg,transparent 0,#000 46px);animation:kb 26s ease-in-out infinite alternate;will-change:transform}
+.hero .ph{position:absolute;inset:clamp(48px,16vw,78px) -3% 0;background:url(img/hero.jpeg) center 0%/cover,url(img/hero.jpg) center 0%/cover;-webkit-mask:linear-gradient(180deg,transparent 0,#000 46px);mask:linear-gradient(180deg,transparent 0,#000 46px);animation:kb 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-3%,2%)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,58,35,.95) 0%,rgba(13,66,62,.55) 18%,rgba(16,78,100,.15) 32%,transparent 42%)}
 .hero canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%}
@@ -185,9 +183,10 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
 .btn .lb{flex:1;hyphens:manual}
 .rip{position:absolute;border-radius:50%;background:rgba(246,220,138,.35);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(4);opacity:0}}
-.hfoot{position:relative;height:clamp(170px,46vw,215px);margin:6px -18px 0;overflow:hidden}
-.hfoot .river{position:absolute;left:0;right:0;bottom:30px;height:78%;background:center 62%/cover no-repeat;-webkit-mask:linear-gradient(180deg,transparent 0%,#000 45%);mask:linear-gradient(180deg,transparent 0%,#000 45%)}
-.hfoot .haze{position:absolute;left:0;right:0;bottom:30px;height:78%;background:linear-gradient(180deg,var(--cream) 0%,rgba(248,241,222,.55) 45%,rgba(240,215,160,.25) 100%);mix-blend-mode:normal;pointer-events:none}
+.hfoot{position:relative;height:clamp(170px,46vw,215px);margin:-18px -18px 0;overflow:hidden}
+.hfoot .river{position:absolute;left:0;right:0;bottom:30px;height:78%;background:center 62%/cover no-repeat;filter:saturate(1.55) contrast(1.1) brightness(1.04);-webkit-mask:linear-gradient(180deg,transparent 0%,#000 45%);mask:linear-gradient(180deg,transparent 0%,#000 45%)}
+.hfoot .haze{position:absolute;left:0;right:0;bottom:30px;height:78%;background:linear-gradient(180deg,var(--cream) 0%,rgba(248,241,222,.55) 16%,rgba(248,241,222,0) 42%);pointer-events:none}
+.hfoot .tint{position:absolute;left:0;right:0;bottom:30px;height:78%;background:linear-gradient(180deg,rgba(255,250,235,0) 20%,#d8e8bf 62%,#b9d59a 100%);mix-blend-mode:multiply;opacity:.85;pointer-events:none}
 .hfoot .costela{position:absolute;left:-22px;bottom:-26px;width:min(46%,210px);height:auto;transform-origin:0 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));z-index:2}
 .hfoot .helic{position:absolute;right:-14px;bottom:-30px;width:min(33%,150px);height:auto;transform-origin:100% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));z-index:2}
 .hfoot .wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:1;filter:drop-shadow(0 -2px 3px rgba(0,0,0,.15))}
@@ -205,7 +204,7 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
       <button class="burger" id="openMenu" aria-label="Menu"><span></span><span></span><span></span></button>
       <div class="lang" data-lang><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button></div>
     </div>
-    <div class="logo" data-logo style="padding-top:28px"></div>
+    <div class="logo" data-logo style="padding-top:34px"></div>
   </header>
   <div class="hero"><div class="ph" id="heroPh"></div><canvas id="fire"></canvas><div class="glare"></div></div>
   <div class="panel">
@@ -220,7 +219,7 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
     <div class="grid" id="grid"></div>
     <div style="text-align:center"><button class="chip" id="installChip"><svg class="i" style="width:18px;height:18px"><use href="#i-dl"/></svg><span data-t="installShort"></span></button></div>
     <div class="hfoot">
-      <div class="river" id="rodPh" data-src="img/rodape.jpg"></div><div class="haze"></div>
+      <div class="river" id="rodPh" data-src="img/rodape.jpg"></div><div class="tint"></div><div class="haze"></div>
       <svg class="wave" viewBox="0 0 500 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C70 12 120 22 180 44S300 72 360 60 460 22 500 18V90H0Z" fill="#0c3a23"/><path d="M0 14C70 12 120 22 180 44S300 72 360 60 460 22 500 18" stroke="rgba(70,45,5,.35)" stroke-width="9" fill="none" transform="translate(0 2.5)"/><path d="M0 14C70 12 120 22 180 44S300 72 360 60 460 22 500 18" stroke="url(#gMetal)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M0 14C70 12 120 22 180 44S300 72 360 60 460 22 500 18" stroke="#fff6d2" stroke-opacity=".85" stroke-width="1.3" fill="none" transform="translate(0 -1.8)"/></svg>
       <img class="costela sway" src="img/costela.webp" alt="" aria-hidden="true">
 
@@ -546,7 +545,7 @@ const GS='https://www.gstatic.com/firebasejs/10.12.2/';
 const b=(pt,en)=>({pt,en});
 const DEF={
  boasvindas:{titulo:'BEM-VINDO / WELCOME',l1:'Sua experiência na Amazônia\ncomeça aqui.',l2:'Your Amazon experience starts here.'},
- hero:'img/hero.webp',rodape:'img/rodape.jpg',
+ hero:'img/hero.jpeg',rodape:'img/rodape.jpg',
  contato:{whatsapp:'5593999999999',phone:'(93) 99999-9999',email:'contato@tapajosstay.com.br',texto:b('Dúvidas, pedidos ou qualquer imprevisto: chame no WhatsApp.','Questions, requests or anything unexpected: message us on WhatsApp.')},
  wifi:{ssid:'TapajosStay_5G',pass:'amazonia2026'},
  checkin:'14:00',checkout:'11:00',
@@ -556,7 +555,7 @@ const DEF={
  lixo:b('Separe o lixo reciclável e deposite na lixeira do térreo. A coleta passa às segundas, quartas e sextas.','Please separate recyclables and use the bin on the ground floor. Collection on Mondays, Wednesdays and Fridays.'),
  explore:{titulo:b('A cidade dos dois rios','The city of two rivers'),texto:b('Santarém fica no oeste do Pará, onde o rio Tapajós encontra o Amazonas. É a porta de entrada para Alter do Chão, para a Floresta Nacional do Tapajós e para praias de água doce que surgem na época da seca.','Santarém lies in western Pará, where the Tapajós River meets the Amazon. It is the gateway to Alter do Chão, the Tapajós National Forest and freshwater beaches that appear in the dry season.'),img:'art:meet',dica:b('Leve protetor solar, repelente e garrafa de água. As praias de rio ficam maiores entre agosto e dezembro, quando o nível da água baixa.','Bring sunscreen, insect repellent and a water bottle. River beaches are biggest between August and December, when the water level drops.')},
  lugares:[
-  {n:b('Alter do Chão','Alter do Chão'),m:b('~40 min de carro','~40 min by car'),d:b('Vila à beira do Tapajós, com a famosa Ilha do Amor. Águas cristalinas, barracas de praia e pôr do sol inesquecível.','Riverside village on the Tapajós with the famous Ilha do Amor. Crystal-clear water, beach huts and an unforgettable sunset.'),q:'Alter do Chão, Santarém - PA',img:'img/hero.webp',mx:34.39,my:37.97},
+  {n:b('Alter do Chão','Alter do Chão'),m:b('~40 min de carro','~40 min by car'),d:b('Vila à beira do Tapajós, com a famosa Ilha do Amor. Águas cristalinas, barracas de praia e pôr do sol inesquecível.','Riverside village on the Tapajós with the famous Ilha do Amor. Crystal-clear water, beach huts and an unforgettable sunset.'),q:'Alter do Chão, Santarém - PA',img:'img/hero.jpeg',mx:34.39,my:37.97},
   {n:b('Encontro das Águas','Meeting of the Waters'),m:b('Em frente à orla','In front of the waterfront'),d:b('As águas azuis do Tapajós correm lado a lado com as águas barrentas do Amazonas, sem se misturar. Visível da orla e de barco.','The blue Tapajós and the muddy Amazon flow side by side without mixing. Visible from the waterfront and by boat.'),q:'Encontro das Águas Santarém',img:'art:meet',mx:62.5,my:21.2},
   {n:b('Orla de Santarém','Santarém Waterfront'),m:b('Centro','Downtown'),d:b('Calçadão à beira-rio para caminhar no fim da tarde, com bares, sorveterias e vista para os barcos.','Riverside promenade for an evening stroll, with bars, ice-cream shops and views of the boats.'),q:'Orla de Santarém',img:'art:orla',mx:58.4,my:21.6},
   {n:b('Ponta de Pedras','Ponta de Pedras'),m:b('~50 min de carro','~50 min by car'),d:b('Praia mais tranquila, perfeita para relaxar e ver o sol se pôr sobre o rio.','A quieter beach, perfect for relaxing and watching the sun set over the river.'),q:'Ponta de Pedras Santarém PA',img:'art:sunset',mx:41.3,my:24.6},
@@ -573,7 +572,7 @@ const DEF={
  ],
  passeios:[
   {n:b('Encontro das Águas de barco','Meeting of the Waters by boat'),d:b('Navegue até a linha onde o Tapajós e o Amazonas se encontram. Com sorte, você verá botos.','Sail to the line where the Tapajós meets the Amazon. With luck, you will spot river dolphins.'),t:b('~2 h','~2 h'),w:b('Manhã','Morning'),img:'art:meet',wa:''},
-  {n:b('Alter do Chão e Ilha do Amor','Alter do Chão & Ilha do Amor'),d:b('O “Caribe Amazônico”: praia de areia branca, barquinhos para a travessia e muita água doce cristalina.','The “Amazon Caribbean”: white sand, little ferry boats and crystal-clear fresh water.'),t:b('Dia inteiro','Full day'),w:b('Ago – dez (seca)','Aug – Dec (dry season)'),img:'img/hero.webp',wa:''},
+  {n:b('Alter do Chão e Ilha do Amor','Alter do Chão & Ilha do Amor'),d:b('O “Caribe Amazônico”: praia de areia branca, barquinhos para a travessia e muita água doce cristalina.','The “Amazon Caribbean”: white sand, little ferry boats and crystal-clear fresh water.'),t:b('Dia inteiro','Full day'),w:b('Ago – dez (seca)','Aug – Dec (dry season)'),img:'img/hero.jpeg',wa:''},
   {n:b('Trilha na FLONA do Tapajós','FLONA Tapajós trail'),d:b('Caminhada guiada pela floresta, visita a comunidades e às árvores gigantes da Amazônia.','Guided rainforest walk, visiting communities and the Amazon\'s giant trees.'),t:b('Dia inteiro','Full day'),w:b('Ano todo','All year'),img:'art:forest',wa:''},
   {n:b('Canal do Jari','Jari Channel'),d:b('Passeio de lancha por igarapés e áreas alagadas, com observação de aves, macacos e vitórias-régias.','Speedboat ride through creeks and flooded forest: birds, monkeys and giant water lilies.'),t:b('~5 h','~5 h'),w:b('Cheia (jan – jul)','High water (Jan – Jul)'),img:'art:canal',wa:''},
   {n:b('Pôr do sol na Ponta do Cururu','Sunset at Ponta do Cururu'),d:b('Fim de tarde de barco em Alter do Chão, com o céu pegando fogo e botos por perto.','Late-afternoon boat trip near Alter do Chão, with a blazing sky and dolphins nearby.'),t:b('~2 h','~2 h'),w:b('Fim de tarde','Late afternoon'),img:'art:sunset',wa:''}
@@ -589,7 +588,7 @@ const DEF={
  emergencias:[{num:'190',l:b('Polícia','Police')},{num:'192',l:b('SAMU','Ambulance')},{num:'193',l:b('Bombeiros','Fire dept.')}]
 };
 const CATS=[['reg',b('Regional','Regional')],['pei',b('Peixes','Fish')],['caf',b('Cafés','Cafés')],['lan',b('Lanches','Snacks')],['doc',b('Doces e sorvetes','Sweets')],['bar',b('Bares','Bars')]];
-const ARTS=[['art:meet','Ilustração: Encontro das Águas'],['art:orla','Ilustração: Orla ao entardecer'],['art:sunset','Ilustração: Pôr do sol'],['art:forest','Ilustração: Floresta'],['art:market','Ilustração: Mercado'],['art:canal','Ilustração: Igarapé'],['img/hero.webp','Foto: praia (padrão)'],['img/rodape.jpg','Foto: rio e floresta (rodapé padrão)']];
+const ARTS=[['art:meet','Ilustração: Encontro das Águas'],['art:orla','Ilustração: Orla ao entardecer'],['art:sunset','Ilustração: Pôr do sol'],['art:forest','Ilustração: Floresta'],['art:market','Ilustração: Mercado'],['art:canal','Ilustração: Igarapé'],['img/hero.jpeg','Foto: praia (padrão)'],['img/rodape.jpg','Foto: rio e floresta (rodapé padrão)']];
 
 /* ---------- textos fixos da interface ---------- */
 const T={
@@ -710,7 +709,7 @@ function setImg(el,ref){
  if(!ref){el.classList.add('noimg');return}
  if(ref.startsWith('art:')){el.insertAdjacentHTML('afterbegin',(ART[ref.slice(4)]||'').replace('<svg','<svg class="art"'));return}
  if(ref.startsWith('db:')){const id=ref.slice(3);if(imgCache[id]){el.style.backgroundImage=`url("${imgCache[id]}")`;return}store.img(id).then(u=>{if(u&&el.dataset.src===ref)el.style.backgroundImage=`url("${u}")`}).catch(()=>{});return}
- if(/^img\/hero\.(jpg|webp)$/.test(ref)){el.style.backgroundImage='url("img/hero.webp"),url("img/hero.jpg")';return}   // foto padrão da praia
+ if(/^img\/hero\.(jpg|jpeg|webp)$/.test(ref)){el.style.backgroundImage='url("img/hero.jpeg"),url("img/hero.jpg")';return}   // foto padrão da praia
  el.style.backgroundImage=`url("${ref.replace(/["\\\n]/g,'')}")`;
 }
 function hydrate(root=document){root.querySelectorAll('[data-src]').forEach(el=>{if(el.dataset.h!==el.dataset.src){el.dataset.h=el.dataset.src;setImg(el,el.dataset.src)}})}
@@ -726,7 +725,7 @@ function renderHome(){
  $('.welcome h1').textContent=w.titulo;
  $('.tag').innerHTML=esc(w.l1).replace(/\n/g,'<br>');
  $('.tag2').innerHTML=esc(w.l2).replace(/\n/g,'<br>');
- const hp=$('#heroPh');if(DATA.hero&&!/^img\/hero\.(jpg|webp)$/.test(DATA.hero)){hp.dataset.src=DATA.hero}else{delete hp.dataset.src;delete hp.dataset.h;hp.style.backgroundImage=''}
+ const hp=$('#heroPh');if(DATA.hero&&!/^img\/hero\.(jpg|jpeg|webp)$/.test(DATA.hero)){hp.dataset.src=DATA.hero}else{delete hp.dataset.src;delete hp.dataset.h;hp.style.backgroundImage=''}
  $('#grid').innerHTML=S.map((s,i)=>`<button class="btn" style="--n:${i}" data-go="${s.id}"><span class="ic">${I(s.ic)}</span><span class="lb">${L(s.t)}</span></button>`).join('');
  $('#dnav').innerHTML=`<a href="#" data-go="">${I('home')}<span>${lang==='pt'?'Início':'Home'}</span></a>`+S.map((s,i)=>`<a href="#${s.id}" data-go="${s.id}" style="transition-delay:${80+i*40}ms">${I(s.ic)}<span>${L(s.t)}</span></a>`).join('')+`<div class="dnav-adm"><a href="#admin" data-go="admin" style="transition-delay:${80+S.length*40}ms">${I('lock')}<span>${L(T.admin)}</span></a></div>`;
  $('#dwifi').innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">${I('wifi')}<b>Wi-Fi</b></div>${L(T.wifiNet)}: <strong>${esc(DATA.wifi.ssid)}</strong><br>${L(T.wifiPass)}: <strong>${esc(DATA.wifi.pass)}</strong> <button class="cbtn" style="min-height:34px;margin-top:8px" data-copy="${esc(DATA.wifi.pass)}">${I('copy','style="width:16px;height:16px"')}${L(T.copy)}</button>`;
@@ -1022,7 +1021,7 @@ function inp(p,o={}){const v=val(p);
 function fld(label,p,o={}){const help=o.help?`<p class="help">${o.help}</p>`:'';
  if(o.bi)return `<div class="fg"><label>${label}</label><div class="bi"><div><small>PT</small>${inp(p+'.pt',o)}</div><div><small>EN</small>${inp(p+'.en',{...o,ph:o.ph?'(opcional) '+o.ph:'(opcional — se vazio, usa o português)'})}</div></div>${help}</div>`;
  return `<div class="fg"><label>${label}</label>${inp(p,o)}${help}</div>`}
-function imgf(label,p,help){const v=(val(p)||'').replace(/^img\/hero\.jpg$/,'img/hero.webp'),opts=[['','Sem imagem'],...ARTS];if(v.startsWith('db:'))opts.unshift([v,'Foto enviada por você']);else if(v&&!opts.some(o=>o[0]===v))opts.unshift([v,v]);
+function imgf(label,p,help){const v=(val(p)||'').replace(/^img\/hero\.(jpg|webp)$/,'img/hero.jpeg'),opts=[['','Sem imagem'],...ARTS];if(v.startsWith('db:'))opts.unshift([v,'Foto enviada por você']);else if(v&&!opts.some(o=>o[0]===v))opts.unshift([v,v]);
  return `<div class="fg"><label>${label}</label><div class="imgf"><div class="prev pic" data-src="${esc(v)}"></div><div class="imgb"><label class="upl">${I('img','style="width:18px;height:18px"')}Enviar foto do celular<input type="file" accept="image/*" data-up="${p}" hidden></label><select data-p="${p}" data-re>${opts.map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div></div>${help?`<p class="help">${help}</p>`:''}</div>`}
 const NEW={
  regras:()=>b('',''),howto:()=>b('',''),
