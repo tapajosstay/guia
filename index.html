@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261215.131519">
+<meta name="versao" content="20261215.133026">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes de um apartamento em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa turístico, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -738,7 +738,7 @@ function openLogin(){
  <div class="fg"><label for="lgP">Senha</label><input id="lgP" type="password" autocomplete="current-password" required></div>
  <div class="err" id="lgErr"></div>
  <button class="act gold" style="width:100%" id="lgBtn">Entrar</button>
- <p class="hint">${demo?'Modo demonstração: a senha é <b>admin</b>. As alterações ficam só neste aparelho até o Firebase ser configurado.':'Use o e-mail e a senha cadastrados no Firebase.'}</p></form>`);
+ ${demo?'<p class="hint">Modo demonstração: a senha é <b>admin</b>. As alterações ficam só neste aparelho até o Firebase ser configurado.</p>':''}</form>`);
  setTimeout(()=>($('#lgE')||$('#lgP')).focus(),350);
  $('#loginF').onsubmit=async e=>{e.preventDefault();const btn=$('#lgBtn');btn.disabled=true;btn.textContent='Entrando…';$('#lgErr').textContent='';
   try{await store.login(($('#lgE')||{}).value||'',$('#lgP').value);closeSheet();gotoAdmin()}
