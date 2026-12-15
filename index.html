@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261215.153114">
+<meta name="versao" content="20261215.154346">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes de um apartamento em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -61,7 +61,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 
 <!-- ============ SPLASH ============ -->
 <style>
-.splash{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#145a34,#06210f 75%);transition:opacity .8s var(--ease),visibility .8s}
+.splash{position:absolute;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#145a34,#06210f 75%);transition:opacity .8s var(--ease),visibility .8s,transform .9s var(--ease),filter .9s}
 .splash.out{opacity:0;visibility:hidden}
 .splash .logo{}
 .splash .roof{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.4s .2s var(--ease) forwards}
@@ -73,7 +73,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes load{to{transform:none}}
 </style>
-<div class="splash" id="splash" aria-hidden="true"><div class="logo" data-logo></div><div class="bar"></div></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="logo" data-logo></div><div class="tag0">Sua experiência na Amazônia começa aqui</div><div class="bar"></div></div>
 
 <!-- ============ DRAWER ============ -->
 <style>
@@ -134,19 +134,35 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 </style>
 <!-- logo -->
 <template id="tplLogo">
-<div class="brand" role="img" aria-label="Tapajós Stay"><img class="brand-sym" src="img/logo-simbolo.webp" alt="" width="654" height="294" decoding="async"><div class="brand-t" aria-hidden="true">TAPAJÓS</div><div class="brand-s" aria-hidden="true"><i></i><span>STAY</span><i></i></div></div>
+<div class="brand" role="img" aria-label="Tapajós Stay"><img class="brand-sym" src="img/logo-simbolo.webp" alt="" width="654" height="294" decoding="async"><div class="brand-t" aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">A</span><span style="--i:2">P</span><span style="--i:3">A</span><span style="--i:4">J</span><span style="--i:5">Ó</span><span style="--i:6">S</span></div><div class="brand-s" aria-hidden="true"><i></i><span>STAY</span><i></i></div></div>
 </template>
 <style>
 @font-face{font-family:"Cinzel Logo";font-weight:700;font-display:block;src:url(fonts/cinzel-700.woff2) format("woff2")}
 @font-face{font-family:"Cinzel Logo";font-weight:900;font-display:block;src:url(fonts/cinzel-900.woff2) format("woff2")}
 .brand{container-type:inline-size;width:min(50%,245px);margin:0 auto;position:relative;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.55)) drop-shadow(0 9px 16px rgba(0,0,0,.32))}
 .brand-sym{display:block;width:68cqw;height:auto;margin:0 auto -4.2cqw}
-.brand-t{font:700 22.4cqw/1.12 "Cinzel Logo",Cinzel,serif;text-align:center;white-space:nowrap;letter-spacing:0;background:linear-gradient(180deg,#fffdf2 8%,#fbf1d6 42%,#efdcaa 72%,#d5b46e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-t{font:700 22.4cqw/1.12 "Cinzel Logo",Cinzel,serif;text-align:center;white-space:nowrap;letter-spacing:0}
+.brand-t span{display:inline-block;background:linear-gradient(180deg,#fffdf2 8%,#fbf1d6 42%,#efdcaa 72%,#d5b46e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-s{display:flex;align-items:center;justify-content:center;gap:5.5cqw;margin-top:-1.8cqw}
 .brand-s span{font:900 12cqw/1 "Cinzel Logo",Cinzel,serif;letter-spacing:.27em;margin-right:-.27em;background:linear-gradient(180deg,#ffe066 0%,#f5bd1f 38%,#dc9a0c 70%,#a96a02 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-s i{flex:0 0 19.5cqw;height:1.4cqw;border-radius:2cqw;background:linear-gradient(180deg,#ffe37a,#f0b21f 50%,#b07806)}
-.splash .brand{width:min(70vw,330px)}
-.splash .brand{opacity:0;animation:logoIn 1.3s .15s var(--ease) forwards}
+.splash .brand{width:min(74vw,330px)}
+.splash::before{content:"";position:absolute;left:50%;top:44%;width:120vmin;height:120vmin;transform:translate(-50%,-50%) scale(.3);border-radius:50%;background:radial-gradient(circle,rgba(246,220,138,.28),rgba(246,220,138,.08) 35%,transparent 62%);animation:glowIn 2s .1s var(--ease) forwards;opacity:0}
+@keyframes glowIn{40%{opacity:1}to{opacity:.75;transform:translate(-50%,-50%) scale(1)}}
+.splash .brand-sym{animation:symIn 1.05s .15s cubic-bezier(.2,1.25,.35,1) both}
+@keyframes symIn{from{opacity:0;transform:translateY(-38%) scale(.55) rotate(-6deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.splash .brand-t span{animation:letIn .75s var(--ease) both;animation-delay:calc(.62s + var(--i)*75ms)}
+@keyframes letIn{from{opacity:0;transform:translateY(55%) scale(.7);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+.splash .brand-s span{animation:stayIn .9s 1.2s var(--ease) both}
+@keyframes stayIn{from{opacity:0;letter-spacing:1em;filter:blur(5px)}to{opacity:1;letter-spacing:.27em;filter:none}}
+.splash .brand-s i{animation:lineIn .85s 1.15s var(--ease) both}
+.splash .brand-s i:first-child{transform-origin:100% 50%}.splash .brand-s i:last-child{transform-origin:0 50%}
+@keyframes lineIn{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+.splash .brand::after{content:"";position:absolute;inset:-8% -30%;background:linear-gradient(105deg,transparent 42%,rgba(255,248,215,.42) 50%,transparent 58%);transform:translateX(-80%);animation:sweep 1.2s 1.75s ease-in-out both;pointer-events:none}
+@keyframes sweep{from{transform:translateX(-80%);opacity:1}to{transform:translateX(80%);opacity:1}}
+.splash .bar{bottom:12%}
+.splash .tag0{position:absolute;bottom:calc(12% + 22px);left:0;right:0;text-align:center;font:italic 500 15px Lora,serif;color:rgba(246,236,200,.8);opacity:0;animation:rise .9s 1.7s var(--ease) forwards}
+.splash.out{transform:scale(1.06);filter:blur(2px)}
 .drawer .brand{width:128px;margin:0}
 .logoimg{display:block;margin:0 auto;width:46%;max-width:236px;height:auto;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.5)) drop-shadow(0 8px 16px rgba(0,0,0,.35))}
 .splash .logo{position:relative;width:min(72vw,340px)}
@@ -482,10 +498,20 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .sheet h4{margin:0 0 10px;font:700 22px Lora,serif;color:var(--g8)}
 .sheet ol{margin:0 0 16px;padding-left:22px;display:grid;gap:8px}
 .grab{width:44px;height:5px;border-radius:3px;background:#d8cfb6;margin:-8px auto 16px}
+.ptr{position:absolute;z-index:58;top:0;left:50%;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-70px);pointer-events:none;opacity:0}
+.ptr-c{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--g9);border:1.5px solid var(--gold);box-shadow:0 10px 24px -8px rgba(0,0,0,.5);color:var(--gold2)}
+.ptr-c svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ptr span{font:500 12.5px Outfit,sans-serif;color:#fff;background:rgba(7,42,24,.85);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ptr.ready .ptr-c{background:var(--goldg);color:#20180a;border-color:#fff3c4}
+.ptr.busy .ptr-c svg{animation:spin .8s linear infinite}
+.ptr.anim{transition:transform .35s var(--ease),opacity .35s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.view{overscroll-behavior-y:contain}
 .novav{position:absolute;z-index:75;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;border-radius:999px;background:var(--g9);border:1px solid var(--gold);color:var(--cream);font:500 14px Outfit,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.4);white-space:nowrap;animation:rise .5s var(--ease)}
 .novav[hidden]{display:none}
 .novav button{min-height:38px;padding:0 16px;border-radius:999px;background:var(--goldg);color:#20180a;font:600 14px Outfit,sans-serif}
 </style>
+<div class="ptr" id="ptr" aria-hidden="true"><div class="ptr-c"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg></div><span id="ptrT"></span></div>
 <div class="toast" id="toast"></div>
 <div class="novav" id="novaV" role="status" hidden><span id="novaVTxt">Nova versão disponível</span><button id="novaVBtn">Atualizar</button></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
@@ -801,7 +827,7 @@ function reveal(){document.querySelectorAll('.card:not(.vis)').forEach((c,i)=>{c
 
 /* ---------- idioma ---------- */
 function setLang(l){
- lang=l;LS.set('ts-lang',l);document.documentElement.lang=l==='pt'?'pt-BR':'en';
+ lang=l;LS.set('ts-lang',l);{const t0=$('.tag0');if(t0)t0.textContent=l==='pt'?'Sua experiência na Amazônia começa aqui':'Your Amazon experience starts here'}document.documentElement.lang=l==='pt'?'pt-BR':'en';
  renderHome();
  document.querySelectorAll('[data-lang]').forEach(g=>{g.classList.toggle('en',l==='en');g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l))});
  if(cur&&cur!=='admin')show(cur,'none');
@@ -1237,6 +1263,31 @@ $('#novaVBtn').onclick=()=>aplicarVersao(true);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){conferirVersao(false);conferirConteudo(false)}});
  addEventListener('focus',()=>conferirVersao(false));
 })();
+
+/* =====================================================
+   PUXAR PARA ATUALIZAR (arraste para baixo no topo da tela)
+   ===================================================== */
+{
+ const ptr=$('#ptr'),ptrT=$('#ptrT'),svgI=ptr.querySelector('svg');
+ const TXT={pull:b('Puxe para atualizar','Pull to refresh'),ready:b('Solte para atualizar','Release to refresh'),busy:b('Atualizando…','Refreshing…'),done:b('Atualizado ✓','Updated ✓')};
+ let y0=null,pull=0,busy=false,view=null;
+ const set=(d,anim)=>{if(view){view.style.transition=anim?'transform .35s var(--ease)':'none';view.style.transform=d>0?`translateY(${Math.min(d,110)*.42}px)`:''}ptr.classList.toggle('anim',!!anim);ptr.style.transform=`translate(-50%,${Math.min(d,110)-70}px)`;ptr.style.opacity=Math.min(1,d/50);svgI.style.transform=`rotate(${d*3}deg)`};
+ const can=t=>!busy&&!app.classList.contains('menu-open')&&!$('#modal').classList.contains('on')&&!(t.closest&&t.closest('.tm-svg,.tm-ov,input,textarea,select'))&&cur!=='admin';
+ document.addEventListener('touchstart',e=>{const v=e.target.closest&&e.target.closest('.view');if(!v||v.scrollTop>0||e.touches.length>1||!can(e.target)){y0=null;return}view=v;y0=e.touches[0].clientY;pull=0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy<=0||view.scrollTop>0){if(pull>0){pull=0;set(0)}return}
+  pull=dy*.5;if(e.cancelable)e.preventDefault();set(pull);const r=pull>72;ptr.classList.toggle('ready',r);ptrT.textContent=L(r?TXT.ready:TXT.pull)},{passive:false});
+ document.addEventListener('touchend',async()=>{if(y0==null)return;y0=null;
+  if(pull<=72){ptr.classList.remove('ready');set(0,true);return}
+  busy=true;ptr.classList.remove('ready');ptr.classList.add('busy');ptrT.textContent=L(TXT.busy);set(86,true);
+  const t0=Date.now();
+  try{await conferirVersao(true)}catch(_){}
+  if(versaoNova&&versaoNova>VERSAO){recarregar(versaoNova);return}
+  try{await conferirConteudo(true)}catch(_){}
+  if(cur)show(cur,'none');else{renderHome();$('#grid').parentElement.classList.remove('shown');void $('#grid').offsetWidth;$('#grid').parentElement.classList.add('shown')}
+  await new Promise(r=>setTimeout(r,Math.max(0,700-(Date.now()-t0))));
+  ptr.classList.remove('busy');ptrT.textContent=L(TXT.done);setTimeout(()=>{set(0,true);busy=false},650);
+ });
+}
 
 /* ---------- inicialização ---------- */
 setLang(lang);
