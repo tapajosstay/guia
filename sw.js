@@ -1,6 +1,6 @@
 // Tapajós Stay — service worker (funciona offline)
-const CACHE='tapajos-stay-v9';
-const ASSETS=['./','./index.html','./manifest.json','./img/hero.jpeg','./img/logo-simbolo.webp','./fonts/cinzel-700.woff2','./fonts/cinzel-900.woff2','./img/rio.jpg','./img/rodape.jpg','./img/folhas-esq.webp','./img/folhas-dir.webp','./img/folha-praia.webp','./img/costela.webp','./img/heliconia.webp','./img/icon-192.png','./img/icon-512.png','./img/icon-maskable.png','./img/apple-touch-icon.png'];
+const CACHE='tapajos-stay-v10';
+const ASSETS=['./','./index.html','./manifest.json','./img/hero.jpeg','./fonts/cinzel-700.woff2','./fonts/cinzel-900.woff2','./img/rio.jpg','./img/rodape.jpg','./img/folhas-esq.webp','./img/folhas-dir.webp','./img/folha-praia.webp','./img/costela.webp','./img/heliconia.webp','./img/icon-192.png','./img/icon-512.png','./img/icon-maskable.png','./img/apple-touch-icon.png'];
 // guarda cada arquivo separado: se um faltar, os outros continuam funcionando offline
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(a=>c.add(a).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});

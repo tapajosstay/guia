@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261215.154346">
+<meta name="versao" content="20261215.155239">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes de um apartamento em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -69,7 +69,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .splash .lf,.splash .win{opacity:0;transform-origin:center;animation:pop .6s 1.2s var(--ease) forwards}
 .splash .wm{opacity:0;animation:rise .9s 1.1s var(--ease) forwards}
 .splash .bar{position:absolute;bottom:14%;width:120px;height:2px;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
-.splash .bar::after{content:"";position:absolute;inset:0;background:var(--goldg);transform:translateX(-100%);animation:load 2s .2s var(--ease) forwards}
+.splash .bar::after{content:"";position:absolute;inset:0;background:var(--goldg);transform:translateX(-100%);animation:load 3.2s .2s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes load{to{transform:none}}
 </style>
@@ -134,13 +134,31 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 </style>
 <!-- logo -->
 <template id="tplLogo">
-<div class="brand" role="img" aria-label="Tapajós Stay"><img class="brand-sym" src="img/logo-simbolo.webp" alt="" width="654" height="294" decoding="async"><div class="brand-t" aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">A</span><span style="--i:2">P</span><span style="--i:3">A</span><span style="--i:4">J</span><span style="--i:5">Ó</span><span style="--i:6">S</span></div><div class="brand-s" aria-hidden="true"><i></i><span>STAY</span><i></i></div></div>
+<div class="brand" role="img" aria-label="Tapajós Stay"><svg class="brand-sym" viewBox="0 0 654 294" aria-hidden="true">
+<defs>
+<linearGradient id="lgR" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".42" stop-color="#f6bf26"/><stop offset="1" stop-color="#c78708"/></linearGradient>
+<linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe46e"/><stop offset="1" stop-color="#df9f10"/></linearGradient>
+<linearGradient id="lgB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1ab3f1"/><stop offset=".35" stop-color="#36c6fc"/><stop offset="1" stop-color="#0c93e0"/></linearGradient>
+<linearGradient id="lgB2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f9fe6"/><stop offset="1" stop-color="#1aa9ee"/></linearGradient>
+<linearGradient id="lgG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4c235"/><stop offset=".5" stop-color="#e2a312"/><stop offset=".85" stop-color="#ffd457"/><stop offset="1" stop-color="#f0b72a"/></linearGradient>
+<linearGradient id="lgL1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#76c12a"/><stop offset="1" stop-color="#bfe94e"/></linearGradient>
+<linearGradient id="lgL2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3a8a16"/><stop offset="1" stop-color="#6fbb28"/></linearGradient>
+<linearGradient id="lgS" gradientUnits="userSpaceOnUse" x1="-160" y1="0" x2="0" y2="60"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform class="smil" attributeName="gradientTransform" type="translate" values="-60 0;-60 0;900 0" keyTimes="0;.62;1" dur="3.6s" fill="freeze"/></linearGradient>
+</defs>
+<g class="s-blue"><path fill="url(#lgB)" d="M62 275C88 236 130 200 182 190 232 180 272 200 306 224 348 254 402 262 454 256 522 248 582 228 648 220 592 240 532 266 462 276 396 284 336 270 294 250 256 232 220 230 182 238 140 246 100 262 62 275Z"/><path fill="url(#lgB2)" d="M116 267C156 250 200 246 236 252 272 258 302 272 342 289 300 284 262 271 226 267 190 263 152 265 116 267Z"/></g>
+<g class="s-roof"><path class="roof-fill" fill="url(#lgR)" d="M2 242 312 4 464 116 465 64 455 64 455 52 512 52 512 64 500 64 497 186 493 192 314 54 64 243Z"/><path class="roof-hl" fill="none" stroke="#fff7cf" stroke-opacity=".6" stroke-width="2.2" stroke-linejoin="round" d="M5 240 312 7 462 118M457 54H510"/><path class="roof-line" pathLength="1" fill="none" stroke="#ffe680" stroke-width="4" stroke-linejoin="round" d="M2 242 312 4 464 116 465 64 455 64 455 52 512 52 512 64 500 64 497 186 493 192 314 54 64 243Z"/></g>
+<g class="s-win" fill="url(#lgW)"><rect class="pane" style="--i:0" x="278" y="113" width="34" height="32" rx="3"/><rect class="pane" style="--i:1" x="319" y="113" width="34" height="32" rx="3"/><rect class="pane" style="--i:2" x="278" y="151" width="34" height="33" rx="3"/><rect class="pane" style="--i:3" x="319" y="151" width="34" height="33" rx="3"/></g>
+<g class="s-gold"><path fill="url(#lgG)" d="M290 201C330 214 362 232 404 236 456 240 500 214 548 194 586 180 622 184 648 214 618 202 588 202 554 216 508 234 462 256 408 256 356 254 320 232 290 201Z"/><path fill="none" stroke="#fff3c0" stroke-opacity=".55" stroke-width="1.8" d="M296 204C334 218 366 233 406 236 458 238 502 213 550 195 586 183 620 187 644 210"/></g>
+<g class="s-leaf"><path fill="url(#lgL1)" d="M510 182C486 150 490 96 524 60 558 26 604 12 644 8 604 38 560 90 532 172Z"/><path fill="url(#lgL2)" d="M644 8C650 56 640 108 610 142 584 170 552 182 520 182 552 142 600 72 644 8Z"/></g>
+<g class="s-shine" fill="url(#lgS)"><path d="M2 242 312 4 464 116 465 64 455 64 455 52 512 52 512 64 500 64 497 186 493 192 314 54 64 243Z"/><path d="M290 201C330 214 362 232 404 236 456 240 500 214 548 194 586 180 622 184 648 214 618 202 588 202 554 216 508 234 462 256 408 256 356 254 320 232 290 201Z"/><path d="M62 275C88 236 130 200 182 190 232 180 272 200 306 224 348 254 402 262 454 256 522 248 582 228 648 220 592 240 532 266 462 276 396 284 336 270 294 250 256 232 220 230 182 238 140 246 100 262 62 275Z"/><path d="M510 182C486 150 490 96 524 60 558 26 604 12 644 8 604 38 560 90 532 172Z"/><path d="M644 8C650 56 640 108 610 142 584 170 552 182 520 182 552 142 600 72 644 8Z"/><rect x="278" y="113" width="34" height="32" rx="3"/><rect x="319" y="113" width="34" height="32" rx="3"/><rect x="278" y="151" width="34" height="33" rx="3"/><rect x="319" y="151" width="34" height="33" rx="3"/></g>
+</svg><div class="brand-t" aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">A</span><span style="--i:2">P</span><span style="--i:3">A</span><span style="--i:4">J</span><span style="--i:5">Ó</span><span style="--i:6">S</span></div><div class="brand-s" aria-hidden="true"><i></i><span>STAY</span><i></i></div></div>
 </template>
 <style>
 @font-face{font-family:"Cinzel Logo";font-weight:700;font-display:block;src:url(fonts/cinzel-700.woff2) format("woff2")}
 @font-face{font-family:"Cinzel Logo";font-weight:900;font-display:block;src:url(fonts/cinzel-900.woff2) format("woff2")}
 .brand{container-type:inline-size;width:min(50%,245px);margin:0 auto;position:relative;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.55)) drop-shadow(0 9px 16px rgba(0,0,0,.32))}
-.brand-sym{display:block;width:68cqw;height:auto;margin:0 auto -4.2cqw}
+.brand-sym{display:block;width:68cqw;height:auto;margin:0 auto -4.2cqw;overflow:visible}
+.s-shine,.roof-line{display:none}
 .brand-t{font:700 22.4cqw/1.12 "Cinzel Logo",Cinzel,serif;text-align:center;white-space:nowrap;letter-spacing:0}
 .brand-t span{display:inline-block;background:linear-gradient(180deg,#fffdf2 8%,#fbf1d6 42%,#efdcaa 72%,#d5b46e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-s{display:flex;align-items:center;justify-content:center;gap:5.5cqw;margin-top:-1.8cqw}
@@ -149,19 +167,28 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .splash .brand{width:min(74vw,330px)}
 .splash::before{content:"";position:absolute;left:50%;top:44%;width:120vmin;height:120vmin;transform:translate(-50%,-50%) scale(.3);border-radius:50%;background:radial-gradient(circle,rgba(246,220,138,.28),rgba(246,220,138,.08) 35%,transparent 62%);animation:glowIn 2s .1s var(--ease) forwards;opacity:0}
 @keyframes glowIn{40%{opacity:1}to{opacity:.75;transform:translate(-50%,-50%) scale(1)}}
-.splash .brand-sym{animation:symIn 1.05s .15s cubic-bezier(.2,1.25,.35,1) both}
-@keyframes symIn{from{opacity:0;transform:translateY(-38%) scale(.55) rotate(-6deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
-.splash .brand-t span{animation:letIn .75s var(--ease) both;animation-delay:calc(.62s + var(--i)*75ms)}
+.splash .s-shine{display:inline;mix-blend-mode:screen}
+.splash .roof-line{display:inline;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.15s .25s cubic-bezier(.6,0,.3,1) forwards,fadeOut .5s 1.35s forwards}
+.splash .roof-fill,.splash .roof-hl{opacity:0;animation:fadeIn .7s 1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fadeIn{to{opacity:1}}@keyframes fadeOut{to{opacity:0}}
+.splash .pane{transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(1.05s + var(--i)*90ms)}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.splash .s-blue{animation:wipeR 1s 1.2s cubic-bezier(.65,0,.25,1) both}
+.splash .s-gold{animation:wipeL .9s 1.5s cubic-bezier(.65,0,.25,1) both}
+@keyframes wipeR{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes wipeL{from{clip-path:inset(0 0 0 100%);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+.splash .s-leaf{transform-box:fill-box;transform-origin:8% 96%;animation:leafIn 1s 1.75s cubic-bezier(.25,1.6,.45,1) both}
+@keyframes leafIn{from{transform:scale(0) rotate(-45deg);opacity:0}to{transform:none;opacity:1}}
+.splash .brand-t span{animation:letIn .75s var(--ease) both;animation-delay:calc(1.55s + var(--i)*80ms)}
 @keyframes letIn{from{opacity:0;transform:translateY(55%) scale(.7);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
-.splash .brand-s span{animation:stayIn .9s 1.2s var(--ease) both}
+.splash .brand-s span{animation:stayIn .95s 2.2s var(--ease) both}
 @keyframes stayIn{from{opacity:0;letter-spacing:1em;filter:blur(5px)}to{opacity:1;letter-spacing:.27em;filter:none}}
-.splash .brand-s i{animation:lineIn .85s 1.15s var(--ease) both}
+.splash .brand-s i{animation:lineIn .9s 2.15s var(--ease) both}
 .splash .brand-s i:first-child{transform-origin:100% 50%}.splash .brand-s i:last-child{transform-origin:0 50%}
 @keyframes lineIn{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
-.splash .brand::after{content:"";position:absolute;inset:-8% -30%;background:linear-gradient(105deg,transparent 42%,rgba(255,248,215,.42) 50%,transparent 58%);transform:translateX(-80%);animation:sweep 1.2s 1.75s ease-in-out both;pointer-events:none}
 @keyframes sweep{from{transform:translateX(-80%);opacity:1}to{transform:translateX(80%);opacity:1}}
 .splash .bar{bottom:12%}
-.splash .tag0{position:absolute;bottom:calc(12% + 22px);left:0;right:0;text-align:center;font:italic 500 15px Lora,serif;color:rgba(246,236,200,.8);opacity:0;animation:rise .9s 1.7s var(--ease) forwards}
+.splash .tag0{position:absolute;bottom:calc(12% + 22px);left:0;right:0;text-align:center;font:italic 500 15px Lora,serif;color:rgba(246,236,200,.8);opacity:0;animation:rise .9s 2.7s var(--ease) forwards}
 .splash.out{transform:scale(1.06);filter:blur(2px)}
 .drawer .brand{width:128px;margin:0}
 .logoimg{display:block;margin:0 auto;width:46%;max-width:236px;height:auto;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.5)) drop-shadow(0 8px 16px rgba(0,0,0,.35))}
@@ -752,7 +779,7 @@ function hydrate(root=document){root.querySelectorAll('[data-src]').forEach(el=>
 const app=$('#app');
 app.addEventListener('scroll',()=>{if(app.scrollTop)app.scrollTop=0});
 /* ---------- logotipo ---------- */
-document.querySelectorAll('[data-logo]').forEach(e=>e.appendChild(document.getElementById('tplLogo').content.cloneNode(true)));
+document.querySelectorAll('[data-logo]').forEach((e,k)=>{const h=document.getElementById('tplLogo').innerHTML.replace(/id="(lg\w+)"/g,`id="$1_${k}"`).replace(/url\(#(lg\w+)\)/g,`url(#$1_${k})`);e.innerHTML=h;if(!e.closest('.splash'))e.querySelectorAll('animateTransform').forEach(a=>a.remove())});
 
 /* ---------- início ---------- */
 function renderHome(){
@@ -1292,7 +1319,7 @@ $('#novaVBtn').onclick=()=>aplicarVersao(true);
 /* ---------- inicialização ---------- */
 setLang(lang);
 const first=location.hash.slice(1);let splashDone=false;
-setTimeout(()=>{$('#splash').classList.add('out');$('#grid').parentElement.classList.add('shown');splashDone=true;if(S.some(s=>s.id===first))show(first);if(first==='admin')store.user?gotoAdmin():openLogin()},still?200:2300);
+setTimeout(()=>{$('#splash').classList.add('out');$('#grid').parentElement.classList.add('shown');splashDone=true;if(S.some(s=>s.id===first))show(first);if(first==='admin')store.user?gotoAdmin():openLogin()},still?200:3700);
 store.init().then(async()=>{
  try{const d=await store.load();if(d){DATA=norm(d);LS.set('ts-cache',JSON.stringify(DATA));renderHome();if(cur&&cur!=='admin')show(cur,'none')}}catch(e){console.warn('Conteúdo offline:',e)}
  if(first==='admin'&&store.user&&splashDone&&cur!=='admin'){closeSheet();gotoAdmin()}
