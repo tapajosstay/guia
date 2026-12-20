@@ -2,10 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261216.160025">
+<meta name="versao" content="20261220.191439">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
-<meta name="claude:search" content="Guia digital instalável para hóspedes de um apartamento em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
+<meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
 <meta name="theme-color" content="#0c3a23">
 <meta name="description" content="Guia do hóspede Tapajós Stay — sua experiência na Amazônia começa aqui.">
 <link rel="manifest" href="manifest.json">
@@ -537,6 +537,147 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .novav{position:absolute;z-index:75;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;border-radius:999px;background:var(--g9);border:1px solid var(--gold);color:var(--cream);font:500 14px Outfit,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.4);white-space:nowrap;animation:rise .5s var(--ease)}
 .novav[hidden]{display:none}
 .novav button{min-height:38px;padding:0 16px;border-radius:999px;background:var(--goldg);color:#20180a;font:600 14px Outfit,sans-serif}
+
+/* ===== novidades dez/2026 ===== */
+.sheet{max-height:92%;overflow-y:auto;overscroll-behavior:contain}
+.acc{padding:0}
+.acc>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;font:700 18px/1.25 Lora,serif;color:var(--g8);-webkit-user-select:none;user-select:none}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary>.i{color:var(--gold3)}
+.acc>summary .chev{margin-left:auto;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--cream);color:var(--g7);transition:transform .35s var(--ease)}
+.acc>summary .chev .i{width:18px;height:18px}
+.acc[open]>summary .chev{transform:rotate(180deg)}
+.acc>summary .ttl{flex:1}
+.acc>summary .ttl small{display:block;font:400 13px/1.3 Outfit,sans-serif;color:var(--muted)}
+.acc .accb{padding:0 18px 18px}
+.acc[open] .accb{animation:accIn .4s var(--ease)}
+@keyframes accIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.card li.dest{background:#fff1cc;border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px}
+.card li.dest::before{background:#b0352a}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal .ph{flex:none;width:80%;aspect-ratio:4/3;border-radius:16px;background:#dfe9d6 center/cover no-repeat;scroll-snap-align:center;cursor:zoom-in;position:relative}
+.gal .ph:only-child{width:100%}
+.thumb{position:relative;display:block;width:100%;padding:0;border-radius:16px;overflow:hidden;border:1px solid var(--cream2);cursor:zoom-in;background:#fff}
+.thumb img{display:block;width:100%;height:auto}
+.thumb.crop img{max-height:340px;object-fit:cover;object-position:top}
+.thumb span{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(12,58,35,.88);color:var(--gold2);font:500 13px Outfit,sans-serif}
+.thumb span .i{width:16px;height:16px}
+.itab{width:100%;border-collapse:collapse;font:15px/1.35 Outfit,sans-serif}
+.itab td{padding:8px 4px;border-bottom:1px solid rgba(217,174,76,.25);vertical-align:top}
+.itab td.q{color:var(--muted);width:34px;font-variant-numeric:tabular-nums}
+.itab td.v{text-align:right;white-space:nowrap;font-weight:600;color:var(--g8);font-variant-numeric:tabular-nums}
+.itab tr.tot td{border:0;font:700 17px Outfit,sans-serif;color:var(--g8);padding-top:12px}
+.warn{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fdecea;color:#7a2219;font:14px/1.45 Outfit,sans-serif;display:flex;gap:10px;align-items:flex-start}
+.warn .i{flex:none;width:20px;height:20px}
+.locbar{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,58,35,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);border-top:1px solid rgba(217,174,76,.6);box-shadow:0 -10px 24px -12px rgba(0,0,0,.45)}
+.locbar>.i{color:var(--gold2);flex:none}
+.locbar .t{flex:1;font:13px/1.3 Outfit,sans-serif;overflow:hidden}
+.locbar .t b{display:block;font:600 12px Outfit,sans-serif;color:var(--gold2);letter-spacing:.06em;text-transform:uppercase}
+.locbar .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.locbar a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:999px;background:var(--goldg);color:var(--g9);font:600 13px Outfit,sans-serif;text-decoration:none}
+.locbar a.alt{background:rgba(255,255,255,.12);color:var(--cream);border:1px solid rgba(217,174,76,.6)}
+.locbar a .i{width:17px;height:17px}
+.act.sm{min-height:38px;padding:0 13px;font-size:13px}
+.act.sm .i{width:17px;height:17px}
+.etabs{position:sticky;top:calc(env(safe-area-inset-top) + 64px);z-index:6;margin:0 -16px;padding:8px 16px;background:var(--cream)}
+.etabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible}
+.etabs button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;font-size:13px;min-height:42px}
+.etabs button .i{width:16px!important;height:16px!important}
+.etabs button .i{color:var(--gold3)}
+.etabs button.on .i{color:var(--gold2)}
+.mfil{margin-bottom:-4px}
+.plist .pl{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px solid rgba(217,174,76,.25)}
+.plist .pl:first-child{border-top:0;padding-top:4px}
+.plist .pl b{font:700 17px Lora,serif;color:var(--g8)}
+.plist .pl small{font:13px/1.4 Outfit,sans-serif;color:var(--muted)}
+.plist .pl .acts{margin-top:8px}
+.dish button{display:block;width:100%;text-align:left;background:var(--cream);border-radius:14px;padding:12px;border:1.5px solid transparent;transition:.25s}
+.dish button.on{border-color:var(--gold3);background:#fff1cc;box-shadow:0 6px 16px -10px rgba(168,120,31,.8)}
+.card .sub2{font:14px Outfit,sans-serif;color:var(--muted);margin:-4px 0 12px}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:10px;font:15px Outfit,sans-serif;color:var(--g8)}
+.fhead button{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--gold3);font:500 13px Outfit,sans-serif;color:var(--g8)}
+.fhead button .i{width:15px;height:15px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:var(--goldg);color:var(--g9);font:600 12px Outfit,sans-serif;vertical-align:2px}
+.rname{display:inline;padding:0;text-align:left;font:700 19px/1.25 Lora,serif;color:var(--g8);text-decoration:underline;text-decoration-color:rgba(168,120,31,.5);text-underline-offset:4px}
+.svc{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid rgba(217,174,76,.25)}
+.svc:first-child{border-top:0;padding-top:2px}
+.svc .n{flex:1}
+.svc .n b{display:block;font:600 16px/1.3 Outfit,sans-serif;color:var(--g8)}
+.svc .n small{display:block;font:13px/1.35 Outfit,sans-serif;color:var(--muted)}
+.svc .pr{font:600 15px Outfit,sans-serif;color:var(--g8);white-space:nowrap}
+.pim{width:56px;height:56px;border-radius:14px;background:var(--cream) center/cover no-repeat;flex:none;display:grid;place-items:center;color:var(--gold3)}
+.qty{display:inline-flex;align-items:center;gap:6px;flex:none}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold3);display:grid;place-items:center;color:var(--g8);background:#fff}
+.qty button.plus{background:var(--g8);border-color:var(--g8);color:var(--gold2)}
+.qty button .i{width:17px;height:17px}
+.qty b{min-width:20px;text-align:center;font:600 16px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.qty.zero .minus,.qty.zero b{visibility:hidden}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 6px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:64px;padding:8px 0;border-radius:14px;border:1px solid var(--cream2);background:var(--cream);text-align:center;font:500 12px/1.25 Outfit,sans-serif;color:var(--muted);transition:.2s}
+.days button b{display:block;font:700 21px/1.2 Outfit,sans-serif;color:var(--g8)}
+.days button.on{background:var(--g8);border-color:var(--g8);color:var(--gold2)}
+.days button.on b{color:#fff}
+.days button:disabled{opacity:.35}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.slots button{min-height:44px;border-radius:12px;border:1px solid var(--gold3);font:600 15px Outfit,sans-serif;color:var(--g8);background:#fff;transition:.2s}
+.slots button.on{background:var(--g8);color:var(--gold2);border-color:var(--g8)}
+.slots button:disabled{border-color:var(--cream2);color:#b8b0a0;background:transparent;text-decoration:line-through}
+.slots .em{grid-column:1/-1;font:14px Outfit,sans-serif;color:var(--muted);text-align:center;padding:8px 0}
+.form2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.fgx label{display:block;font:600 13px Outfit,sans-serif;color:var(--g7);margin:10px 0 5px}
+.fgx select{width:100%;font:16px Outfit,sans-serif;padding:12px 10px;border-radius:14px;border:1px solid var(--cream2);background:#fff;color:var(--ink)}
+.sumbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--gold3);font:600 17px Outfit,sans-serif;color:var(--g8)}
+.sumbar b{font-size:20px}
+.stt{display:inline-block;padding:2px 10px;border-radius:999px;font:600 12px/1.6 Outfit,sans-serif;white-space:nowrap}
+.stt.pendente{background:#fff1cc;color:#7a5410}.stt.confirmado,.stt.pago{background:#dff3e4;color:#16602f}.stt.concluido{background:#e4ecf7;color:#234e86}.stt.cancelado{background:#fdecea;color:#7a2219}
+.mped{display:grid;gap:4px;padding:12px 0;border-top:1px solid rgba(217,174,76,.25);font:14px/1.4 Outfit,sans-serif}
+.mped:first-of-type{border-top:0}
+.mped .h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:600;color:var(--g8)}
+.cartbar{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:12px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,58,35,.97);color:var(--cream);border-top:1px solid rgba(217,174,76,.6);box-shadow:0 -10px 24px -12px rgba(0,0,0,.45);transform:translateY(120%);transition:transform .4s var(--ease)}
+.cartbar.on{transform:none}
+.cartbar .t{flex:1;font:13px/1.3 Outfit,sans-serif}
+.cartbar .t b{display:block;font:700 19px Outfit,sans-serif;color:var(--gold2)}
+.cartbar .act{min-height:44px}
+.cartl{display:grid}
+.cartl .svc .n b{font-size:15px}
+.qrbox{display:grid;place-items:center;background:#fff;border-radius:18px;padding:12px;margin:12px auto;width:min(250px,78%);border:1px solid var(--cream2);min-height:120px}
+.qrbox svg{width:100%;height:auto;display:block}
+.pixcode{font:12px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;background:#fff;border:1px dashed var(--gold3);border-radius:12px;padding:10px;max-height:84px;overflow:auto;color:var(--ink)}
+.bigtot{text-align:center;font:800 30px Outfit,sans-serif;color:var(--g8);margin:4px 0}
+.bigtot small{display:block;font:500 13px Outfit,sans-serif;color:var(--muted)}
+.health .hl{padding:12px 0;border-top:1px solid rgba(217,174,76,.25)}
+.health .hl:first-of-type{border-top:0;padding-top:2px}
+.health .hl b{display:block;font:700 17px Lora,serif;color:var(--g8)}
+.health .hl small{display:block;font:14px/1.4 Outfit,sans-serif;color:var(--muted)}
+.health .hl .acts{margin-top:8px}
+.lbx{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;background:rgba(3,20,10,.96);opacity:0;transition:opacity .3s}
+.lbx.on{opacity:1}
+.lbx .bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 8px;color:var(--cream);font:500 14px Outfit,sans-serif}
+.lbx .bar span{flex:1}
+.lbx .bar button,.lbx .bar a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;flex:none}
+.lbx .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex}
+.lbx .sc img{display:block;width:100%;max-width:1000px;height:auto;margin:auto;cursor:zoom-in;transition:width .3s var(--ease)}
+.lbx.z .sc img{width:240%;max-width:none;cursor:zoom-out}
+.lbx .vid{flex:1;display:grid;place-items:center;padding:0 0 10px}
+.lbx iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}
+.lbx.vert iframe{width:auto;height:min(78vh,170vw);aspect-ratio:9/16;max-width:100%}
+.lbx .hint{color:#cfe0d3;font:13px Outfit,sans-serif;text-align:center;padding:8px 12px calc(env(safe-area-inset-bottom) + 14px)}
+.lbx .hint a{color:var(--gold2)}
+.lbl{display:block;font:600 13px Outfit,sans-serif;color:var(--g7);margin:6px 0 4px}
+.chkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.chk.inl{min-height:40px}
+.ped{border:1px solid #e6d9b5;border-radius:14px;padding:12px;margin-top:10px;background:#fff}
+.ped .h{display:flex;gap:8px;align-items:center;justify-content:space-between;font:700 15px Outfit,sans-serif;color:var(--g8)}
+.ped p{margin:6px 0 0;font:14px/1.45 Outfit,sans-serif;color:var(--ink)}
+.ped .row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.ped .row select{flex:1}
+.ped .row .ib{width:44px;height:44px;border-radius:12px;border:1px solid #e2a49c;color:#b0352a;display:grid;place-items:center;flex:none}
+.dayh{font:700 13px Outfit,sans-serif;color:var(--gold3);text-transform:uppercase;letter-spacing:.07em;margin:18px 0 0}
+.dayh:first-child{margin-top:4px}
+
+
 </style>
 <div class="ptr" id="ptr" aria-hidden="true"><div class="ptr-c"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg></div><span id="ptrT"></span></div>
 <div class="toast" id="toast"></div>
@@ -590,7 +731,7 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M8 3v5h7V3M7 21v-7h10v7"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4M16 17l5-5-5-5M21 12H9"/></symbol>
 <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18Z"/><path d="m9 13 2 2 4-4"/></symbol>
-<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 20h16"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 20h16"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 4h2.2l2.4 11.2h11.3L21 8H6"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17.2" cy="19.5" r="1.4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M3 18.5h18M4.5 18.5a7.5 7.5 0 0 1 15 0M12 11V8.5M10 8.5h4"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4" r="1.8"/><path d="m9.5 21 2.2-6.5 3 2.8V21M7.5 12.5l2-4.2 4 .9 2 3.6 3 1.2M11.7 14.5l-1.2-4.6"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.8-3.4Z"/></symbol><symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3.5h6v5.5h5.5v6H15v5.5H9V15H3.5V9H9Z"/></symbol><symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 2.8 21.2 12 12 21.2 2.8 12Z"/><path d="M8.2 12 12 8.2l3.8 3.8-3.8 3.8Z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </defs></svg>
 
 <script src="firebase-config.js"></script>
@@ -608,29 +749,40 @@ const b=(pt,en)=>({pt,en});
 const DEF={
  boasvindas:{titulo:'BEM-VINDO / WELCOME',l1:'Sua experiência na Amazônia\ncomeça aqui.',l2:'Your Amazon experience starts here.'},
  hero:'img/hero.jpeg',rodape:'img/rodape.jpg',
- contato:{whatsapp:'5593999999999',phone:'(93) 99999-9999',email:'contato@tapajosstay.com.br',texto:b('Dúvidas, pedidos ou qualquer imprevisto: chame no WhatsApp.','Questions, requests or anything unexpected: message us on WhatsApp.')},
- wifi:{ssid:'TapajosStay_5G',pass:'amazonia2026'},
- checkin:'14:00',checkout:'11:00',
+ contato:{whatsapp:'556599877272',phone:'(65) 9987-7272',email:'tapajosstay@gmail.com',texto:b('Dúvidas, pedidos ou qualquer imprevisto: chame no WhatsApp.','Questions, requests or anything unexpected: message us on WhatsApp.')},
+ wifi:{ssid:'Tapajós Stay',pass:'Tapaj@s2443'},
+ checkin:'15:00',checkout:'12:00',
  endereco:{texto:'Orla de Santarém, Santarém - PA',maps:'Orla de Santarém, Santarém - PA',mx:57.2,my:27.4,img:''},
- regras:[b('Silêncio entre 22h e 8h.','Quiet hours from 10 pm to 8 am.'),b('Não é permitido fumar dentro do apartamento.','No smoking inside the apartment.'),b('Visitas somente com aviso prévio ao anfitrião.','Visitors only with prior notice to the host.'),b('Desligue o ar-condicionado e as luzes ao sair.','Switch off the A/C and lights when you leave.'),b('Ao sair, tranque a porta e deixe a chave no local combinado.','When leaving, lock the door and leave the key in the agreed place.')],
- howto:[b('**Ar-condicionado:** controle na mesa de cabeceira; recomendamos 23 °C.','**A/C:** remote on the bedside table; we suggest 23 °C.'),b('**TV:** use o controle preto, botão Home para Netflix e YouTube.','**TV:** black remote, Home button for Netflix and YouTube.'),b('**Chuveiro:** girar para a esquerda deixa a água mais quente.','**Shower:** turn left for warmer water.'),b('**Cozinha:** utensílios na gaveta abaixo do fogão.','**Kitchen:** utensils in the drawer below the stove.')],
- lixo:b('Separe o lixo reciclável e deposite na lixeira do térreo. A coleta passa às segundas, quartas e sextas.','Please separate recyclables and use the bin on the ground floor. Collection on Mondays, Wednesdays and Fridays.'),
+ regras:[b('Silêncio entre 22h e 8h.','Quiet hours from 10 pm to 8 am.'),b('Não é permitido fumar dentro da suíte.','No smoking inside the suite.'),b('Desligue o ar-condicionado e as luzes ao sair.','Switch off the A/C and lights when you leave.'),{pt:'Ao sair, tranque a porta. **Verifique se a porta fechou corretamente.**',en:'When leaving, lock the door. **Make sure it has closed properly.**',x:true}],
+ howto:[b('**Ar-condicionado:** controle na mesa de cabeceira; recomendamos 23 °C.','**A/C:** remote on the bedside table; we suggest 23 °C.'),b('**TV:** use o controle preto, botão Home para Netflix, YouTube e outros.','**TV:** black remote, Home button for Netflix, YouTube and more.'),b('**Chuveiro:** girar para a esquerda deixa a água mais quente.','**Shower:** turn left for warmer water.')],
+ lixo:b('Leve seu lixo até a **lixeira grande da lavanderia**. As coletas ocorrem às segundas, quartas e sextas.','Take your trash to the **large bin in the laundry area**. Collection on Mondays, Wednesdays and Fridays.'),
+ suites:['01 · Onça Pintada','02 · Mico Leão Dourado','03 · Bicho Preguiça','04 · Pássaros da Amazônia'],
+ suite:{video:'',fotos:[],mapa:'img/mapa-suites.jpg',
+  acesso:{img:'img/acesso.jpg',video:'',texto:b('Siga o passo a passo para entrar no Tapajós Stay e abrir a sua suíte: leitor facial na fachada e fechadura com senha na porta.','Follow the steps to enter Tapajós Stay and open your suite: face reader at the entrance and keypad lock on your door.')},
+  itens:[{q:'01',n:b('Cama Queen luxo','Luxury queen bed'),v:1700},{q:'04',n:b('Travesseiros','Pillows'),v:240},{q:'04',n:b('Fronhas para travesseiro 300 fios','300-thread pillowcases'),v:257},{q:'01',n:b('Lençol baixo de colchão 200 fios','200-thread fitted sheet'),v:70},{q:'01',n:b('Lençol acima de colchão 200 fios','200-thread flat sheet'),v:70},{q:'01',n:b('Coberta King Size','King-size blanket'),v:294.22},{q:'02',n:b('Toalhas de banho Karsten 500 g/m²','Karsten bath towels 500 g/m²'),v:120},{q:'01',n:b('Toalha de rosto Karsten 500 g/m²','Karsten face towel 500 g/m²'),v:57.48},{q:'01',n:b('Rede','Hammock'),v:150},{q:'01',n:b('Estante completa com 02 gavetas','Shelf unit with 2 drawers'),v:3000},{q:'01',n:b('Cadeira Tramontina','Tramontina chair'),v:280},{q:'01',n:b('Smart TV Toshiba 40"','Toshiba 40" smart TV'),v:1400},{q:'01',n:b('Frigobar Media 68 litros','68-litre minibar'),v:900},{q:'01',n:b('Chaleira elétrica','Electric kettle'),v:78.9},{q:'01',n:b('Espelho de corpo inteiro','Full-length mirror'),v:600},{q:'01',n:b('Lixeira de metal','Metal bin'),v:42},{q:'01',n:b('Ar-condicionado Bravolt 12.000','Bravolt 12,000 BTU air conditioner'),v:2000},{q:'01',n:b('Espelho de banheiro','Bathroom mirror'),v:200},{q:'01',n:b('Secador de cabelos','Hair dryer'),v:119},{q:'01',n:b('Esterilizador de escova dental','Toothbrush sterilizer'),v:60},{q:'01',n:b('Chuveiro elétrico 200 V','200 V electric shower'),v:196},{q:'01',n:b('Cesto com haste para papel','Paper basket with stand'),v:70},{q:'01',n:b('Barco em melamina','Melamine boat tray'),v:90},{q:'03',n:b('Dispensers de banheiro','Bathroom dispensers'),v:160},{q:'02',n:b('Pratos de porcelana','Porcelain plates'),v:72},{q:'02',n:b('Canecas de porcelana','Porcelain mugs'),v:90},{q:'02',n:b('Copos de vidro','Glasses'),v:36},{q:'02',n:b('Facas','Knives'),v:23.8},{q:'02',n:b('Garfos','Forks'),v:22},{q:'02',n:b('Colheres','Spoons'),v:22}],
+  aviso:b('Em caso de dano ou extravio, o hóspede arcará com o reembolso dos valores descritos. O descumprimento das regras da casa pode gerar multa.','In case of damage or loss, the guest will reimburse the amounts listed. Breaking the house rules may result in a fine.')},
  explore:{titulo:b('A cidade dos dois rios','The city of two rivers'),texto:b('Santarém fica no oeste do Pará, onde o rio Tapajós encontra o Amazonas. É a porta de entrada para Alter do Chão, para a Floresta Nacional do Tapajós e para praias de água doce que surgem na época da seca.','Santarém lies in western Pará, where the Tapajós River meets the Amazon. It is the gateway to Alter do Chão, the Tapajós National Forest and freshwater beaches that appear in the dry season.'),img:'art:meet',dica:b('Leve protetor solar, repelente e garrafa de água. As praias de rio ficam maiores entre agosto e dezembro, quando o nível da água baixa.','Bring sunscreen, insect repellent and a water bottle. River beaches are biggest between August and December, when the water level drops.')},
  lugares:[
-  {n:b('Alter do Chão','Alter do Chão'),m:b('~40 min de carro','~40 min by car'),d:b('Vila à beira do Tapajós, com a famosa Ilha do Amor. Águas cristalinas, barracas de praia e pôr do sol inesquecível.','Riverside village on the Tapajós with the famous Ilha do Amor. Crystal-clear water, beach huts and an unforgettable sunset.'),q:'Alter do Chão, Santarém - PA',img:'img/hero.jpeg',mx:34.39,my:37.97},
-  {n:b('Encontro das Águas','Meeting of the Waters'),m:b('Em frente à orla','In front of the waterfront'),d:b('As águas azuis do Tapajós correm lado a lado com as águas barrentas do Amazonas, sem se misturar. Visível da orla e de barco.','The blue Tapajós and the muddy Amazon flow side by side without mixing. Visible from the waterfront and by boat.'),q:'Encontro das Águas Santarém',img:'art:meet',mx:62.5,my:21.2},
-  {n:b('Orla de Santarém','Santarém Waterfront'),m:b('Centro','Downtown'),d:b('Calçadão à beira-rio para caminhar no fim da tarde, com bares, sorveterias e vista para os barcos.','Riverside promenade for an evening stroll, with bars, ice-cream shops and views of the boats.'),q:'Orla de Santarém',img:'art:orla',mx:58.4,my:21.6},
-  {n:b('Ponta de Pedras','Ponta de Pedras'),m:b('~50 min de carro','~50 min by car'),d:b('Praia mais tranquila, perfeita para relaxar e ver o sol se pôr sobre o rio.','A quieter beach, perfect for relaxing and watching the sun set over the river.'),q:'Ponta de Pedras Santarém PA',img:'art:sunset',mx:41.3,my:24.6},
-  {n:b('Floresta Nacional do Tapajós','Tapajós National Forest'),m:b('Passeio de dia inteiro','Full-day trip'),d:b('Trilhas na floresta com árvores gigantes, como a samaúma, e comunidades ribeirinhas. Ideal com guia local.','Rainforest trails with giant trees such as the kapok, and riverside communities. Best with a local guide.'),q:'Floresta Nacional do Tapajós',img:'art:forest',mx:26.3,my:90.2},
-  {n:b('Mercadão 2000','Mercadão 2000 Market'),m:b('Centro','Downtown'),d:b('Mercado popular com frutas regionais, peixes, farinha e artesanato. Vá pela manhã.','Popular market with regional fruit, fish, cassava flour and crafts. Go in the morning.'),q:'Mercadão 2000 Santarém',img:'art:market',mx:60.4,my:25.6}
+  {n:b('Alter do Chão','Alter do Chão'),m:b('~40 min de carro','~40 min by car'),d:b('Vila à beira do Tapajós, com a famosa Ilha do Amor. Águas cristalinas, barracas de praia e pôr do sol inesquecível.','Riverside village on the Tapajós with the famous Ilha do Amor. Crystal-clear water, beach huts and an unforgettable sunset.'),q:'Alter do Chão, Santarém - PA',img:'img/hero.jpeg',mx:34.39,my:37.97,c:'tur'},
+  {n:b('Encontro das Águas','Meeting of the Waters'),m:b('Em frente à orla','In front of the waterfront'),d:b('As águas azuis do Tapajós correm lado a lado com as águas barrentas do Amazonas, sem se misturar. Visível da orla e de barco.','The blue Tapajós and the muddy Amazon flow side by side without mixing. Visible from the waterfront and by boat.'),q:'Encontro das Águas Santarém',img:'art:meet',mx:62.5,my:21.2,c:'tur'},
+  {n:b('Orla de Santarém','Santarém Waterfront'),m:b('Centro','Downtown'),d:b('Calçadão à beira-rio para caminhar no fim da tarde, com bares, sorveterias e vista para os barcos.','Riverside promenade for an evening stroll, with bars, ice-cream shops and views of the boats.'),q:'Orla de Santarém',img:'art:orla',mx:58.4,my:21.6,c:'tur'},
+  {n:b('Ponta de Pedras','Ponta de Pedras'),m:b('~50 min de carro','~50 min by car'),d:b('Praia mais tranquila, perfeita para relaxar e ver o sol se pôr sobre o rio.','A quieter beach, perfect for relaxing and watching the sun set over the river.'),q:'Ponta de Pedras Santarém PA',img:'art:sunset',mx:41.3,my:24.6,c:'tur'},
+  {n:b('Floresta Nacional do Tapajós','Tapajós National Forest'),m:b('Passeio de dia inteiro','Full-day trip'),d:b('Trilhas na floresta com árvores gigantes, como a samaúma, e comunidades ribeirinhas. Ideal com guia local.','Rainforest trails with giant trees such as the kapok, and riverside communities. Best with a local guide.'),q:'Floresta Nacional do Tapajós',img:'art:forest',mx:26.3,my:90.2,c:'tur'},
+  {n:b('Mercadão 2000','Mercadão 2000 Market'),m:b('Centro','Downtown'),d:b('Mercado popular com frutas regionais, peixes, farinha e artesanato. Vá pela manhã.','Popular market with regional fruit, fish, cassava flour and crafts. Go in the morning.'),q:'Mercadão 2000 Santarém',img:'art:market',mx:60.4,my:25.6,c:'tur'},
+  {n:b('Padaria Pão Nosso','Pão Nosso Bakery'),m:b('A pé','On foot'),d:b('Padaria','Bakery'),q:'Padaria Pão Nosso Santarém PA',img:'',mx:55.60,my:29.00,c:'pe'},
+  {n:b('Carne de Sol São Lucas','Carne de Sol São Lucas'),m:b('A pé','On foot'),d:b('Carne de sol','Sun-dried beef'),q:'Carne de Sol São Lucas Santarém PA',img:'',mx:58.60,my:28.60,c:'pe'},
+  {n:b('Carne de Sol Gavião','Carne de Sol Gavião'),m:b('A pé','On foot'),d:b('Carne de sol','Sun-dried beef'),q:'Carne de Sol Gavião Santarém PA',img:'',mx:56.40,my:25.90,c:'pe'},
+  {n:b('Dois Irmãos','Dois Irmãos'),m:b('A pé','On foot'),d:b('',''),q:'Dois Irmãos Santarém PA',img:'',mx:59.00,my:26.40,c:'pe'},
+  {n:b('Mercado Frigo Norte','Frigo Norte Market'),m:b('A pé','On foot'),d:b('Mercado','Grocery'),q:'Mercado Frigo Norte Santarém PA',img:'',mx:55.30,my:27.20,c:'pe'},
+  {n:b('Droga Shop','Droga Shop'),m:b('A pé','On foot'),d:b('Farmácia','Pharmacy'),q:'Droga Shop Santarém PA',img:'',mx:58.10,my:30.00,c:'pe'}
  ],
- pratos:[{n:b('Tacacá','Tacacá'),d:b('Caldo quente de tucupi com jambu e camarão.','Hot tucupi broth with jambu leaves and shrimp.')},{n:b('Peixe na brasa','Grilled fish'),d:b('Tambaqui ou pirarucu, assados na hora.','Tambaqui or pirarucu, grilled to order.')},{n:b('Açaí','Açaí'),d:b('Puro, com farinha ou com peixe frito.','Plain, with cassava flour or with fried fish.')},{n:b('Pato no tucupi','Duck in tucupi'),d:b('Clássico paraense, de festa.','Classic festive dish from Pará.')},{n:b('Caldeirada','Caldeirada'),d:b('Peixe cozido com legumes e cheiro-verde.','Fish stew with vegetables and herbs.')},{n:b('Sorvete regional','Regional ice cream'),d:b('Cupuaçu, bacuri, taperebá…','Cupuaçu, bacuri, taperebá…')}],
+ pratos:[{id:'tacaca',n:b('Tacacá','Tacacá'),d:b('Caldo quente de tucupi com jambu e camarão.','Hot tucupi broth with jambu leaves and shrimp.')},{id:'peixe',n:b('Peixe na brasa','Grilled fish'),d:b('Tambaqui ou pirarucu, assados na hora.','Tambaqui or pirarucu, grilled to order.')},{id:'acai',n:b('Açaí','Açaí'),d:b('Puro, com farinha ou com peixe frito.','Plain, with cassava flour or with fried fish.')},{id:'pato',n:b('Pato no tucupi','Duck in tucupi'),d:b('Clássico paraense, de festa.','Classic festive dish from Pará.')},{id:'caldeirada',n:b('Caldeirada','Caldeirada'),d:b('Peixe cozido com legumes e cheiro-verde.','Fish stew with vegetables and herbs.')},{id:'sorvete',n:b('Sorvete regional','Regional ice cream'),d:b('Cupuaçu, bacuri, taperebá…','Cupuaçu, bacuri, taperebá…')}],
  restaurantes:[
-  {n:'Sabor do Tapajós',c:'reg',d:b('Cozinha regional com vista para o rio.','Regional cuisine with river view.'),p:'$$',r:5,q:'',wa:'',img:''},
-  {n:'Casa do Tambaqui',c:'pei',d:b('Peixes na brasa e caldeiradas.','Grilled fish and stews.'),p:'$$',r:5,q:'',wa:'',img:''},
-  {n:'Tacacá da Esquina',c:'reg',d:b('O tacacá mais pedido do fim de tarde.','The go-to late-afternoon tacacá.'),p:'$',r:4,q:'',wa:'',img:''},
-  {n:'Café Ribeirinho',c:'caf',d:b('Café da manhã regional e tapiocas.','Regional breakfast and tapiocas.'),p:'$',r:4,q:'',wa:'',img:''},
-  {n:'Gelato Amazônia',c:'doc',d:b('Sorvetes de frutas da floresta.','Rainforest fruit ice creams.'),p:'$',r:5,q:'',wa:'',img:''}
+  {n:'Sabor do Tapajós',c:'reg',d:b('Cozinha regional com vista para o rio.','Regional cuisine with river view.'),p:'$$',r:5,q:'',wa:'',img:'',t:{pato:true,caldeirada:true,peixe:true},dest:true,fotos:[],end:''},
+  {n:'Casa do Tambaqui',c:'pei',d:b('Peixes na brasa e caldeiradas.','Grilled fish and stews.'),p:'$$',r:5,q:'',wa:'',img:'',t:{peixe:true,caldeirada:true},dest:true,fotos:[],end:''},
+  {n:'Tacacá da Esquina',c:'reg',d:b('O tacacá mais pedido do fim de tarde.','The go-to late-afternoon tacacá.'),p:'$',r:4,q:'',wa:'',img:'',t:{tacaca:true},dest:false,fotos:[],end:''},
+  {n:'Café Ribeirinho',c:'caf',d:b('Café da manhã regional e tapiocas.','Regional breakfast and tapiocas.'),p:'$',r:4,q:'',wa:'',img:'',t:{acai:true},dest:false,fotos:[],end:''},
+  {n:'Gelato Amazônia',c:'doc',d:b('Sorvetes de frutas da floresta.','Rainforest fruit ice creams.'),p:'$',r:5,q:'',wa:'',img:'',t:{sorvete:true},dest:false,fotos:[],end:''}
  ],
  passeios:[
   {n:b('Encontro das Águas de barco','Meeting of the Waters by boat'),d:b('Navegue até a linha onde o Tapajós e o Amazonas se encontram. Com sorte, você verá botos.','Sail to the line where the Tapajós meets the Amazon. With luck, you will spot river dolphins.'),t:b('~2 h','~2 h'),w:b('Manhã','Morning'),img:'art:meet',wa:''},
@@ -647,6 +799,14 @@ const DEF={
   {n:'Carlos Mendes',car:b('Sedan com ar · 4 lugares','Air-conditioned sedan · 4 seats'),l:b('Português','Portuguese'),wa:'5593999990001',img:''},
   {n:'Ana Souza',car:b('SUV · 6 lugares · aeroporto','SUV · 6 seats · airport runs'),l:b('Português, inglês','Portuguese, English'),wa:'5593999990002',img:''}
  ],
+ servicos:{texto:b('Escolha os serviços, o dia e o horário. A solicitação vai direto para o WhatsApp do anfitrião, que confirma o atendimento.','Choose the services, the day and the time. Your request goes straight to the host on WhatsApp, who will confirm it.'),
+  itens:[{n:b('Limpeza de quarto','Room cleaning'),d:b('Segunda a sexta','Monday to Friday'),v:30},{n:b('Troca de enxoval completo','Full linen change'),d:b('',''),v:50},{n:b('Toalha de banho','Bath towel'),d:b('Troca avulsa','Single item'),v:10},{n:b('Toalha de rosto','Face towel'),d:b('Troca avulsa','Single item'),v:7},{n:b('Cobertor','Blanket'),d:b('Troca avulsa','Single item'),v:30},{n:b('Fronha de travesseiro','Pillowcase'),d:b('Troca avulsa','Single item'),v:7},{n:b('Lençol de cama','Bed sheet'),d:b('Troca avulsa','Single item'),v:20},{n:b('Lençol baixo de colchão','Fitted sheet'),d:b('Troca avulsa','Single item'),v:20},{n:b('Travesseiro + fronha','Pillow + pillowcase'),d:b('Troca avulsa','Single item'),v:30},{n:b('Lavanderia','Laundry'),d:b('Taxa única','One-off fee'),v:20}],
+  dias:{1:true,2:true,3:true,4:true,5:true},horarios:'09:00, 10:00, 11:00, 14:00, 15:00, 16:00',vagas:1,prazo:14},
+ mercadinho:{texto:b('Pegue o que precisar e adicione ao carrinho. O carrinho fica salvo no seu celular: pague tudo de uma vez pelo PIX, quando quiser.','Take what you need and add it to the cart. The cart stays saved on your phone: pay everything at once by PIX, whenever you like.'),foto:'',
+  produtos:[{id:'agua',n:b('Água mineral 500 ml','Mineral water 500 ml'),v:4,img:''},{id:'refri',n:b('Refrigerante lata','Soft drink can'),v:6,img:''},{id:'suco',n:b('Suco de caixinha','Boxed juice'),v:5,img:''},{id:'choc',n:b('Chocolate','Chocolate'),v:7,img:''},{id:'bisc',n:b('Biscoito','Cookies'),v:5,img:''},{id:'cafe',n:b('Café solúvel (sachê)','Instant coffee (sachet)'),v:3,img:''}],
+  pix:{chave:'',nome:'Tapajos Stay',cidade:'Santarem'}},
+ saude:[{n:b('UPA 24h','24-hour emergency care (UPA)'),end:'',q:'UPA 24 horas Santarém PA'},{n:b('Unimed Santarém','Unimed Santarém'),end:'',q:'Unimed Santarém PA'}],
+ _v:2,
  emergencias:[{num:'190',l:b('Polícia','Police')},{num:'192',l:b('SAMU','Ambulance')},{num:'193',l:b('Bombeiros','Fire dept.')}]
 };
 const CATS=[['reg',b('Regional','Regional')],['pei',b('Peixes','Fish')],['caf',b('Cafés','Cafés')],['lan',b('Lanches','Snacks')],['doc',b('Doces e sorvetes','Sweets')],['bar',b('Bares','Bars')]];
@@ -666,11 +826,11 @@ const T={
   ok:{pt:'Entendi',en:'Got it'},installed:{pt:'App instalado ✓',en:'App installed ✓'},admin:{pt:'Administrador',en:'Administrator'}
 };
 const S=[
- {id:'apartamento',ic:'home',t:b('Meu apartamento','My apartment'),s:b('Tudo o que você precisa para se sentir em casa.','Everything you need to feel at home.')},
- {id:'explore',ic:'compass',t:b('Explore Santarém','Explore Santarém'),s:b('A Pérola do Tapajós, onde os rios se encontram.','The Pearl of the Tapajós, where the rivers meet.')},
- {id:'mapa',ic:'map',t:b('Mapa turístico','Tourist map'),s:b('Toque nos pontos para ver detalhes e rotas.','Tap the pins for details and directions.')},
+ {id:'apartamento',ic:'home',t:b('Minha suíte','My suite'),s:b('Tudo o que você precisa para se sentir em casa.','Everything you need to feel at home.')},
+ {id:'explore',ic:'compass',t:b('Explore Santarém','Explore Santarém'),s:b('Lugares, passeios e o mapa turístico da Pérola do Tapajós.','Places, tours and the tourist map of the Pearl of the Tapajós.')},
  {id:'comer',ic:'food',t:b('Onde comer','Where to eat'),s:b('Sabores da floresta e do rio.','Flavours of the forest and the river.')},
- {id:'passeios',ic:'boat',t:b('Passeios','Tours'),s:b('Praias de rio, floresta e o pôr do sol mais bonito.','River beaches, rainforest and unforgettable sunsets.')},
+ {id:'servicos',ic:'bell',t:b('Serviços','Services'),s:b('Limpeza, enxoval e lavanderia com dia e horário marcados.','Cleaning, linen and laundry, booked for the day and time you choose.')},
+ {id:'mercadinho',ic:'cart',t:b('Mercadinho','Mini market'),s:b('Pegue, adicione ao carrinho e pague no PIX.','Grab it, add it to the cart and pay by PIX.')},
  {id:'parceiros',ic:'hand',t:b('Parceiros','Partners'),s:b('Descontos exclusivos para hóspedes.','Exclusive discounts for guests.')},
  {id:'motoristas',ic:'car',t:b('Motoristas particulares','Private drivers'),s:b('Motoristas de confiança, indicados por nós.','Trusted drivers we recommend.')},
  {id:'contato',ic:'chat',t:b('Fale conosco','Contact us'),s:b('Estamos aqui para ajudar, a qualquer hora.','We are here to help, any time.')}
@@ -679,10 +839,19 @@ const S=[
 /* ---------- utilidades ---------- */
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
+const fillDef=(o,df)=>{if(!o||typeof o!=='object'||Array.isArray(o))return clone(df);for(const k in df){if(o[k]===undefined)o[k]=clone(df[k]);else if(df[k]&&typeof df[k]==='object'&&!Array.isArray(df[k])&&!('pt' in df[k]))o[k]=fillDef(o[k],df[k])}return o};
 const norm=d=>{const o=clone(DEF);if(d&&typeof d==='object')for(const k in d)o[k]=d[k];
+ // conteúdo enviado pelo cliente (dez/2026): aplicado uma única vez sobre o que já estava salvo
+ if(d&&typeof d==='object'&&(d._v||0)<2){['wifi','checkin','checkout','regras','howto','lixo','contato'].forEach(k=>o[k]=clone(DEF[k]));
+  const has=new Set((o.lugares||[]).map(l=>l.n&&l.n.pt));o.lugares=[...(o.lugares||[]),...DEF.lugares.filter(l=>l.c==='pe'&&!has.has(l.n.pt)).map(clone)];o._v=2}
+ ['suite','servicos','mercadinho'].forEach(k=>o[k]=fillDef(o[k],DEF[k]));
+ ['suites','saude'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=clone(DEF[k])});
  // posições antigas (mapa ilustrativo) → posições no mapa real
  const fix=(it,df)=>{if(it&&it.mx==null){it.mx=df?df.mx:55;it.my=df?df.my:32}};
- fix(o.endereco,DEF.endereco);(o.lugares||[]).forEach(l=>fix(l,DEF.lugares.find(x=>x.n.pt===(l.n&&l.n.pt))));
+ fix(o.endereco,DEF.endereco);(o.lugares||[]).forEach(l=>{fix(l,DEF.lugares.find(x=>x.n.pt===(l.n&&l.n.pt)));if(!l.c)l.c='tur'});
+ (o.pratos||[]).forEach((p,i)=>{if(!p.id){const df=DEF.pratos.find(x=>x.n.pt===(p.n&&p.n.pt));p.id=df?df.id:'p'+i}});
+ (o.restaurantes||[]).forEach(r=>{const df=DEF.restaurantes.find(x=>x.n===r.n);if(!r.t||typeof r.t!=='object')r.t=df?clone(df.t):{};if(r.dest==null)r.dest=df?df.dest:false;if(!Array.isArray(r.fotos))r.fotos=[];if(r.end==null)r.end=''});
+ (o.mercadinho.produtos||[]).forEach((p,i)=>{if(!p.id)p.id='x'+i});
  return o};
 let DATA=norm(JSON.parse(LS.get('ts-cache')||'null'));
 let lang=LS.get('ts-lang')||'pt';
@@ -695,6 +864,14 @@ const I=(n,st='')=>`<svg class="i" ${st}><use href="#i-${n}"/></svg>`;
 const gmaps=q=>{q=String(q||'').trim();return /^https?:\/\//i.test(q)?q:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
 const digits=s=>String(s||'').replace(/\D/g,'');
 const wa=(n,msg)=>'https://wa.me/'+digits(n)+(msg?'?text='+encodeURIComponent(msg):'');
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const amaps=q=>'https://maps.apple.com/?q='+encodeURIComponent(q);
+const num=v=>{if(typeof v==='number')return v;let t=String(v??'').replace(/[^\d,.-]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');return +t||0};
+const brl=v=>'R$ '+num(v).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const z2=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${z2(d.getMonth()+1)}-${z2(d.getDate())}`;
+const DOW={pt:['dom','seg','ter','qua','qui','sex','sáb'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
+const dataLeg=(d,h)=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:`${DOW.pt[x.getDay()]}, ${z2(x.getDate())}/${z2(x.getMonth()+1)}${h?' às '+h:''}`};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast(L(T.copied))}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(L(T.copied))}catch(_){}a.remove()}}
 const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
@@ -735,6 +912,21 @@ const store={mode:'demo',user:null,fb:null,err:'',
   else if(!LS.set('ts-img-'+id,u))throw new Error('Sem espaço neste navegador para a imagem.');
   imgCache[id]=u;return 'db:'+id;
  },
+ /* pedidos (serviços e mercadinho) e agenda de horários */
+ async addPedido(p,ag){
+  if(this.mode==='firebase'){const F=this.fb.F,db=this.fb.db,pr=F.doc(F.collection(db,'pedidos'));let ar=null;
+   if(ag){ar=F.doc(F.collection(db,'agenda'));p={...p,ag:ar.id}}
+   await F.setDoc(pr,p);if(ar)await F.setDoc(ar,{d:ag.d,h:ag.h,p:pr.id});return pr.id}
+  const id='d'+Date.now().toString(36),all=this._lj('ts-demo-ped',{});if(ag){const a=this._lj('ts-demo-ag',[]),aid='a'+Date.now().toString(36);a.push({id:aid,d:ag.d,h:ag.h,p:id});LS.set('ts-demo-ag',JSON.stringify(a));p={...p,ag:aid}}
+  all[id]=p;LS.set('ts-demo-ped',JSON.stringify(all));return id},
+ async getPedido(id){if(this.mode==='firebase'){const s=await this.fb.F.getDoc(this.ref('pedidos',id));return s.exists()?s.data():null}return this._lj('ts-demo-ped',{})[id]||null},
+ async listPedidos(){if(this.mode==='firebase'){const F=this.fb.F,q=F.query(F.collection(this.fb.db,'pedidos'),F.orderBy('criado','desc'),F.limit(400));return (await F.getDocs(q)).docs.map(d=>({id:d.id,...d.data()}))}
+  return Object.entries(this._lj('ts-demo-ped',{})).map(([id,p])=>({id,...p})).sort((a,b)=>b.criado-a.criado)},
+ async updPedido(id,o){if(this.mode==='firebase')return this.fb.F.updateDoc(this.ref('pedidos',id),o);const all=this._lj('ts-demo-ped',{});if(all[id])Object.assign(all[id],o);LS.set('ts-demo-ped',JSON.stringify(all))},
+ async delPedido(id){if(this.mode==='firebase')return this.fb.F.deleteDoc(this.ref('pedidos',id));const all=this._lj('ts-demo-ped',{});delete all[id];LS.set('ts-demo-ped',JSON.stringify(all))},
+ async agenda(from){if(this.mode==='firebase'){const F=this.fb.F,q=F.query(F.collection(this.fb.db,'agenda'),F.where('d','>=',from));return (await F.getDocs(q)).docs.map(d=>({id:d.id,...d.data()}))}return this._lj('ts-demo-ag',[]).filter(a=>a.d>=from)},
+ async delAgenda(id){if(!id)return;if(this.mode==='firebase')return this.fb.F.deleteDoc(this.ref('agenda',id));LS.set('ts-demo-ag',JSON.stringify(this._lj('ts-demo-ag',[]).filter(a=>a.id!==id)))},
+ _lj(k,df){try{return JSON.parse(LS.get(k)||'null')||df}catch(_){return df}},
  async login(e,p){
   if(this.mode==='firebase'){const c=await this.fb.U.signInWithEmailAndPassword(this.fb.auth,e,p);this.user=c.user;return}
   if(p!=='admin')throw new Error('Senha incorreta.');
@@ -774,7 +966,8 @@ function setImg(el,ref){
  if(/^img\/hero\.(jpg|jpeg|webp)$/.test(ref)){el.style.backgroundImage='url("img/hero.jpeg"),url("img/hero.jpg")';return}   // foto padrão da praia
  el.style.backgroundImage=`url("${ref.replace(/["\\\n]/g,'')}")`;
 }
-function hydrate(root=document){root.querySelectorAll('[data-src]').forEach(el=>{if(el.dataset.h!==el.dataset.src){el.dataset.h=el.dataset.src;setImg(el,el.dataset.src)}})}
+function hydrate(root=document){root.querySelectorAll('[data-src]').forEach(el=>{if(el.dataset.h!==el.dataset.src){el.dataset.h=el.dataset.src;setImg(el,el.dataset.src)}});
+ root.querySelectorAll('img[data-dbimg^="db:"]').forEach(im=>{const id=im.dataset.dbimg.slice(3);store.img(id).then(u=>{if(u)im.src=u}).catch(()=>{})})}
 
 const app=$('#app');
 app.addEventListener('scroll',()=>{if(app.scrollTop)app.scrollTop=0});
@@ -799,29 +992,182 @@ function renderHome(){
 /* ---------- páginas do hóspede ---------- */
 const card=(h,cls='')=>`<article class="card ${cls}">${h}</article>`;
 const pic=(ref,lbl)=>ref?`<div class="pic" data-src="${esc(ref)}">${lbl?`<span>${esc(lbl)}</span>`:''}</div>`:'';
-const mapsBtn=(q,gold)=>q?`<div class="acts"><a class="act ${gold?'gold':''}" href="${gmaps(q)}" target="_blank" rel="noopener">${I('ext')}${L(T.maps)}</a></div>`:'';
-const aptPin=()=>({k:'apt',n:b('Seu apartamento','Your apartment'),m:b('Você está aqui','You are here'),d:b(DATA.endereco.texto,DATA.endereco.texto),q:DATA.endereco.maps,mx:DATA.endereco.mx,my:DATA.endereco.my,img:DATA.endereco.img||''});
-const allPins=()=>[aptPin(),...DATA.lugares];
+/* rotas: no iPhone aparecem Apple Maps e Google Maps; nos outros aparelhos, Google Maps */
+const mapsBtn=(q,gold,ap,sm)=>{if(!q&&!ap)return '';const c='act'+(sm?' sm':'');
+ const g=`<a class="${c}${gold&&!isIOS?' gold':''}" href="${gmaps(q||ap)}" target="_blank" rel="noopener">${I('ext')}Google Maps</a>`;
+ if(!isIOS)return `<div class="acts">${g}</div>`;
+ const a=`<a class="${c}${gold?' gold':''}" href="${amaps(ap||q)}" target="_blank" rel="noopener">${I('map')}Apple Maps</a>`;
+ return `<div class="acts">${a}${g}</div>`};
+const apq=(n,end)=>end||(L(n)+', Santarém - PA');
+const aptPin=()=>({k:'apt',n:b('Tapajós Stay','Tapajós Stay'),m:b('Você está aqui','You are here'),d:b(DATA.endereco.texto,DATA.endereco.texto),q:DATA.endereco.maps,ap:DATA.endereco.texto,mx:DATA.endereco.mx,my:DATA.endereco.my,img:DATA.endereco.img||''});
+let mfil='all',etab='lugares';
+const allPins=()=>[aptPin(),...DATA.lugares.filter(l=>mfil==='all'||(l.c||'tur')===mfil).map(l=>({...l,ap:apq(l.n,l.end)}))];
 const R={
- apartamento(){const D=DATA;return card(`<h4>${I('wifi')}Wi-Fi</h4><div class="wrow"><div><small>${L(T.wifiNet)}</small><b>${esc(D.wifi.ssid)}</b></div></div><div class="wrow"><div><small>${L(T.wifiPass)}</small><b>${esc(D.wifi.pass)}</b></div><button class="cbtn" data-copy="${esc(D.wifi.pass)}">${I('copy','style="width:18px;height:18px"')}${L(T.copy)}</button></div>`,'wifi')
-  +card(`<h4>${I('key')}Check-in & Check-out</h4><div class="kv"><div><small>Check-in</small><b>${esc(D.checkin)}</b></div><div><small>Check-out</small><b>${esc(D.checkout)}</b></div></div>`)
-  +(D.regras.length?card(`<h4>${I('rules')}${lang==='pt'?'Regras da casa':'House rules'}</h4><ul>${D.regras.map(r=>`<li><span>${fmt(r)}</span></li>`).join('')}</ul>`):'')
-  +(D.howto.length?card(`<h4>${I('tool')}${lang==='pt'?'Como usar':'How to use'}</h4><ul>${D.howto.map(r=>`<li><span>${fmt(r)}</span></li>`).join('')}</ul>`):'')
-  +(L(D.lixo)?card(`<h4>${I('trash')}${lang==='pt'?'Lixo e reciclagem':'Trash & recycling'}</h4><p>${fmt(D.lixo)}</p>`):'')
-  +card(`<h4>${I('pin')}${lang==='pt'?'Localização':'Location'}</h4><p>${esc(D.endereco.texto)}</p>${mapsBtn(D.endereco.maps)}`)},
- explore(){const E=DATA.explore;return card(`${pic(E.img)}<h4>${tx(E.titulo)}</h4><p>${fmt(E.texto)}</p>`)
-  +DATA.lugares.map(p=>card(`${pic(p.img,L(p.m))}<h4>${tx(p.n)}</h4><p>${fmt(p.d)}</p>${mapsBtn(p.q)}`)).join('')
-  +(L(E.dica)?card(`<h4>${I('sun')}${lang==='pt'?'Dica do anfitrião':'Host tip'}</h4><p>${fmt(E.dica)}</p>`):'')},
- mapa(){return `<div class="card mapcard vis" id="gMap"></div><div class="mchips" id="mchips">${allPins().map((p,i)=>`<button data-mp="${i}">${I(i?'pin':'home')}${tx(p.n)}</button>`).join('')}</div>`},
- comer(){const used=new Set(DATA.restaurantes.map(r=>r.c));return (DATA.pratos.length?card(`<h4>${I('star')}${lang==='pt'?'Prove os sabores daqui':'Taste the local flavours'}</h4><div class="dish">${DATA.pratos.map(d=>`<div><b>${tx(d.n)}</b><small>${tx(d.d)}</small></div>`).join('')}</div>`):'')
-  +`<div class="chips" id="fcats"><button data-fc="all" class="on">${lang==='pt'?'Todos':'All'}</button>${CATS.filter(c=>used.has(c[0])).map(c=>`<button data-fc="${c[0]}">${L(c[1])}</button>`).join('')}</div><div id="flist" style="display:grid;gap:14px"></div>`},
+ apartamento(){const D=DATA,U=D.suite,P=lang==='pt';
+  const acc=(id,ic,t,sub,body,open)=>`<details class="card acc" data-acc="${id}"${open?' open':''}><summary>${I(ic)}<span class="ttl">${t}${sub?`<small>${sub}</small>`:''}</span><span class="chev">${I('chev')}</span></summary><div class="accb">${body}</div></details>`;
+  const vbtn=(u,t)=>u?`<div class="acts"><button class="act gold" data-yt="${esc(u)}">${I('play')}${t}</button></div>`:'';
+  const thumb=(ref,crop)=>ref?`<button class="thumb${crop?' crop':''}" data-zoom="${esc(ref)}" aria-label="${P?'Ampliar imagem':'Zoom image'}"><img src="${esc(/^db:/.test(ref)?'':ref)}" data-dbimg="${esc(ref)}" alt="" loading="lazy"><span>${I('zoom')}${P?'Ampliar':'Zoom'}</span></button>`:'';
+  const tot=U.itens.reduce((t,i)=>t+num(i.v),0);
+  return (U.fotos.length||U.video?acc('fotos','img',P?'Fotos e vídeo':'Photos and video',P?'Conheça o Tapajós Stay':'Get to know Tapajós Stay',(U.fotos.length?`<div class="gal">${U.fotos.map(f=>`<div class="ph" data-src="${esc(f)}" data-zoom="${esc(f)}"></div>`).join('')}</div>`:'')+vbtn(U.video,P?'Assistir ao vídeo institucional':'Watch the video')):'')
+  +acc('wifi','wifi','Wi-Fi',esc(D.wifi.ssid),`<div class="wrow" style="border-top:0;padding-top:0"><div><small>${L(T.wifiNet)}</small><b>${esc(D.wifi.ssid)}</b></div></div><div class="wrow"><div><small>${L(T.wifiPass)}</small><b>${esc(D.wifi.pass)}</b></div><button class="cbtn" data-copy="${esc(D.wifi.pass)}">${I('copy','style="width:18px;height:18px"')}${L(T.copy)}</button></div>`,true)
+  +acc('check','clock','Check-in & Check-out',`${esc(D.checkin)} · ${esc(D.checkout)}`,`<div class="kv"><div><small>Check-in</small><b>${esc(D.checkin)}</b></div><div><small>Check-out</small><b>${esc(D.checkout)}</b></div></div>`)
+  +(U.acesso.img||U.acesso.video||L(U.acesso.texto)?acc('acesso','key',P?'Como acessar':'How to get in',P?'Leitor facial e fechadura da suíte':'Face reader and suite lock',(L(U.acesso.texto)?`<p>${fmt(U.acesso.texto)}</p>`:'')+thumb(U.acesso.img,1)+vbtn(U.acesso.video,P?'Assistir ao vídeo do tutorial':'Watch the tutorial video')):'')
+  +(U.mapa?acc('mapa','map',P?'Mapa das suítes':'Suite map',P?'Encontre a sua suíte':'Find your suite',thumb(U.mapa,1)):'')
+  +(D.regras.length?acc('regras','rules',P?'Regras da casa':'House rules','',`<ul>${D.regras.map(r=>`<li${r.x?' class="dest"':''}><span>${fmt(r)}</span></li>`).join('')}</ul>`):'')
+  +(D.howto.length?acc('howto','tool',P?'Como usar':'How to use',P?'Ar-condicionado, TV e chuveiro':'A/C, TV and shower',`<ul>${D.howto.map(r=>`<li><span>${fmt(r)}</span></li>`).join('')}</ul>`):'')
+  +(L(D.lixo)?acc('lixo','trash',P?'Lixo':'Trash','',`<p>${fmt(D.lixo)}</p>`):'')
+  +(U.itens.length?acc('itens','list',P?'Itens da suíte e valores':'Suite items and values',P?`${U.itens.length} itens · total ${brl(tot)}`:`${U.itens.length} items · total ${brl(tot)}`,`<table class="itab">${U.itens.map(i=>`<tr><td class="q">${esc(i.q)}</td><td>${tx(i.n)}</td><td class="v">${brl(i.v)}</td></tr>`).join('')}<tr class="tot"><td></td><td>Total</td><td class="v">${brl(tot)}</td></tr></table>${L(U.aviso)?`<div class="warn">${I('alert')}<span>${fmt(U.aviso)}</span></div>`:''}`):'')},
+ explore(){return `<div class="chips etabs" id="etabs">${ETABS.map(([k,ic,t])=>`<button data-et="${k}"${k===etab?' class="on"':''}>${I(ic,'style="width:18px;height:18px"')}${L(t)}</button>`).join('')}</div><div id="ebody" style="display:grid;gap:14px"></div>`},
+ mapa(){const P=lang==='pt';return `<div class="chips mfil" id="mfil">${[['all',P?'Todos':'All'],['tur',P?'Pontos turísticos':'Sights'],['pe',P?'Para ir a pé':'On foot']].map(([k,t])=>`<button data-mf="${k}"${k===mfil?' class="on"':''}>${t}</button>`).join('')}</div><div class="card mapcard vis" id="gMap"></div><div class="mchips" id="mchips">${mchips()}</div>`},
+ comer(){const P=lang==='pt';return (DATA.pratos.length?card(`<h4>${I('star')}${P?'Prove os sabores daqui':'Taste the local flavours'}</h4><p class="sub2">${P?'Toque em um prato para ver onde provar.':'Tap a dish to see where to try it.'}</p><div class="dish" id="dishes">${DATA.pratos.map(d=>`<button data-dish="${esc(d.id)}"><b>${tx(d.n)}</b><small>${tx(d.d)}</small></button>`).join('')}</div>`):'')
+  +`<div id="flist" style="display:grid;gap:14px"></div>`},
  passeios(){return DATA.passeios.map(t=>card(`${pic(t.img)}<h4>${tx(t.n)}</h4><div class="meta">${L(t.t)?`<span>${I('timer')}${tx(t.t)}</span>`:''}${L(t.w)?`<span>${I('sun')}${tx(t.w)}</span>`:''}</div><p>${fmt(t.d)}</p><div class="acts"><a class="act gold" href="${wa(t.wa||DATA.contato.whatsapp,(lang==='pt'?'Olá! Tenho interesse no passeio: ':'Hi! I\'m interested in the tour: ')+L(t.n))}" target="_blank" rel="noopener">${I('wa')}${L(T.book)}</a></div>`)).join('')},
  parceiros(){return DATA.parceiros.map(p=>card(`<div class="person"><div class="av">${I('tag','style="width:26px;height:26px"')}</div><div style="flex:1"><h4>${esc(p.n)}</h4><div style="color:var(--muted);font-size:15px">${tx(p.d)}</div></div><b style="font:800 24px Cinzel,serif;color:var(--gold3)">${esc(p.off)}</b></div>${p.code?`<div class="code"><b>${esc(p.code)}</b><button class="cbtn" data-copy="${esc(p.code)}">${I('copy','style="width:18px;height:18px"')}${L(T.copy)}</button></div>`:''}${p.wa?`<div class="acts"><a class="act" href="${wa(p.wa)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a></div>`:''}`)).join('')+(DATA.parceiros.length?`<p class="note">${lang==='pt'?'Apresente o código no estabelecimento.':'Show the code at the venue.'}</p>`:'')},
  motoristas(){return DATA.motoristas.map(d=>card(`<div class="person">${d.img?`<div class="av" data-src="${esc(d.img)}"></div>`:`<div class="av">${esc(String(d.n).split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join(''))}</div>`}<div><h4>${esc(d.n)}</h4><div class="stars">★★★★★</div></div></div><div class="meta" style="margin-top:12px">${L(d.car)?`<span>${I('car')}${tx(d.car)}</span>`:''}${L(d.l)?`<span>${I('chat')}${tx(d.l)}</span>`:''}</div>${d.wa?`<div class="acts"><a class="act gold" href="${wa(d.wa,lang==='pt'?'Olá! Sou hóspede do Tapajós Stay e gostaria de uma corrida.':'Hi! I\'m a Tapajós Stay guest and would like a ride.')}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a></div>`:''}`)).join('')},
+ servicos(){const V=DATA.servicos,P=lang==='pt';
+  return card(`<h4>${I('bell')}${P?'Serviços Tapajós Stay':'Tapajós Stay services'}</h4><p>${fmt(V.texto)}</p>`)
+  +card(`<h4>${I('list')}${P?'1. Escolha os serviços':'1. Choose the services'}</h4><div id="svcList">${V.itens.map((x,i)=>`<div class="svc"><div class="n"><b>${tx(x.n)}</b>${L(x.d)?`<small>${tx(x.d)}</small>`:''}</div><span class="pr">${brl(x.v)}</span>${qtyCtl('sv',i,svcQ[i]||0)}</div>`).join('')}</div>`)
+  +card(`<h4>${I('cal')}${P?'2. Dia e horário':'2. Day and time'}</h4><div class="days" id="days"></div><div class="slots" id="slots"><div class="em">${P?'Carregando a agenda…':'Loading schedule…'}</div></div>`)
+  +card(`<h4>${I('key')}${P?'3. Seus dados':'3. Your details'}</h4>${hospForm()}<div class="fgx"><label for="hObs">${P?'Observação (opcional)':'Note (optional)'}</label><textarea id="hObs" rows="2"></textarea></div><div class="sumbar"><span>Total</span><b id="svcTot">${brl(0)}</b></div><div class="acts"><button class="act gold" id="svcSend" style="width:100%">${I('wa')}${P?'Solicitar ao anfitrião':'Send request to host'}</button></div><p class="note">${P?'O anfitrião confirma o atendimento pelo WhatsApp.':'The host will confirm on WhatsApp.'}</p>`)
+  +`<div id="meusPed"></div>`},
+ mercadinho(){const M=DATA.mercadinho,P=lang==='pt';
+  return card(`${pic(M.foto)}<h4>${I('cart')}${P?'Mercadinho':'Mini market'}</h4><p>${fmt(M.texto)}</p>`)
+  +card(`<div id="prodList">${M.produtos.map(p=>`<div class="svc"><div class="pim"${p.img?` data-src="${esc(p.img)}"`:''}>${p.img?'':I('cart')}</div><div class="n"><b>${tx(p.n)}</b><small>${brl(p.v)}</small></div>${qtyCtl('pr',p.id,(cart.it[p.id]||{}).q||0)}</div>`).join('')||`<p>${P?'Nenhum produto cadastrado ainda.':'No products yet.'}</p>`}</div>`)
+  +`<div id="meusPed"></div>`},
  contato(){const C=DATA.contato;return card(`<h4>${I('chat')}${lang==='pt'?'Fale com o anfitrião':'Talk to your host'}</h4><p>${fmt(C.texto)}</p><div class="acts">${C.whatsapp?`<a class="act gold" href="${wa(C.whatsapp)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a>`:''}${C.phone?`<button class="act" data-copy="${esc(C.phone)}">${I('phone')}${esc(C.phone)}</button>`:''}${C.email?`<button class="act" data-copy="${esc(C.email)}">${I('mail')}${esc(C.email)}</button>`:''}</div>`)
   +(DATA.emergencias.length?card(`<h4>${I('alert')}${lang==='pt'?'Emergências':'Emergencies'}</h4><div class="emerg">${DATA.emergencias.map(e=>`<a href="tel:${digits(e.num)}"><b>${esc(e.num)}</b><small>${tx(e.l)}</small></a>`).join('')}</div>`):'')
+  +(DATA.saude.length?card(`<h4>${I('cross')}${lang==='pt'?'Saúde':'Health care'}</h4>${DATA.saude.map(h=>`<div class="hl"><b>${tx(h.n)}</b>${h.end?`<small>${esc(h.end)}</small>`:''}${mapsBtn(h.q||h.end,0,apq(h.n,h.end),1)}</div>`).join('')}`,'health'):'')
   +card(`<h4>${I('star')}${lang==='pt'?'Como está sua estadia?':'How is your stay?'}</h4><div class="rate" id="rate">${[1,2,3,4,5].map(n=>`<button data-r="${n}" aria-label="${n}">★</button>`).join('')}</div><textarea id="fb" rows="3" placeholder="${lang==='pt'?'Conte pra gente…':'Tell us…'}"></textarea><div class="acts"><button class="act gold" id="sendFb">${I('send')}${lang==='pt'?'Enviar pelo WhatsApp':'Send via WhatsApp'}</button></div>`)}
 };
+
+/* ---------- Explore: abas ---------- */
+const ETABS=[['lugares','compass',b('Lugares','Places')],['pe','walk',b('A pé','On foot')],['passeios','boat',b('Passeios','Tours')],['mapa','map',b('Mapa','Map')]];
+function mchips(){return allPins().map((p,i)=>`<button data-mp="${i}">${I(i?(p.c==='pe'?'walk':'pin'):'home')}${tx(p.n)}</button>`).join('')}
+function exploreTab(k){etab=k;const P=lang==='pt',E=DATA.explore;
+ document.querySelectorAll('#etabs button').forEach(x=>x.classList.toggle('on',x.dataset.et===k));
+ if(gMap){gMap.destroy();gMap=null}
+ const tur=DATA.lugares.filter(l=>(l.c||'tur')==='tur'),pe=DATA.lugares.filter(l=>l.c==='pe');let h='';
+ if(k==='lugares')h=card(`${pic(E.img)}<h4>${tx(E.titulo)}</h4><p>${fmt(E.texto)}</p>`)+tur.map(p=>card(`${pic(p.img,L(p.m))}<h4>${tx(p.n)}</h4><p>${fmt(p.d)}</p>${mapsBtn(p.q,0,apq(p.n,p.end))}`)).join('')+(L(E.dica)?card(`<h4>${I('sun')}${P?'Dica do anfitrião':'Host tip'}</h4><p>${fmt(E.dica)}</p>`):'');
+ else if(k==='pe')h=card(`<h4>${I('walk')}${P?'Para ir a pé':'Within walking distance'}</h4><p class="sub2">${P?'Lugares pertinho do Tapajós Stay.':'Places close to Tapajós Stay.'}</p><div class="plist">${pe.map(p=>`<div class="pl"><b>${tx(p.n)}</b>${L(p.d)?`<small>${tx(p.d)}</small>`:''}${mapsBtn(p.q,0,apq(p.n,p.end),1)}</div>`).join('')||`<p>${P?'Nenhum lugar cadastrado ainda.':'Nothing here yet.'}</p>`}</div>`);
+ else if(k==='passeios')h=R.passeios();
+ else h=R.mapa();
+ $('#ebody').innerHTML=h;
+ if(k==='mapa')mountGuestMap();
+ hydrate($('#ebody'));reveal();
+}
+function mapFilter(k){mfil=k;document.querySelectorAll('#mfil button').forEach(x=>x.classList.toggle('on',x.dataset.mf===k));if(!gMap)return;gMap.sel=-1;gMap.renderPins();gMap.renderInfo();$('#mchips').innerHTML=mchips();setTimeout(()=>gMap&&gMap.fitAll(),30)}
+
+/* ---------- imagem ampliada e vídeo do YouTube ---------- */
+function lbx(cls,html){const d=document.createElement('div');d.className='lbx '+cls;d.innerHTML=html;app.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));return d}
+const closeLbx=()=>document.querySelectorAll('.lbx').forEach(d=>{d.classList.remove('on');setTimeout(()=>d.remove(),280)});
+async function zoomImg(ref){let u=ref;if(/^db:/.test(ref))u=await store.img(ref.slice(3)).catch(()=>null);else if(/^img\/hero\./.test(ref))u='img/hero.jpeg';if(!u||/^art:/.test(u))return;
+ const P=lang==='pt',d=lbx('',`<div class="bar"><span>${P?'Toque na imagem para ampliar':'Tap the image to zoom'}</span><button data-lbx-x aria-label="${P?'Fechar':'Close'}">${I('x')}</button></div><div class="sc"><img alt=""></div>`);
+ d.querySelector('img').src=u;d.querySelector('img').onclick=()=>d.classList.toggle('z')}
+const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:''};
+function playYT(u){const id=ytId(u);if(!id){window.open(u,'_blank','noopener');return}const P=lang==='pt',vert=/shorts\//.test(u);
+ lbx(vert?'vert':'',`<div class="bar"><span>${P?'Vídeo':'Video'}</span><button data-lbx-x aria-label="${P?'Fechar':'Close'}">${I('x')}</button></div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube"></iframe></div><div class="hint"><a href="https://youtu.be/${id}" target="_blank" rel="noopener">${P?'Abrir no YouTube':'Open in YouTube'}</a></div>`)}
+
+/* ---------- Onde comer: prato → restaurantes ---------- */
+let curDish='all';
+function food(c){curDish=c;const P=lang==='pt';
+ document.querySelectorAll('#dishes button').forEach(x=>x.classList.toggle('on',x.dataset.dish===c));
+ const list=DATA.restaurantes.map((r,i)=>({...r,i})).filter(r=>c==='all'||(r.t&&r.t[c]));
+ const dest=list.filter(r=>r.dest),outros=list.filter(r=>!r.dest),dish=DATA.pratos.find(d=>d.id===c);
+ const ap=r=>r.end||(r.n+', Santarém - PA'),gq=r=>r.q||(r.n+' Santarém PA');
+ let h=dish?card(`<div class="fhead"><span>${P?'Onde provar':'Where to try'} <b>${tx(dish.n)}</b></span><button data-dish="all">${I('x')}${P?'Ver todos':'Show all'}</button></div>`,'vis'):'';
+ h+=dest.map(f=>{const ph=f.img||f.fotos[0]||'';return card(`${ph?`<div class="pic" data-src="${esc(ph)}" data-rest="${f.i}" style="cursor:pointer"><span>${I('img','style="width:16px;height:16px;vertical-align:-3px"')} ${P?'Ver fotos':'See photos'}</span></div>`:''}<div class="person"><div style="flex:1"><button class="rname" data-rest="${f.i}">${esc(f.n)}</button> <span class="badge">★ ${P?'Destaque':'Featured'}</span><div style="color:var(--muted);font-size:15px;margin-top:4px">${tx(f.d)}</div></div><div style="text-align:right"><div class="stars">${'★'.repeat(+f.r||0)}</div><b style="font:600 14px Outfit;color:var(--g7)">${esc(f.p)}</b></div></div>${mapsBtn(gq(f),0,ap(f))}${f.wa?`<div class="acts" style="margin-top:8px"><a class="act" href="${wa(f.wa)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a></div>`:''}`)}).join('');
+ if(outros.length)h+=card(`<h4>${I('food')}${dest.length?(P?'Outras opções':'More options'):(P?'Restaurantes':'Restaurants')}</h4><div class="plist">${outros.map(f=>`<div class="pl"><b>${esc(f.n)}</b>${L(f.d)?`<small>${tx(f.d)}</small>`:''}${mapsBtn(gq(f),0,ap(f),1)}</div>`).join('')}</div>`);
+ if(!list.length)h+=card(`<p>${P?'Ainda não há restaurantes cadastrados para este prato.':'No restaurants listed for this dish yet.'}</p>`);
+ $('#flist').innerHTML=h;hydrate($('#flist'));reveal();
+}
+function openRest(i){const f=DATA.restaurantes[i];if(!f)return;const P=lang==='pt',fotos=[f.img,...(f.fotos||[])].filter(Boolean);
+ sheet(`<h4>${esc(f.n)}</h4>${fotos.length?`<div class="gal" style="margin:0 -22px 12px;padding:0 22px">${fotos.map(x=>`<div class="ph" data-src="${esc(x)}" data-zoom="${esc(x)}"></div>`).join('')}</div>`:`<p class="note" style="text-align:left">${P?'Fotos em breve.':'Photos coming soon.'}</p>`}<p style="margin:0 0 6px">${fmt(f.d)}</p>${mapsBtn(f.q||(f.n+' Santarém PA'),1,f.end||(f.n+', Santarém - PA'))}<button class="act" style="width:100%;margin-top:14px" data-close>${P?'Fechar':'Close'}</button>`);hydrate($('#sheet'))}
+
+/* ---------- quantidade (serviços e mercadinho) ---------- */
+const qtyCtl=(k,id,q)=>`<span class="qty${q?'':' zero'}" data-qk="${k}" data-qid="${esc(id)}"><button class="minus" data-q="-1" aria-label="-">${I('minus')}</button><b>${q}</b><button class="plus" data-q="1" aria-label="+">${I('plus')}</button></span>`;
+function setQtyEl(el,q){el.classList.toggle('zero',!q);el.querySelector('b').textContent=q}
+/* dados do hóspede (ficam salvos no celular) */
+let hosp={nome:'',suite:''};try{hosp=Object.assign(hosp,JSON.parse(LS.get('ts-hosp')||'{}'))}catch(_){}
+const saveHosp=()=>{const n=$('#hNome'),su=$('#hSuite');if(n)hosp.nome=n.value.trim();if(su)hosp.suite=su.value;LS.set('ts-hosp',JSON.stringify(hosp))};
+const hospForm=()=>{const P=lang==='pt';return `<div class="form2"><div class="fgx"><label for="hNome">${P?'Seu nome':'Your name'}</label><input id="hNome" value="${esc(hosp.nome)}" autocomplete="name" maxlength="60"></div><div class="fgx"><label for="hSuite">${P?'Suíte':'Suite'}</label><select id="hSuite"><option value="">${P?'Escolha':'Choose'}</option>${DATA.suites.map(x=>`<option${x===hosp.suite?' selected':''}>${esc(x)}</option>`).join('')}</select></div></div>`};
+function hospOk(){saveHosp();const P=lang==='pt';if(!hosp.nome){toast(P?'Informe o seu nome':'Please enter your name');$('#hNome')&&$('#hNome').focus();return false}if(DATA.suites.length&&!hosp.suite){toast(P?'Escolha a sua suíte':'Please choose your suite');return false}return true}
+/* pedidos feitos neste celular */
+const meus=()=>{try{return JSON.parse(LS.get('ts-meus')||'[]')}catch(_){return []}};
+const addMeu=id=>{const m=meus();m.unshift(id);LS.set('ts-meus',JSON.stringify(m.slice(0,30)))};
+const STT={pendente:b('Aguardando','Pending'),confirmado:b('Confirmado','Confirmed'),concluido:b('Concluído','Done'),cancelado:b('Cancelado','Cancelled'),pago:b('Pago','Paid')};
+async function renderMeus(tipo){const box=$('#meusPed');if(!box)return;const ids=meus();if(!ids.length){box.innerHTML='';return}
+ const P=lang==='pt',ps=(await Promise.all(ids.slice(0,12).map(id=>store.getPedido(id).then(p=>p&&{...p,id}).catch(()=>null)))).filter(p=>p&&p.tipo===tipo);
+ if(!ps.length||!$('#meusPed'))return;
+ $('#meusPed').innerHTML=card(`<h4>${I('clock')}${tipo==='servico'?(P?'Minhas solicitações':'My requests'):(P?'Minhas compras':'My purchases')}</h4>${ps.map(p=>`<div class="mped"><div class="h"><span>${p.tipo==='servico'?esc(dataLeg(p.d,p.h)):esc(new Date(p.criado).toLocaleDateString(P?'pt-BR':'en'))}</span><span class="stt ${esc(p.status)}">${L(STT[p.status]||b(p.status,p.status))}</span></div><div>${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join(' · ')}</div><div style="color:var(--g8);font-weight:600">${brl(p.total)}</div></div>`).join('')}`,'vis');
+}
+
+/* ---------- Serviços: agenda ---------- */
+let svcQ={},svcDay='',svcSlot='',agendaCache=[];
+const svcTotal=()=>DATA.servicos.itens.reduce((t,x,i)=>t+num(x.v)*(svcQ[i]||0),0);
+function svcHoras(){return String(DATA.servicos.horarios||'').split(/[,;\s]+/).map(x=>x.trim()).filter(x=>/^\d{1,2}:\d{2}$/.test(x)).map(x=>x.padStart(5,'0')).sort()}
+function svcDias(){const V=DATA.servicos,n=Math.max(1,Math.min(60,parseInt(V.prazo)||14)),out=[],t=new Date();t.setHours(12,0,0,0);
+ for(let i=0;i<n;i++){const d=new Date(t);d.setDate(t.getDate()+i);out.push({d,k:ymd(d),ok:!!(V.dias&&V.dias[d.getDay()])})}return out}
+function slotLivre(k,h){const V=DATA.servicos,vag=Math.max(1,parseInt(V.vagas)||1),usados=agendaCache.filter(a=>a.d===k&&a.h===h).length;
+ if(usados>=vag)return false;if(k===ymd(new Date())){const [hh,mm]=h.split(':').map(Number),n=new Date();if(hh*60+mm<n.getHours()*60+n.getMinutes()+60)return false}return true}
+function renderAgenda(){const D=$('#days');if(!D)return;const P=lang==='pt',dias=svcDias(),hs=svcHoras();
+ const temVaga=k=>hs.some(h=>slotLivre(k,h));
+ if(!svcDay||!dias.some(x=>x.k===svcDay&&x.ok&&temVaga(x.k))){const f=dias.find(x=>x.ok&&temVaga(x.k));svcDay=f?f.k:''}
+ D.innerHTML=dias.map(x=>`<button data-day="${x.k}"${x.k===svcDay?' class="on"':''}${x.ok&&temVaga(x.k)?'':' disabled'}>${DOW[lang][x.d.getDay()]}<b>${x.d.getDate()}</b>${z2(x.d.getMonth()+1)}</button>`).join('');
+ if(svcSlot&&!slotLivre(svcDay,svcSlot))svcSlot='';
+ $('#slots').innerHTML=svcDay?hs.map(h=>`<button data-slot="${h}"${h===svcSlot?' class="on"':''}${slotLivre(svcDay,h)?'':' disabled'}>${h}</button>`).join(''):`<div class="em">${P?'Sem horários disponíveis no momento.':'No times available right now.'}</div>`;
+ const on=D.querySelector('.on');on&&(D.scrollLeft=on.offsetLeft-24);
+}
+async function loadAgenda(){try{agendaCache=await withTimeout(store.agenda(ymd(new Date())),8000)}catch(_){agendaCache=[]}renderAgenda()}
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('Sem conexão. Tente novamente.')),ms))]);
+async function sendSvc(){const P=lang==='pt',V=DATA.servicos;
+ const itens=V.itens.map((x,i)=>({n:PT(x.n),q:svcQ[i]||0,v:num(x.v)})).filter(x=>x.q);
+ if(!itens.length){toast(P?'Escolha pelo menos um serviço':'Choose at least one service');return}
+ if(!svcDay||!svcSlot){toast(P?'Escolha o dia e o horário':'Choose the day and time');$('#days').scrollIntoView({block:'center',behavior:'smooth'});return}
+ if(!hospOk())return;
+ const btn=$('#svcSend');btn.disabled=true;
+ const ped={tipo:'servico',status:'pendente',nome:hosp.nome.slice(0,60),suite:hosp.suite.slice(0,60),obs:($('#hObs').value||'').trim().slice(0,300),itens,total:svcTotal(),d:svcDay,h:svcSlot,criado:Date.now()};
+ let id='',erro='';try{id=await withTimeout(store.addPedido(ped,{d:svcDay,h:svcSlot}),9000);addMeu(id)}catch(e){erro=String(e.message||e)}
+ const msg=`*Solicitação de serviço — Tapajós Stay*\nHóspede: ${ped.nome}${ped.suite?' — Suíte '+ped.suite:''}\nData: ${dataLeg(ped.d,ped.h)}\n${itens.map(i=>`• ${i.q}× ${i.n} — ${brl(i.v*i.q)}`).join('\n')}\n*Total: ${brl(ped.total)}*${ped.obs?'\nObs.: '+ped.obs:''}${id?'\nCódigo: '+id.slice(0,6).toUpperCase():''}`;
+ svcQ={};svcSlot='';btn.disabled=false;
+ sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Quase lá!':'Almost done!'}</h4><p>${id?(P?'Sua solicitação foi registrada na agenda. Agora envie para o anfitrião pelo WhatsApp:':'Your request is on the schedule. Now send it to the host on WhatsApp:'):(P?'Não foi possível registrar na agenda agora, mas você pode enviar o pedido direto pelo WhatsApp:':'We could not save it to the schedule right now, but you can send it straight on WhatsApp:')}</p><p style="white-space:pre-line;background:#fff;border-radius:14px;padding:12px;font:14px/1.5 Outfit,sans-serif">${esc(msg.replace(/\*/g,''))}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp,msg)}" target="_blank" rel="noopener" data-close>${I('wa')}${P?'Enviar pelo WhatsApp':'Send on WhatsApp'}</a>`);
+ if(erro)console.warn('pedido:',erro);
+ if(cur==='servicos'){show('servicos','none')}
+}
+
+/* ---------- Mercadinho: carrinho salvo + PIX ---------- */
+let cart={it:{}};try{cart=Object.assign(cart,JSON.parse(LS.get('ts-cart')||'{}'))}catch(_){}
+const saveCart=()=>LS.set('ts-cart',JSON.stringify(cart));
+const cartList=()=>Object.entries(cart.it).filter(([,x])=>x&&x.q>0).map(([id,x])=>({id,...x}));
+const cartTotal=()=>cartList().reduce((t,x)=>t+x.v*x.q,0);
+function cartAdd(id,d){const p=DATA.mercadinho.produtos.find(x=>x.id===id),it=cart.it[id]||(p?{n:PT(p.n),v:num(p.v),q:0}:null);if(!it)return 0;
+ if(p){it.n=PT(p.n);it.v=num(p.v)}it.q=Math.max(0,Math.min(99,(it.q||0)+d));if(it.q)cart.it[id]=it;else delete cart.it[id];cart.em=Date.now();saveCart();
+ if(d>0&&!cart.avisado){cart.avisado=1;saveCart();toast(lang==='pt'?'Adicionado e salvo no carrinho ✓':'Added and saved to your cart ✓')}
+ updCartBar();return it.q}
+function updCartBar(){const bar=$('#cartbar');if(!bar)return;const l=cartList(),n=l.reduce((t,x)=>t+x.q,0),P=lang==='pt';bar.classList.toggle('on',n>0);$('#cbN').textContent=n?(P?`${n} ${n>1?'itens':'item'} no carrinho`:`${n} item${n>1?'s':''} in cart`):'';$('#cbT').textContent=brl(cartTotal())}
+function cartSheet(){const P=lang==='pt',l=cartList();
+ if(!l.length){closeSheet();return}
+ sheet(`<h4>${I('cart','style="vertical-align:-4px;color:var(--gold3)"')} ${P?'Seu carrinho':'Your cart'}</h4><p class="note" style="text-align:left;margin:-4px 0 8px">${P?'Fica salvo neste celular até você pagar.':'Saved on this phone until you pay.'}</p><div class="cartl">${l.map(x=>`<div class="svc"><div class="n"><b>${esc(x.n)}</b><small>${brl(x.v)} · ${brl(x.v*x.q)}</small></div>${qtyCtl('cr',x.id,x.q)}</div>`).join('')}</div><div class="sumbar"><span>Total</span><b>${brl(cartTotal())}</b></div><div class="acts" style="flex-direction:column"><button class="act gold" id="payPix" style="width:100%">${I('pix')}${P?'Pagar com PIX':'Pay with PIX'}</button><button class="act" data-close style="width:100%">${P?'Continuar comprando':'Keep shopping'}</button></div>`)}
+function pixPayload(chave,nome,cidade,valor,txid){
+ const f=(id,v)=>id+String(v.length).padStart(2,'0')+v,cl=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
+ let p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',String(chave).trim()))+f('52','0000')+f('53','986')+(valor>0?f('54',valor.toFixed(2)):'')+f('58','BR')+f('59',cl(nome).slice(0,25)||'TAPAJOS STAY')+f('60',cl(cidade).slice(0,15)||'SANTAREM')+f('62',f('05',String(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'***'))+'6304';
+ let c=0xFFFF;for(let i=0;i<p.length;i++){c^=p.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}
+ return p+c.toString(16).toUpperCase().padStart(4,'0')}
+const loadQR=()=>window.qrcode?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='qrcode.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+function pixSheet(){const P=lang==='pt',X=DATA.mercadinho.pix,tot=cartTotal();
+ if(!X.chave){sheet(`<h4>PIX</h4><p>${P?'O pagamento por PIX ainda não foi configurado. Fale com o anfitrião:':'PIX payment is not set up yet. Please contact your host:'}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a>`);return}
+ const code=pixPayload(X.chave,X.nome,X.cidade,tot,'TSTAY'+Date.now().toString(36).toUpperCase());
+ sheet(`<h4>${I('pix','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Pagar com PIX':'Pay with PIX'}</h4><div class="bigtot">${brl(tot)}<small>${P?'Aponte a câmera do app do banco para o QR Code ou use o “copia e cola”.':'Scan the QR code with your banking app or use copy and paste.'}</small></div><div class="qrbox" id="qrbox">${P?'Gerando QR Code…':'Generating QR code…'}</div><div class="pixcode" id="pixcode">${esc(code)}</div><div class="acts" style="flex-direction:column"><button class="act" data-copy="${esc(code)}" style="width:100%">${I('copy')}${P?'Copiar código PIX':'Copy PIX code'}</button></div>${hospForm()}<div class="acts" style="flex-direction:column"><button class="act gold" id="paid" style="width:100%">${I('check')}${P?'Já paguei — avisar o anfitrião':'I have paid — notify host'}</button></div>`);
+ loadQR().then(()=>{const q=qrcode(0,'M');q.addData(code);q.make();const el=$('#qrbox');if(el)el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true,alt:'QR Code PIX'})}).catch(()=>{const el=$('#qrbox');if(el)el.textContent=P?'Use o código abaixo.':'Use the code below.'});
+}
+async function paid(){const P=lang==='pt';if(!hospOk())return;const l=cartList();if(!l.length){closeSheet();return}
+ const btn=$('#paid');btn.disabled=true;
+ const ped={tipo:'mercado',status:'pendente',nome:hosp.nome.slice(0,60),suite:hosp.suite.slice(0,60),itens:l.map(x=>({n:x.n,q:x.q,v:x.v})),total:cartTotal(),criado:Date.now()};
+ let id='';try{id=await withTimeout(store.addPedido(ped),9000);addMeu(id)}catch(e){console.warn('pedido:',e)}
+ const msg=`*Compra no Mercadinho — Tapajós Stay*\nHóspede: ${ped.nome}${ped.suite?' — Suíte '+ped.suite:''}\n${ped.itens.map(i=>`• ${i.q}× ${i.n} — ${brl(i.v*i.q)}`).join('\n')}\n*Total pago no PIX: ${brl(ped.total)}*${id?'\nCódigo: '+id.slice(0,6).toUpperCase():''}`;
+ cart={it:{},avisado:cart.avisado};saveCart();updCartBar();
+ sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Obrigado!':'Thank you!'}</h4><p>${P?'Envie o aviso ao anfitrião pelo WhatsApp. Se puder, anexe o comprovante do PIX.':'Send the notice to your host on WhatsApp. If you can, attach the PIX receipt.'}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp,msg)}" target="_blank" rel="noopener" data-close>${I('wa')}${P?'Avisar pelo WhatsApp':'Notify on WhatsApp'}</a>`);
+ if(cur==='mercadinho')show('mercadinho','none');
+}
 
 /* ---------- navegação ---------- */
 let cur='';
@@ -833,22 +1179,27 @@ async function show(id,dir){
  closeMenu();if(aMap&&aMap.fs)aMap.toggleFs();
  if(cur==='admin'&&id!=='admin'&&dirty&&!(await ask('Há alterações não salvas. Sair do painel e descartá-las?','Descartar'))){try{history.replaceState(null,'','#admin')}catch(_){}return}
  if(id==='admin'){if(!store.user){openLogin();if(cur!=='admin')try{history.replaceState(null,'',cur?'#'+cur:location.pathname)}catch(_){}return}if(cur!=='admin'){draft=clone(DATA);setDirty(false)}renderAdmin();showView($('#admin'),dir);$('#admin').scrollTop=0;cur='admin';mark();return}
- if(gMap&&id!=='mapa'){gMap.destroy();gMap=null}
+ if(gMap){gMap.destroy();gMap=null}
+ if(id==='mapa'||id==='passeios'){etab=id;id='explore';try{history.replaceState(null,'','#explore')}catch(_){}}
+ else if(id==='explore'&&dir==='in')etab='lugares';
+ if(id==='comer'&&dir==='in')curDish='all';
  const s=S.find(x=>x.id===id);
  if(!s){showView($('#home'),'back');cur='';mark();setTimeout(()=>{conferirVersao(false);conferirConteudo(false)},400);return}
  const page=$('#page');
- page.innerHTML=`<header class="phead"><button class="back" data-go="" aria-label="${L(T.back)}">${I('back')}</button><h2>${L(s.t)}</h2>${langSw()}</header>${band(s.ic,L(s.t),L(s.s))}<div class="pbody">${R[id]()}</div>`;
+ page.innerHTML=`<header class="phead"><button class="back" data-go="" aria-label="${L(T.back)}">${I('back')}</button><h2>${L(s.t)}</h2>${langSw()}</header>${band(s.ic,L(s.t),L(s.s))}<div class="pbody">${R[id]()}</div>${AFTER[id]?AFTER[id]():''}`;
  showView(page,dir);page.scrollTop=0;cur=id;
- if(id==='mapa')mountGuestMap();if(id==='comer')food('all');
+ if(id==='explore')exploreTab(etab);if(id==='comer')food(curDish);
+ if(id==='servicos'){svcUpd();loadAgenda();renderMeus('servico')}if(id==='mercadinho'){updCartBar();renderMeus('mercado')}
  hydrate(page);reveal();mark();
  setTimeout(()=>{conferirVersao(false);conferirConteudo(false)},400);
 }
+const AFTER={
+ apartamento(){const D=DATA,P=lang==='pt',q=D.endereco.maps||D.endereco.texto;if(!q)return '';
+  return `<div class="locbar">${I('pin')}<div class="t"><b>${P?'Localização':'Location'}</b><span>${esc(D.endereco.texto)}</span></div>${isIOS?`<a href="${amaps(D.endereco.texto||q)}" target="_blank" rel="noopener">${I('map')}Apple</a><a class="alt" href="${gmaps(q)}" target="_blank" rel="noopener">${I('ext')}Google</a>`:`<a href="${gmaps(q)}" target="_blank" rel="noopener">${I('ext')}${P?'Ver rota':'Directions'}</a>`}</div>`},
+ mercadinho(){const P=lang==='pt';return `<div class="cartbar" id="cartbar"><div class="t"><span id="cbN"></span><b id="cbT"></b></div><button class="act gold" id="cartOpen">${I('cart')}${P?'Ver carrinho':'View cart'}</button></div>`}
+};
+function svcUpd(){const t=$('#svcTot');if(t)t.textContent=brl(svcTotal())}
 function mark(){document.querySelectorAll('#dnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===cur))}
-function food(c){
- document.querySelectorAll('#fcats button').forEach(b=>b.classList.toggle('on',b.dataset.fc===c));
- $('#flist').innerHTML=DATA.restaurantes.filter(f=>c==='all'||f.c===c).map(f=>card(`${pic(f.img)}<div class="person"><div class="av">${I('food','style="width:26px;height:26px"')}</div><div style="flex:1"><h4>${esc(f.n)}</h4><div style="color:var(--muted);font-size:15px">${tx(f.d)}</div></div><div style="text-align:right"><div class="stars">${'★'.repeat(+f.r||0)}</div><b style="font:600 14px Outfit;color:var(--g7)">${esc(f.p)}</b></div></div><div class="acts"><a class="act" href="${gmaps(f.q||f.n+' Santarém PA')}" target="_blank" rel="noopener">${I('ext')}${L(T.maps)}</a>${f.wa?`<a class="act" href="${wa(f.wa)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a>`:''}</div>`)).join('');
- hydrate($('#flist'));reveal();
-}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.08}):null;
 function reveal(){document.querySelectorAll('.card:not(.vis)').forEach((c,i)=>{c.style.transitionDelay=Math.min(i,6)*60+'ms';io?io.observe(c):c.classList.add('vis')})}
 
@@ -1041,17 +1392,17 @@ let gMap=null,aMap=null;
 /* cartão do lugar (hóspede) */
 function placeInfo(i){const p=allPins()[i];if(!p)return '';
  return `<article class="tmi">${p.img?`<div class="tmi-ph pic" data-src="${esc(p.img)}">${L(p.m)?`<span>${tx(p.m)}</span>`:''}</div>`:''}<button class="tmi-x" aria-label="Fechar">${I('x')}</button>
- <div class="tmi-b"><h4>${tx(p.n)}</h4>${!p.img&&L(p.m)?`<div class="meta"><span>${I('pin')}${tx(p.m)}</span></div>`:''}${L(p.d)?`<p>${fmt(p.d)}</p>`:''}${mapsBtn(p.q,1)}</div></article>`}
+ <div class="tmi-b"><h4>${tx(p.n)}</h4>${!p.img&&L(p.m)?`<div class="meta"><span>${I('pin')}${tx(p.m)}</span></div>`:''}${L(p.d)?`<p>${fmt(p.d)}</p>`:''}${mapsBtn(p.q,1,p.ap)}</div></article>`}
 function mountGuestMap(){
  gMap&&gMap.destroy();
  gMap=new TMap({pins:allPins,info:placeInfo,onSelect:i=>document.querySelectorAll('#mchips button').forEach(b=>b.classList.toggle('on',+b.dataset.mp===i))});
  $('#gMap').appendChild(gMap.el);
 }
 /* mapa do administrador: pontos arrastáveis */
-function admPins(){return [{k:'apt',n:b('Seu apartamento','Your apartment'),mx:draft.endereco.mx,my:draft.endereco.my,ref:draft.endereco},...draft.lugares.map(l=>({...l,ref:l}))].map(p=>{const r=p.ref;return new Proxy(p,{set(t,k,v){t[k]=v;if(k==='mx'||k==='my')r[k]=v;return true}})})}
+function admPins(){return [{k:'apt',n:b('Tapajós Stay','Tapajós Stay'),mx:draft.endereco.mx,my:draft.endereco.my,ref:draft.endereco},...draft.lugares.map(l=>({...l,ref:l}))].map(p=>{const r=p.ref;return new Proxy(p,{set(t,k,v){t[k]=v;if(k==='mx'||k==='my')r[k]=v;return true}})})}
 let admPinsCache=null;
 function admInfo(i){const p=admPinsCache[i];if(!p)return '';
- if(i===0)return `<div class="tme"><div class="tme-h">${I('home')}<b>Seu apartamento</b></div><p class="help">Arraste o ponto dourado até o prédio. Endereço e foto ficam na aba <b>Apartamento</b>.</p></div>`;
+ if(i===0)return `<div class="tme"><div class="tme-h">${I('home')}<b>Tapajós Stay</b></div><p class="help">Arraste o ponto dourado até a hospedagem. Endereço e foto ficam na aba <b>Minha suíte</b>.</p></div>`;
  const k='lugares.'+(i-1);
  return `<div class="tme"><div class="tme-h">${I('pin')}<b>Lugar ${i}</b><button class="tmi-x" aria-label="Fechar">${I('x')}</button></div>
  <div class="fg"><label>Nome</label>${inp(k+'.n.pt',{ph:'Nome do lugar'})}</div>
@@ -1072,14 +1423,15 @@ function mountAdminMap(){
    PAINEL ADMINISTRADOR
    ===================================================== */
 let draft=null,dirty=false,tab='geral';const openSet=new Set();
-const TABS=[['geral','Início','home'],['apto','Apartamento','key'],['explore','Explore','compass'],['mapa','Mapa','map'],['comer','Onde comer','food'],['passeios','Passeios','boat'],['parceiros','Parceiros','hand'],['motoristas','Motoristas','car'],['contato','Fale conosco','chat'],['backup','Backup','save']];
+const TABS=[['geral','Início','home'],['apto','Minha suíte','key'],['explore','Explore','compass'],['mapa','Mapa','map'],['passeios','Passeios','boat'],['comer','Onde comer','food'],['servicos','Serviços','bell'],['mercadinho','Mercadinho','cart'],['pedidos','Pedidos','cal'],['parceiros','Parceiros','hand'],['motoristas','Motoristas','car'],['contato','Fale conosco','chat'],['backup','Backup','save']];
 function setDirty(v){dirty=v;const sb=$('#savebar');if(!sb)return;sb.classList.toggle('dirty',v);$('#sbSt').textContent=v?'Alterações não salvas':'Tudo salvo';$('#sbSave').disabled=!v;$('#sbUndo').disabled=!v}
 /* campos */
 const val=p=>getP(draft,p);
 function inp(p,o={}){const v=val(p);
+ if(o.chk)return `<label class="chk inl"><input type="checkbox" data-p="${p}" data-bool ${v?'checked':''}>${esc(o.chk)}</label>`;
  if(o.sel)return `<select data-p="${p}" ${o.num?'data-num':''} ${o.re?'data-re':''}>${o.sel.map(([k,l])=>`<option value="${esc(k)}" ${String(v)===String(k)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  if(o.area)return `<textarea data-p="${p}" rows="${o.rows||3}" ${o.ph?`placeholder="${esc(o.ph)}"`:''}>${esc(v??'')}</textarea>`;
- return `<input data-p="${p}" value="${esc(v??'')}" type="${o.type||'text'}" ${o.num?'data-num inputmode="numeric"':''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.live?'data-live':''}>`}
+ return `<input data-p="${p}" value="${esc(v??'')}" type="${o.type||'text'}" ${o.num?'data-num inputmode="numeric"':''}${o.dec?' inputmode="decimal"':''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.live?'data-live':''}>`}
 function fld(label,p,o={}){const help=o.help?`<p class="help">${o.help}</p>`:'';
  if(o.bi)return `<div class="fg"><label>${label}</label><div class="bi"><div><small>PT</small>${inp(p+'.pt',o)}</div><div><small>EN</small>${inp(p+'.en',{...o,ph:o.ph?'(opcional) '+o.ph:'(opcional — se vazio, usa o português)'})}</div></div>${help}</div>`;
  return `<div class="fg"><label>${label}</label>${inp(p,o)}${help}</div>`}
@@ -1087,13 +1439,18 @@ function imgf(label,p,help){const v=(val(p)||'').replace(/^img\/hero\.(jpg|webp)
  return `<div class="fg"><label>${label}</label><div class="imgf"><div class="prev pic" data-src="${esc(v)}"></div><div class="imgb"><label class="upl">${I('img','style="width:18px;height:18px"')}Enviar foto do celular<input type="file" accept="image/*" data-up="${p}" hidden></label><select data-p="${p}" data-re>${opts.map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div></div>${help?`<p class="help">${help}</p>`:''}</div>`}
 const NEW={
  regras:()=>b('',''),howto:()=>b('',''),
- lugares:()=>({n:b('Novo lugar',''),m:b('',''),d:b('',''),q:'',img:'',x:180,y:200,left:false}),
- pratos:()=>({n:b('Novo prato',''),d:b('','')}),
- restaurantes:()=>({n:'Novo restaurante',c:'reg',d:b('',''),p:'$$',r:5,q:'',wa:'',img:''}),
+ lugares:()=>({n:b('Novo lugar',''),m:b('',''),d:b('',''),q:'',img:'',c:'tur',end:''}),
+ pratos:()=>({id:'p'+Date.now().toString(36),n:b('Novo prato',''),d:b('','')}),
+ restaurantes:()=>({n:'Novo restaurante',c:'reg',d:b('',''),p:'$$',r:5,q:'',wa:'',img:'',t:{},dest:false,fotos:[],end:''}),
  passeios:()=>({n:b('Novo passeio',''),d:b('',''),t:b('',''),w:b('',''),img:'',wa:''}),
  parceiros:()=>({n:'Novo parceiro',d:b('',''),off:'',code:'',wa:''}),
  motoristas:()=>({n:'Novo motorista',car:b('',''),l:b('Português','Portuguese'),wa:'',img:''}),
- emergencias:()=>({num:'',l:b('','')})
+  emergencias:()=>({num:'',l:b('','')}),
+  suites:()=>'Nova suíte',fotos:()=>'',
+  'suite.itens':()=>({q:'01',n:b('Novo item',''),v:0}),
+  'servicos.itens':()=>({n:b('Novo serviço',''),d:b('',''),v:0}),
+  'mercadinho.produtos':()=>({id:'x'+Date.now().toString(36),n:b('Novo produto',''),v:0,img:''}),
+  saude:()=>({n:b('Novo local',''),end:'',q:''})
 };
 function list(path,addLbl,sum,body){const arr=val(path)||[];
  return `<div class="ledit">${arr.map((it,i)=>{const k=path+'.'+i;return `<details class="li" data-k="${k}" ${openSet.has(k)?'open':''}><summary><span class="lt">${esc(sum(it,i)||'(sem título)')}</span><button class="ib" data-act="up" data-path="${path}" data-i="${i}" aria-label="Subir" ${i?'':'disabled style="opacity:.3"'}>${I('up')}</button><button class="ib" data-act="down" data-path="${path}" data-i="${i}" aria-label="Descer" ${i<arr.length-1?'':'disabled style="opacity:.3"'}>${I('down')}</button><button class="ib del" data-act="del" data-path="${path}" data-i="${i}" aria-label="Excluir">${I('trash')}</button></summary><div class="lbody">${body(k,it,i)}</div></details>`}).join('')}<button class="addb" data-act="add" data-path="${path}">${I('plus')}${addLbl}</button></div>`}
@@ -1101,22 +1458,33 @@ const box=(ic,t,sub,h)=>`<section class="abox"><h4>${I(ic)}${t}</h4>${sub?`<p cl
 const PT=o=>(o&&(o.pt||o.en))||'';
 const TAB={
  geral:()=>box('home','Tela inicial','Textos de boas-vindas e a foto principal.',fld('Título','boasvindas.titulo')+fld('Frase em português','boasvindas.l1',{area:1,rows:2,help:'Use Enter para quebrar a linha.'})+fld('Frase em inglês','boasvindas.l2',{area:1,rows:2})+imgf('Foto principal (topo)','hero','Use uma foto horizontal. A parte de cima se mistura com o fundo verde do nome Tapajós Stay.')+imgf('Imagem do rodapé','rodape','Aparece no fim da tela inicial, entre as folhas. Use uma foto horizontal de rio ou paisagem.'))
-  +box('wifi','Wi-Fi','Aparece em “Meu apartamento” e no menu lateral.',`<div class="row2">${fld('Nome da rede','wifi.ssid')}${fld('Senha','wifi.pass')}</div>`),
- apto:()=>box('key','Check-in e check-out','',`<div class="row2">${fld('Check-in','checkin',{type:'time'})}${fld('Check-out','checkout',{type:'time'})}</div>`)
-  +box('rules','Regras da casa','Cada item vira uma linha da lista. Use **texto** para negrito.',list('regras','Adicionar regra',it=>PT(it),k=>fld('Regra',k,{bi:1,area:1,rows:2})))
-  +box('tool','Como usar','Instruções dos aparelhos e da casa.',list('howto','Adicionar instrução',it=>PT(it).replace(/\*\*/g,''),k=>fld('Instrução',k,{bi:1,area:1,rows:2})))
-  +box('trash','Lixo e reciclagem','',fld('Texto','lixo',{bi:1,area:1}))
-  +box('pin','Localização do apartamento','',fld('Endereço exibido','endereco.texto')+imgf('Foto do prédio (aparece no mapa)','endereco.img')+fld('Link do Google Maps','endereco.maps',{ph:'https://maps.app.goo.gl/...',help:'No Google Maps, abra o local, toque em Compartilhar e cole aqui o link copiado. Também aceita o endereço escrito. A posição no mapa ilustrado é ajustada na aba Mapa.'})),
+  +box('wifi','Wi-Fi','Aparece em “Minha suíte” e no menu lateral.',`<div class="row2">${fld('Nome da rede','wifi.ssid')}${fld('Senha','wifi.pass')}</div>`),
+  apto:()=>box('img','Fotos e vídeo institucional','Galeria no topo de “Minha suíte”. Envie fotos horizontais.',list('suite.fotos','Adicionar foto',(it,i)=>'Foto '+(i+1),k=>imgf('Foto',k))+fld('Vídeo institucional (link do YouTube)','suite.video',{ph:'https://youtu.be/…',help:'Pode ser um vídeo “não listado” no YouTube. Se ficar vazio, o botão não aparece.'}))
+   +box('key','Check-in e check-out','',`<div class="row2">${fld('Check-in','checkin',{type:'time'})}${fld('Check-out','checkout',{type:'time'})}</div>`)
+   +box('lock','Como acessar','Tutorial da entrada (leitor facial) e da fechadura da suíte.',fld('Texto','suite.acesso.texto',{bi:1,area:1,rows:2})+imgf('Imagem do tutorial','suite.acesso.img')+fld('Vídeo do tutorial (link do YouTube)','suite.acesso.video',{ph:'https://youtu.be/…'}))
+   +box('map','Mapa das suítes','A imagem abre em tela cheia para o hóspede ampliar.',imgf('Imagem do mapa','suite.mapa')+`<label class="lbl">Suítes (aparecem na hora de pedir serviços e no Mercadinho)</label>`+list('suites','Adicionar suíte',it=>it,k=>fld('Nome da suíte',k,{ph:'01 · Onça Pintada'})))
+   +box('rules','Regras da casa','Cada item vira uma linha da lista. Use **texto** para negrito. “Destacar” deixa a regra em um quadro amarelo.',list('regras','Adicionar regra',it=>(it.x?'★ ':'')+PT(it),k=>fld('Regra',k,{bi:1,area:1,rows:2})+inp(k+'.x',{chk:'Destacar esta regra'})))
+   +box('tool','Como usar','Instruções dos aparelhos e da casa.',list('howto','Adicionar instrução',it=>PT(it).replace(/\*\*/g,''),k=>fld('Instrução',k,{bi:1,area:1,rows:2})))
+   +box('trash','Lixo','',fld('Texto','lixo',{bi:1,area:1}))
+   +box('list','Itens da suíte e valores',`O total é somado sozinho: hoje ${brl((draft.suite.itens||[]).reduce((t,i)=>t+num(i.v),0))}.`,list('suite.itens','Adicionar item',it=>`${it.q||''} ${PT(it.n)} — ${brl(it.v)}`,k=>`<div class="row2">${fld('Quantidade',k+'.q',{ph:'01'})}${fld('Valor (R$)',k+'.v',{dec:1,ph:'0,00'})}</div>`+fld('Item',k+'.n',{bi:1}))+fld('Aviso de reembolso e multa','suite.aviso',{bi:1,area:1,rows:3}))
+   +box('pin','Localização (rodapé fixo)','Aparece sempre no rodapé de “Minha suíte”, com Google Maps e, no iPhone, Apple Maps.',fld('Endereço exibido','endereco.texto',{help:'Também é usado para abrir o Apple Maps. Escreva o endereço completo.'})+imgf('Foto da fachada (aparece no mapa)','endereco.img')+fld('Link do Google Maps','endereco.maps',{ph:'https://maps.app.goo.gl/...',help:'No Google Maps, abra o local, toque em Compartilhar e cole aqui o link copiado. A posição no mapa ilustrado é ajustada na aba Mapa.'})),
  explore:()=>box('compass','Apresentação da cidade','Primeiro cartão da página Explore Santarém.',fld('Título','explore.titulo',{bi:1})+fld('Texto','explore.texto',{bi:1,area:1,rows:4})+imgf('Imagem','explore.img'))
-  +box('pin','Lugares','Cada lugar vira um cartão em Explore e um ponto no Mapa turístico.',list('lugares','Adicionar lugar',it=>PT(it.n),k=>fld('Nome','%.n'.replace('%',k),{bi:1})+fld('Distância / etiqueta','%.m'.replace('%',k),{bi:1,ph:'~40 min de carro'})+fld('Descrição','%.d'.replace('%',k),{bi:1,area:1,rows:3})+fld('Link do Google Maps',k+'.q',{ph:'Cole o link ou escreva o endereço'})+imgf('Imagem',k+'.img')+`<p class="help">${I('map','style="width:15px;height:15px;vertical-align:-3px"')} A posição no mapa é definida na aba <b>Mapa</b>.</p>`))
+  +box('pin','Lugares','“Ponto turístico” aparece na aba Lugares; “Para ir a pé”, na aba A pé. Todos viram pontos no mapa.',list('lugares','Adicionar lugar',it=>(it.c==='pe'?'🚶 ':'')+PT(it.n),k=>fld('Nome','%.n'.replace('%',k),{bi:1})+fld('Tipo',k+'.c',{sel:[['tur','Ponto turístico'],['pe','Para ir a pé']],re:1})+fld('Distância / etiqueta','%.m'.replace('%',k),{bi:1,ph:'~40 min de carro'})+fld('Descrição','%.d'.replace('%',k),{bi:1,area:1,rows:3})+fld('Link do Google Maps',k+'.q',{ph:'Cole o link ou escreva o endereço'})+fld('Endereço (para o Apple Maps)',k+'.end',{ph:'Se vazio, usa o nome + Santarém'})+imgf('Imagem',k+'.img')+`<p class="help">${I('map','style="width:15px;height:15px;vertical-align:-3px"')} A posição no mapa é definida na aba <b>Mapa</b>.</p>`))
   +box('sun','Dica do anfitrião','',fld('Dica','explore.dica',{bi:1,area:1})),
- mapa:()=>box('map','Mapa turístico','Segure um ponto e arraste até o lugar certo. Aproxime com dois dedos, com a rodinha do mouse ou com os botões + e −. Use “Tela cheia” para trabalhar com mais espaço.',`<div id="admMap" class="admmap"></div><p class="help">Ponto dourado = seu apartamento. Textos, fotos e links de cada lugar ficam na aba <b>Explore</b>. Depois de posicionar, clique em <b>Salvar</b>.</p>`),
- comer:()=>box('star','Pratos típicos','',list('pratos','Adicionar prato',it=>PT(it.n),k=>fld('Nome',k+'.n',{bi:1})+fld('Descrição',k+'.d',{bi:1,area:1,rows:2})))
-  +box('food','Restaurantes','',list('restaurantes','Adicionar restaurante',it=>it.n,k=>fld('Nome',k+'.n',{live:1})+`<div class="row2">${fld('Categoria',k+'.c',{sel:CATS.map(c=>[c[0],c[1].pt])})}${fld('Preço',k+'.p',{sel:[['$','$ (econômico)'],['$$','$$ (médio)'],['$$$','$$$ (sofisticado)']]})}</div>`+fld('Avaliação',k+'.r',{sel:[5,4,3,2,1].map(n=>[n,'★'.repeat(n)]),num:1})+fld('Descrição',k+'.d',{bi:1,area:1,rows:2})+fld('Link do Google Maps',k+'.q',{ph:'Cole o link (se vazio, usa o nome + Santarém)'})+fld('WhatsApp (opcional)',k+'.wa',{ph:'5593999999999',num:1})+imgf('Foto (opcional)',k+'.img'))),
+ mapa:()=>box('map','Mapa turístico','Segure um ponto e arraste até o lugar certo. Aproxime com dois dedos, com a rodinha do mouse ou com os botões + e −. Use “Tela cheia” para trabalhar com mais espaço.',`<div id="admMap" class="admmap"></div><p class="help">Ponto dourado = Tapajós Stay. Textos, fotos, links e o tipo (ponto turístico ou “para ir a pé”) de cada lugar ficam na aba <b>Explore</b>. Depois de posicionar, clique em <b>Salvar</b>.</p>`),
+  comer:()=>box('star','Pratos típicos','O hóspede toca no prato e vê os restaurantes que servem esse prato.',list('pratos','Adicionar prato',it=>PT(it.n),k=>fld('Nome',k+'.n',{bi:1})+fld('Descrição',k+'.d',{bi:1,area:1,rows:2})))
+   +box('food','Restaurantes','A ordem desta lista é a ordem no app: use as setas para subir e descer. Os marcados como destaque aparecem primeiro, com fotos.',list('restaurantes','Adicionar restaurante',it=>(it.dest?'★ ':'')+it.n,k=>fld('Nome',k+'.n',{live:1})+inp(k+'.dest',{chk:'Destaque (aparece com fotos e em primeiro)'})+`<label class="lbl">Pratos que serve</label><div class="chkgrid">${draft.pratos.map(p=>inp(`${k}.t.${p.id}`,{chk:PT(p.n)||'(sem nome)'})).join('')}</div>`+`<div class="row2">${fld('Preço',k+'.p',{sel:[['$','$ (econômico)'],['$$','$$ (médio)'],['$$$','$$$ (sofisticado)']]})}${fld('Avaliação',k+'.r',{sel:[5,4,3,2,1].map(n=>[n,'★'.repeat(n)]),num:1})}</div>`+fld('Descrição',k+'.d',{bi:1,area:1,rows:2})+fld('Link do Google Maps',k+'.q',{ph:'Cole o link (se vazio, usa o nome + Santarém)'})+fld('Endereço (para o Apple Maps)',k+'.end',{ph:'Se vazio, usa o nome + Santarém'})+fld('WhatsApp (opcional)',k+'.wa',{ph:'5593999999999',num:1})+imgf('Foto principal',k+'.img')+(val(k+'.dest')?`<label class="lbl">Mais fotos do local</label>`+list(k+'.fotos','Adicionar foto',(it,i)=>'Foto '+(i+2),kk=>imgf('Foto',kk)):''))),
  passeios:()=>box('boat','Passeios','O botão “Reservar” abre o WhatsApp do anfitrião, ou o número que você informar no passeio.',list('passeios','Adicionar passeio',it=>PT(it.n),k=>fld('Nome',k+'.n',{bi:1})+fld('Descrição',k+'.d',{bi:1,area:1,rows:3})+fld('Duração',k+'.t',{bi:1,ph:'~2 h'})+fld('Melhor época / horário',k+'.w',{bi:1,ph:'Manhã'})+fld('WhatsApp para reserva (opcional)',k+'.wa',{ph:'Se vazio, usa o do anfitrião',num:1})+imgf('Imagem',k+'.img'))),
+  servicos:()=>box('bell','Serviços','O hóspede escolhe os serviços, o dia e o horário. O pedido entra na aba Pedidos e vai para o WhatsApp do anfitrião (aba Fale conosco).',fld('Texto de apresentação','servicos.texto',{bi:1,area:1,rows:2})+list('servicos.itens','Adicionar serviço',it=>`${PT(it.n)} — ${brl(it.v)}`,k=>fld('Nome',k+'.n',{bi:1})+`<div class="row2">${fld('Valor (R$)',k+'.v',{dec:1,ph:'0,00'})}${fld('Detalhe',k+'.d.pt',{ph:'Segunda a sexta'})}</div>`+fld('Detalhe em inglês (opcional)',k+'.d.en')))
+   +box('cal','Agenda','Dias e horários que o hóspede pode escolher. Um horário some da lista quando lota.',`<label class="lbl">Dias da semana</label><div class="chkgrid">${['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'].map((d,i)=>inp('servicos.dias.'+i,{chk:d})).join('')}</div>`+fld('Horários','servicos.horarios',{ph:'09:00, 10:00, 14:00',help:'Separe por vírgula, no formato 09:00.'})+`<div class="row2">${fld('Atendimentos por horário','servicos.vagas',{num:1})}${fld('Dias à frente na agenda','servicos.prazo',{num:1})}</div>`),
+  mercadinho:()=>box('cart','Mercadinho','O hóspede adiciona ao carrinho (fica salvo no celular dele) e paga tudo no PIX quando quiser.',fld('Texto','mercadinho.texto',{bi:1,area:1,rows:2})+imgf('Foto (opcional)','mercadinho.foto'))
+   +box('tag','Produtos','',list('mercadinho.produtos','Adicionar produto',it=>`${PT(it.n)} — ${brl(it.v)}`,k=>fld('Nome',k+'.n',{bi:1})+fld('Preço (R$)',k+'.v',{dec:1,ph:'0,00'})+imgf('Foto (opcional)',k+'.img')))
+   +box('pix','PIX','O QR Code e o “copia e cola” são gerados com o valor exato do carrinho.',fld('Chave PIX','mercadinho.pix.chave',{ph:'CPF, CNPJ, e-mail, telefone ou chave aleatória',help:'Telefone no formato +5565999999999. Sem a chave, o botão de pagar manda o hóspede falar com você.'})+`<div class="row2">${fld('Nome do recebedor','mercadinho.pix.nome')}${fld('Cidade','mercadinho.pix.cidade')}</div>`),
+  pedidos:()=>`<div id="pedBox"><p class="help" style="text-align:center;padding:30px 0">Carregando pedidos…</p></div>`,
  parceiros:()=>box('hand','Parceiros','Estabelecimentos com desconto para hóspedes.',list('parceiros','Adicionar parceiro',it=>it.n,k=>fld('Nome',k+'.n',{live:1})+fld('Descrição',k+'.d',{bi:1})+`<div class="row2">${fld('Desconto',k+'.off',{ph:'10%'})}${fld('Código do cupom',k+'.code',{ph:'TAPAJOS10'})}</div>`+fld('WhatsApp (opcional)',k+'.wa',{num:1}))),
  motoristas:()=>box('car','Motoristas particulares','',list('motoristas','Cadastrar motorista',it=>it.n,k=>fld('Nome',k+'.n',{live:1})+fld('WhatsApp',k+'.wa',{ph:'5593999999999',num:1,help:'Somente números, com 55 e DDD.'})+fld('Veículo',k+'.car',{bi:1,ph:'Sedan com ar · 4 lugares'})+fld('Idiomas',k+'.l',{bi:1})+imgf('Foto (opcional)',k+'.img'))),
  contato:()=>box('chat','Contato do anfitrião','Usado em Fale conosco e nos botões de reserva.',fld('WhatsApp','contato.whatsapp',{num:1,ph:'5593999999999',help:'Somente números, com 55 e DDD.'})+`<div class="row2">${fld('Telefone exibido','contato.phone')}${fld('E-mail','contato.email',{type:'email'})}</div>`+fld('Mensagem','contato.texto',{bi:1,area:1,rows:2}))
+   +box('cross','Saúde','UPA, hospitais e planos de saúde, com rota no mapa.',list('saude','Adicionar local',it=>PT(it.n),k=>fld('Nome',k+'.n',{bi:1})+fld('Endereço',k+'.end',{help:'Aparece para o hóspede e abre o Apple Maps.'})+fld('Link do Google Maps',k+'.q',{ph:'Cole o link ou escreva o endereço'})))
   +box('alert','Telefones de emergência','',list('emergencias','Adicionar telefone',it=>`${it.num} — ${PT(it.l)}`,k=>`<div class="row2">${fld('Número',k+'.num',{num:1})}${fld('Nome (PT)',k+'.l.pt')}</div>`+fld('Nome (EN)',k+'.l.en'))),
  backup:()=>`<div class="mode ${store.mode==='firebase'?'fb':'demo'}">${I(store.mode==='firebase'?'cloud':'alert')}<div>${store.mode==='firebase'?`<b>Conectado ao Firebase.</b> As alterações salvas aparecem para todos os hóspedes.<br>Logado como ${esc(store.user?.email||'')}`:`<b>Modo demonstração.</b> As alterações ficam salvas só neste navegador. Para que todos os hóspedes vejam, configure o Firebase (veja o README.md).${store.err?'<br>Erro: '+esc(store.err):''}`}</div></div>`
   +box('dl','Versão do app',`Versão em uso: <b>${esc(versaoLegivel(VERSAO))}</b>. Os hóspedes recebem as versões novas automaticamente.`,`<button class="act" id="atuAgora" style="width:100%">${I('dl')}Buscar atualização agora</button>`)
@@ -1134,7 +1502,19 @@ function renderAdmin(){
  const on=$('#atabs .on'),tb=$('#atabs');if(on)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2;
 }
 function rerenderTab(){if(tab==='mapa'&&aMap&&aMap.fs)return;const a=$('#admin'),st=a.scrollTop;$('#abody').innerHTML=TAB[tab]();hydrate(a);a.scrollTop=st;afterTab()}
-function afterTab(){if(tab==='mapa')mountAdminMap();else if(aMap){aMap.destroy();aMap=null}}
+function afterTab(){if(tab==='mapa')mountAdminMap();else if(aMap){aMap.destroy();aMap=null}if(tab==='pedidos')loadPedidos()}
+let pedCache=[];
+async function loadPedidos(){const bx=$('#pedBox');if(!bx)return;
+ try{pedCache=await withTimeout(store.listPedidos(),10000)}catch(e){bx.innerHTML=`<div class="mode demo">${I('alert')}<div><b>Não foi possível ler os pedidos.</b><br>${esc(e.message||e)}<br>Confira se as regras novas do Firestore (arquivo firestore.rules) foram publicadas no Firebase.</div></div>`;return}
+ const hoje=ymd(new Date()),sv=pedCache.filter(p=>p.tipo==='servico'),mc=pedCache.filter(p=>p.tipo==='mercado');
+ const prox=sv.filter(p=>p.d>=hoje).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h)),ant=sv.filter(p=>p.d<hoje).sort((a,b)=>(b.d+b.h).localeCompare(a.d+a.h));
+ const OPS={servico:[['pendente','Aguardando'],['confirmado','Confirmado'],['concluido','Concluído'],['cancelado','Cancelado']],mercado:[['pendente','Aguardando conferência'],['pago','Pago'],['cancelado','Cancelado']]};
+ const one=p=>`<div class="ped"><div class="h"><span>${p.tipo==='servico'?esc(p.h):esc(new Date(p.criado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))} · ${esc(p.nome||'')}${p.suite?' — '+esc(p.suite):''}</span><span class="stt ${esc(p.status)}">${esc((OPS[p.tipo].find(o=>o[0]===p.status)||[,p.status])[1])}</span></div><p>${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join(' · ')}<br><b>${brl(p.total)}</b>${p.obs?`<br><i>Obs.: ${esc(p.obs)}</i>`:''}</p><div class="row"><select data-ped="${esc(p.id)}">${OPS[p.tipo].map(([k,l])=>`<option value="${k}"${k===p.status?' selected':''}>${l}</option>`).join('')}</select><button class="ib" data-pdel="${esc(p.id)}" aria-label="Excluir">${I('trash')}</button></div></div>`;
+ const porDia=l=>{let h='',d0='';l.forEach(p=>{if(p.d!==d0){d0=p.d;h+=`<div class="dayh">${esc(dataLeg(p.d))}</div>`}h+=one(p)});return h};
+ bx.innerHTML=box('cal','Agenda de serviços',prox.length?`${prox.filter(p=>p.status!=='cancelado').length} atendimento(s) a partir de hoje. Mude o status para organizar; cancelar libera o horário.`:'Nenhum serviço agendado a partir de hoje.',porDia(prox)+`<button class="act" id="pedReload" style="width:100%;margin-top:14px">${I('dl')}Atualizar</button>`)
+  +box('cart','Mercadinho',mc.length?'Compras avisadas pelos hóspedes. Confira o PIX no banco e marque como pago.':'Nenhuma compra avisada ainda.',mc.slice(0,60).map(one).join(''))
+  +(ant.length?`<details class="abox"><summary style="font:700 16px Outfit,sans-serif;color:var(--g8);cursor:pointer">${I('clock','style="vertical-align:-6px;color:var(--gold3)"')} Serviços anteriores (${ant.length})</summary>${porDia(ant.slice(0,80))}</details>`:'');
+}
 async function saveAll(){
  const btn=$('#sbSave');btn.disabled=true;$('#sbSt').textContent='Salvando…';
  try{await store.save(draft);DATA=clone(draft);LS.set('ts-cache',JSON.stringify(DATA));setDirty(false);renderHome();toast('Alterações salvas ✓')}
@@ -1152,6 +1532,8 @@ document.addEventListener('change',async e=>{const el=e.target;
   try{const u=await compress(f);const ref=await store.putImg(u);setP(draft,el.dataset.up,ref);setDirty(true);rerenderTab();toast('Foto carregada — clique em Salvar')}
   catch(err){toast(err.message||'Erro ao enviar a foto');lab.classList.remove('busy')}return}
  if(el.id==='bkFile'){const f=el.files[0];if(f)$('#bkTxt').value=await f.text()}
+  if(el.dataset&&el.dataset.ped){const p=pedCache.find(x=>x.id===el.dataset.ped);if(!p)return;const st=el.value;
+   try{await store.updPedido(p.id,{status:st});if(st==='cancelado'&&p.ag){await store.delAgenda(p.ag).catch(()=>{});await store.updPedido(p.id,{ag:''}).catch(()=>{})}toast('Status atualizado ✓')}catch(err){toast('Erro: '+(err.message||err))}loadPedidos()}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('li')){d.open?openSet.add(d.dataset.k):openSet.delete(d.dataset.k)}},true);
 async function adminClick(e){
@@ -1159,10 +1541,12 @@ async function adminClick(e){
  const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;renderAdmin();$('#admin').scrollTop=0;return true}
  const ac=t.closest('[data-act]');
  if(ac){e.preventDefault();const p=ac.dataset.path,i=+ac.dataset.i,arr=val(p)||[],key=p.split('.').at(-1);
-  if(ac.dataset.act==='add'){arr.push(NEW[key]());setP(draft,p,arr);openSet.add(p+'.'+(arr.length-1))}
+  if(ac.dataset.act==='add'){arr.push((NEW[p.replace(/\.\d+\./g,'.')]||NEW[key])());setP(draft,p,arr);openSet.add(p+'.'+(arr.length-1))}
   else if(ac.dataset.act==='del'){const nm=ac.closest('summary').querySelector('.lt').textContent;if(!(await ask(`Excluir “${nm}”?`,'Excluir')))return true;arr.splice(i,1);[...openSet].filter(k=>k.startsWith(p+'.')).forEach(k=>openSet.delete(k))}
   else{const j=ac.dataset.act==='up'?i-1:i+1;if(j<0||j>=arr.length)return true;[arr[i],arr[j]]=[arr[j],arr[i]];const a=openSet.has(p+'.'+i),bb=openSet.has(p+'.'+j);openSet.delete(p+'.'+i);openSet.delete(p+'.'+j);a&&openSet.add(p+'.'+j);bb&&openSet.add(p+'.'+i)}
   setDirty(true);rerenderTab();return true}
+  if(t.closest('#pedReload')){loadPedidos();return true}
+  const pd=t.closest('[data-pdel]');if(pd){const p=pedCache.find(x=>x.id===pd.dataset.pdel);if(!p||!(await ask(`Excluir o pedido de ${p.nome||'hóspede'}?`,'Excluir')))return true;try{await store.delPedido(p.id);if(p.ag)await store.delAgenda(p.ag).catch(()=>{});toast('Pedido excluído')}catch(err){toast('Erro: '+(err.message||err))}loadPedidos();return true}
  if(t.closest('#sbSave')){saveAll();return true}
  if(t.closest('#sbUndo')){if(await ask('Descartar todas as alterações não salvas?','Descartar')){draft=clone(DATA);setDirty(false);renderAdmin()}return true}
  if(t.closest('#logout')){if(dirty&&!(await ask('Há alterações não salvas. Sair mesmo assim?','Sair')))return true;dirty=false;await store.logout();show('','back');try{location.hash=''}catch(_){}return true}
@@ -1197,8 +1581,24 @@ document.addEventListener('click',async e=>{
  if(go){e.preventDefault();const id=go.dataset.go;if(id==='admin'&&!store.user){closeMenu();openLogin();return}try{location.hash=id}catch(_){}show(id,id?'in':'back');return}
  const l=e.target.closest('[data-l]');if(l){setLang(l.dataset.l);return}
  const c=e.target.closest('[data-copy]');if(c){copy(c.dataset.copy);return}
- const fc=e.target.closest('[data-fc]');if(fc){food(fc.dataset.fc);return}
- const mp=e.target.closest('[data-mp]');if(mp&&gMap){gMap.select(+mp.dataset.mp);return}
+  const lx=e.target.closest('[data-lbx-x]');if(lx){closeLbx();return}
+  const zm=e.target.closest('[data-zoom]');if(zm){zoomImg(zm.dataset.zoom);return}
+  const yt=e.target.closest('[data-yt]');if(yt){playYT(yt.dataset.yt);return}
+  const et=e.target.closest('[data-et]');if(et){exploreTab(et.dataset.et);$('#page').scrollTop=Math.min($('#page').scrollTop,$('.pband')?$('.pband').offsetHeight-10:0);return}
+  const mf=e.target.closest('[data-mf]');if(mf){mapFilter(mf.dataset.mf);return}
+  const ds=e.target.closest('[data-dish]');if(ds){const c=ds.dataset.dish,n=c===curDish?'all':c;food(n);const fl=$('#flist');if(n!=='all'&&fl)$('#page').scrollBy({top:fl.getBoundingClientRect().top-96,behavior:'smooth'});return}
+  const rs=e.target.closest('[data-rest]');if(rs){openRest(+rs.dataset.rest);return}
+  const qb=e.target.closest('[data-q]');if(qb){const box=qb.closest('.qty'),k=box.dataset.qk,id=box.dataset.qid,d=+qb.dataset.q;
+   if(k==='sv'){const i=+id;svcQ[i]=Math.max(0,Math.min(20,(svcQ[i]||0)+d));setQtyEl(box,svcQ[i]);svcUpd()}
+   else{const q=cartAdd(id,d);document.querySelectorAll(`.qty[data-qid="${CSS.escape(id)}"]`).forEach(x=>setQtyEl(x,q));if(k==='cr')cartSheet()}
+   return}
+  const dy=e.target.closest('[data-day]');if(dy){svcDay=dy.dataset.day;svcSlot='';renderAgenda();return}
+  const sl=e.target.closest('[data-slot]');if(sl){svcSlot=sl.dataset.slot;renderAgenda();return}
+  if(e.target.closest('#svcSend')){sendSvc();return}
+  if(e.target.closest('#cartOpen')){cartSheet();return}
+  if(e.target.closest('#payPix')){pixSheet();return}
+  if(e.target.closest('#paid')){paid();return}
+  const mp=e.target.closest('[data-mp]');if(mp&&gMap){gMap.select(+mp.dataset.mp);return}
  const r=e.target.closest('[data-r]');if(r){const n=+r.dataset.r;document.querySelectorAll('#rate button').forEach(x=>x.classList.toggle('on',+x.dataset.r<=n));$('#rate').dataset.v=n;return}
  if(e.target.closest('#sendFb')){const n=+($('#rate').dataset.v||0);window.open(wa(DATA.contato.whatsapp,(lang==='pt'?'Avaliação da estadia — Tapajós Stay\n':'Stay review — Tapajós Stay\n')+(n?'★'.repeat(n)+'\n':'')+$('#fb').value),'_blank');return}
  if(e.target.closest('#openMenu')){openMenu();return}
@@ -1207,7 +1607,7 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('[data-close]')||e.target.id==='modal')closeSheet();
 });
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){closeMenu();closeSheet()}
+ if(e.key==='Escape'){closeMenu();closeSheet();closeLbx()}
 });
 document.addEventListener('pointerdown',e=>{
  const bt=e.target.closest('.btn,.act,.install');if(!bt)return;
@@ -1255,7 +1655,7 @@ const versaoLegivel=v=>{const m=/^(\d{4})(\d{2})(\d{2})\.(\d{2})(\d{2})/.exec(v|
 function ocupado(){
  const a=document.activeElement,dig=!!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
  const fb=$('#fb');
- return dig||cur==='admin'||dirty||$('#modal').classList.contains('on')||app.classList.contains('menu-open')||!!(fb&&fb.value)||!!($('#rate')&&$('#rate').dataset.v);
+ return dig||cur==='admin'||dirty||$('#modal').classList.contains('on')||app.classList.contains('menu-open')||!!(fb&&fb.value)||!!($('#rate')&&$('#rate').dataset.v)||!!document.querySelector('.lbx')||Object.values(svcQ).some(Boolean)||!!svcSlot;
 }
 function recarregar(v){
  LS.set('ts-versao',JSON.stringify({v:v||'',em:Date.now()}));
@@ -1299,7 +1699,7 @@ $('#novaVBtn').onclick=()=>aplicarVersao(true);
  const TXT={pull:b('Puxe para atualizar','Pull to refresh'),ready:b('Solte para atualizar','Release to refresh'),busy:b('Atualizando…','Refreshing…'),done:b('Atualizado ✓','Updated ✓')};
  let y0=null,pull=0,busy=false,view=null;
  const set=(d,anim)=>{if(view){view.style.transition=anim?'transform .35s var(--ease)':'none';view.style.transform=d>0?`translateY(${Math.min(d,110)*.42}px)`:''}ptr.classList.toggle('anim',!!anim);ptr.style.transform=`translate(-50%,${Math.min(d,110)-70}px)`;ptr.style.opacity=Math.min(1,d/50);svgI.style.transform=`rotate(${d*3}deg)`};
- const can=t=>!busy&&!app.classList.contains('menu-open')&&!$('#modal').classList.contains('on')&&!(t.closest&&t.closest('.tm-svg,.tm-ov,input,textarea,select'))&&cur!=='admin';
+ const can=t=>!busy&&!app.classList.contains('menu-open')&&!$('#modal').classList.contains('on')&&!(t.closest&&t.closest('.tm-svg,.tm-ov,.lbx,.days,.gal,input,textarea,select'))&&cur!=='admin';
  document.addEventListener('touchstart',e=>{const v=e.target.closest&&e.target.closest('.view');if(!v||v.scrollTop>0||e.touches.length>1||!can(e.target)){y0=null;return}view=v;y0=e.touches[0].clientY;pull=0},{passive:true});
  document.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy<=0||view.scrollTop>0){if(pull>0){pull=0;set(0)}return}
   pull=dy*.5;if(e.cancelable)e.preventDefault();set(pull);const r=pull>72;ptr.classList.toggle('ready',r);ptrT.textContent=L(r?TXT.ready:TXT.pull)},{passive:false});
