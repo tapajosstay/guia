@@ -38,3 +38,4 @@ Sem esse passo, o hóspede ainda consegue mandar o pedido pelo WhatsApp, mas ele
 - `img/` — ícones e fotos padrão
 - `firestore.rules` — regras de segurança do Firestore
 - `qrcode.min.js` — gera o QR Code do PIX (biblioteca qrcode-generator, licença MIT)
+- `vendor/leaflet.js`, `vendor/leaflet.css` — mapa de ruas (Leaflet, licença BSD) com o mapa aberto do OpenStreetMap; posicione os pinos no painel › Mapa › Mapa de ruas
