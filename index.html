@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261220.195421">
+<meta name="versao" content="20261220.200835">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -710,6 +710,27 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .sleg .r small{color:var(--muted)}
 .sleg .r button{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--gold3);font:500 12px Outfit,sans-serif;color:var(--g8);white-space:nowrap}
 .sleg .r.on{border-color:var(--gold3);background:#fff7df}
+
+.etabs.two{grid-template-columns:1fr 1fr}
+.svpane{display:grid;gap:14px}
+.svpane[hidden],#svMeus[hidden]{display:none!important}
+.etabs .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#b0352a;color:#fff;font:700 11px Outfit,sans-serif;margin-left:2px}
+.etabs .cnt:empty{display:none}
+.sreq .h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sreq .h b{display:block;font:700 18px Lora,serif;color:var(--g8)}
+.sreq .h small{display:block;font:13px Outfit,sans-serif;color:var(--muted)}
+.sreq .it{margin:10px 0 0;font:14px/1.5 Outfit,sans-serif;color:var(--ink)}
+.sreq .tt{display:flex;justify-content:space-between;margin-top:6px;font:600 15px Outfit,sans-serif;color:var(--g8)}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 4px}
+.stp div{font:500 11px Outfit,sans-serif;color:var(--muted);text-align:center}
+.stp div i{display:block;height:6px;border-radius:3px;background:#e6dcc0;margin-bottom:5px}
+.stp div.on{color:var(--g7);font-weight:600}
+.stp div.on i{background:linear-gradient(90deg,var(--g6),#3f9a5c)}
+.stp.cancel div i{background:#f1c9c3}
+.sreq .msg{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--cream);font:14px/1.4 Outfit,sans-serif;color:var(--g8)}
+.sreq .msg.c{background:#fdecea;color:#7a2219}
+.sempty2{text-align:center;padding:10px 4px}
+.sempty2 .i{width:40px;height:40px;color:var(--gold3);margin-bottom:6px}
 </style>
 <div class="ptr" id="ptr" aria-hidden="true"><div class="ptr-c"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg></div><span id="ptrT"></span></div>
 <div class="toast" id="toast"></div>
@@ -1062,11 +1083,11 @@ const R={
  parceiros(){return DATA.parceiros.map(p=>card(`<div class="person"><div class="av">${I('tag','style="width:26px;height:26px"')}</div><div style="flex:1"><h4>${esc(p.n)}</h4><div style="color:var(--muted);font-size:15px">${tx(p.d)}</div></div><b style="font:800 24px Cinzel,serif;color:var(--gold3)">${esc(p.off)}</b></div>${p.code?`<div class="code"><b>${esc(p.code)}</b><button class="cbtn" data-copy="${esc(p.code)}">${I('copy','style="width:18px;height:18px"')}${L(T.copy)}</button></div>`:''}${p.wa?`<div class="acts"><a class="act" href="${wa(p.wa)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a></div>`:''}`)).join('')+(DATA.parceiros.length?`<p class="note">${lang==='pt'?'Apresente o código no estabelecimento.':'Show the code at the venue.'}</p>`:'')},
  motoristas(){return DATA.motoristas.map(d=>card(`<div class="person">${d.img?`<div class="av" data-src="${esc(d.img)}"></div>`:`<div class="av">${esc(String(d.n).split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join(''))}</div>`}<div><h4>${esc(d.n)}</h4><div class="stars">★★★★★</div></div></div><div class="meta" style="margin-top:12px">${L(d.car)?`<span>${I('car')}${tx(d.car)}</span>`:''}${L(d.l)?`<span>${I('chat')}${tx(d.l)}</span>`:''}</div>${d.wa?`<div class="acts"><a class="act gold" href="${wa(d.wa,lang==='pt'?'Olá! Sou hóspede do Tapajós Stay e gostaria de uma corrida.':'Hi! I\'m a Tapajós Stay guest and would like a ride.')}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a></div>`:''}`)).join('')},
  servicos(){const V=DATA.servicos,P=lang==='pt';
-  return card(`<h4>${I('bell')}${P?'Serviços Tapajós Stay':'Tapajós Stay services'}</h4><p>${fmt(V.texto)}</p>`)
+  return `<div class="chips etabs two" id="svtabs"><button data-svt="novo"${svtab==='novo'?' class="on"':''}>${I('bell','style="width:18px;height:18px"')}${P?'Solicitar':'Request'}</button><button data-svt="meus"${svtab==='meus'?' class="on"':''}>${I('clock','style="width:18px;height:18px"')}${P?'Minhas solicitações':'My requests'}<span class="cnt" id="svCnt"></span></button></div><div id="svNovo" class="svpane"${svtab==='novo'?'':' hidden'}>`+card(`<h4>${I('bell')}${P?'Serviços Tapajós Stay':'Tapajós Stay services'}</h4><p>${fmt(V.texto)}</p>`)
   +card(`<h4>${I('list')}${P?'1. Escolha os serviços':'1. Choose the services'}</h4><div id="svcList">${V.itens.map((x,i)=>`<div class="svc"><div class="n"><b>${tx(x.n)}</b>${L(x.d)?`<small>${tx(x.d)}</small>`:''}</div><span class="pr">${brl(x.v)}</span>${qtyCtl('sv',i,svcQ[i]||0)}</div>`).join('')}</div>`)
   +card(`<h4>${I('cal')}${P?'2. Dia e horário':'2. Day and time'}</h4><div class="days" id="days"></div><div class="slots" id="slots"><div class="em">${P?'Carregando a agenda…':'Loading schedule…'}</div></div>`)
   +card(`<h4>${I('key')}${P?'3. Seus dados':'3. Your details'}</h4>${hospForm()}<div class="fgx"><label for="hObs">${P?'Observação (opcional)':'Note (optional)'}</label><textarea id="hObs" rows="2"></textarea></div><div class="sumbar"><span>Total</span><b id="svcTot">${brl(0)}</b></div><div class="acts"><button class="act gold" id="svcSend" style="width:100%">${I('wa')}${P?'Solicitar ao anfitrião':'Send request to host'}</button></div><p class="note">${P?'O anfitrião confirma o atendimento pelo WhatsApp.':'The host will confirm on WhatsApp.'}</p>`)
-  +`<div id="meusPed"></div>`},
+  +`</div><div id="svMeus"${svtab==='meus'?'':' hidden'}><div id="meusPed" style="display:grid;gap:14px"></div></div>`},
  mercadinho(){const M=DATA.mercadinho,P=lang==='pt';
   return card(`${pic(M.foto)}<h4>${I('cart')}${P?'Mercadinho':'Mini market'}</h4><p>${fmt(M.texto)}</p>`)
   +card(`<div id="prodList">${M.produtos.map(p=>`<div class="svc"><div class="pim"${p.img?` data-src="${esc(p.img)}"`:''}>${p.img?'':I('cart')}</div><div class="n"><b>${tx(p.n)}</b><small>${brl(p.v)}</small></div>${qtyCtl('pr',p.id,(cart.it[p.id]||{}).q||0)}</div>`).join('')||`<p>${P?'Nenhum produto cadastrado ainda.':'No products yet.'}</p>`}</div>`)
@@ -1187,11 +1208,33 @@ function hospOk(){saveHosp();const P=lang==='pt';if(!hosp.nome){toast(P?'Informe
 const meus=()=>{try{return JSON.parse(LS.get('ts-meus')||'[]')}catch(_){return []}};
 const addMeu=id=>{const m=meus();m.unshift(id);LS.set('ts-meus',JSON.stringify(m.slice(0,30)))};
 const STT={pendente:b('Aguardando','Pending'),confirmado:b('Confirmado','Confirmed'),concluido:b('Concluído','Done'),cancelado:b('Cancelado','Cancelled'),pago:b('Pago','Paid')};
-async function renderMeus(tipo){const box=$('#meusPed');if(!box)return;const ids=meus();if(!ids.length){box.innerHTML='';return}
- const P=lang==='pt',ps=(await Promise.all(ids.slice(0,12).map(id=>store.getPedido(id).then(p=>p&&{...p,id}).catch(()=>null)))).filter(p=>p&&p.tipo===tipo);
- if(!ps.length||!$('#meusPed'))return;
- $('#meusPed').innerHTML=card(`<h4>${I('clock')}${tipo==='servico'?(P?'Minhas solicitações':'My requests'):(P?'Minhas compras':'My purchases')}</h4>${ps.map(p=>`<div class="mped"><div class="h"><span>${p.tipo==='servico'?esc(dataLeg(p.d,p.h)):esc(new Date(p.criado).toLocaleDateString(P?'pt-BR':'en'))}</span><span class="stt ${esc(p.status)}">${L(STT[p.status]||b(p.status,p.status))}</span></div><div>${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join(' · ')}</div><div style="color:var(--g8);font-weight:600">${brl(p.total)}</div></div>`).join('')}`,'vis');
+let svtab='novo';
+async function renderMeus(tipo){const box=$('#meusPed');if(!box)return;const P=lang==='pt',ids=meus();
+ if(tipo==='servico'&&!ids.length){box.innerHTML=svEmpty();setCnt(0);return}
+ if(!ids.length){box.innerHTML='';return}
+ if(tipo==='servico'&&!box.children.length)box.innerHTML=card(`<p class="note" style="margin:0">${P?'Carregando suas solicitações…':'Loading your requests…'}</p>`,'vis');
+ const ps=(await Promise.all(ids.slice(0,20).map(id=>store.getPedido(id).then(p=>p&&{...p,id}).catch(()=>null)))).filter(p=>p&&p.tipo===tipo);
+ if(!$('#meusPed'))return;
+ if(tipo==='servico'){
+  const hoje=ymd(new Date());ps.sort((a,b)=>{const fa=a.d<hoje||a.status==='concluido'||a.status==='cancelado',fb=b.d<hoje||b.status==='concluido'||b.status==='cancelado';return fa-fb||(fa?(b.d+b.h).localeCompare(a.d+a.h):(a.d+a.h).localeCompare(b.d+b.h))});
+  setCnt(ps.filter(p=>p.status==='pendente'||p.status==='confirmado').length);
+  if(!ps.length){$('#meusPed').innerHTML=svEmpty();return}
+  const MSG={pendente:b('Aguardando a confirmação do anfitrião.','Waiting for the host to confirm.'),confirmado:b('Confirmado! O atendimento será no dia e horário marcados.','Confirmed! See you on the booked day and time.'),concluido:b('Serviço concluído. Obrigado!','Service completed. Thank you!'),cancelado:b('Solicitação cancelada. Se precisar, fale com o anfitrião.','Request cancelled. Contact your host if needed.')};
+  $('#meusPed').innerHTML=ps.map(p=>{const n={pendente:1,confirmado:2,concluido:3}[p.status]||0,c=p.status==='cancelado',cod=p.id.slice(0,6).toUpperCase();
+   return card(`<div class="sreq"><div class="h"><div><b>${esc(dataLeg(p.d,p.h))}</b><small>${P?'Código':'Code'} ${cod}${p.suite?' · '+esc(p.suite):''}</small></div><span class="stt ${esc(p.status)}">${L(STT[p.status]||b(p.status,p.status))}</span></div>
+    <div class="stp${c?' cancel':''}">${[['pendente',P?'Enviado':'Sent'],['confirmado',P?'Confirmado':'Confirmed'],['concluido',P?'Concluído':'Done']].map(([k,t],i)=>`<div class="${!c&&n>i?'on':''}"><i></i>${t}</div>`).join('')}</div>
+    <div class="msg${c?' c':''}">${L(MSG[p.status]||b('',''))}</div>
+    <div class="it">${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join('<br>')}</div><div class="tt"><span>Total</span><span>${brl(p.total)}</span></div>
+    <div class="acts"><a class="act sm" href="${wa(DATA.contato.whatsapp,(P?'Olá! Sobre a minha solicitação ':'Hi! About my request ')+cod+' ('+dataLeg(p.d,p.h)+')')}" target="_blank" rel="noopener">${I('wa')}${P?'Falar sobre este pedido':'Ask about this request'}</a></div></div>`,'vis')}).join('')
+   +`<div class="acts" style="justify-content:center;margin-top:0"><button class="act sm" data-svref>${I('dl')}${P?'Atualizar status':'Refresh status'}</button></div>`;
+  return}
+ if(!ps.length)return;
+ $('#meusPed').innerHTML=card(`<h4>${I('clock')}${P?'Minhas compras':'My purchases'}</h4>${ps.map(p=>`<div class="mped"><div class="h"><span>${esc(new Date(p.criado).toLocaleDateString(P?'pt-BR':'en'))}</span><span class="stt ${esc(p.status)}">${L(STT[p.status]||b(p.status,p.status))}</span></div><div>${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join(' · ')}</div><div style="color:var(--g8);font-weight:600">${brl(p.total)}</div></div>`).join('')}`,'vis');
 }
+const setCnt=n=>{const c=$('#svCnt');if(c)c.textContent=n||''};
+const svEmpty=()=>{const P=lang==='pt';return card(`<div class="sempty2">${I('bell')}<p>${P?'Você ainda não fez nenhuma solicitação neste celular.':'You have not made any requests on this phone yet.'}</p><button class="act gold" data-svt="novo">${I('plus')}${P?'Solicitar um serviço':'Request a service'}</button></div>`,'vis')};
+function svTab(k){svtab=k;document.querySelectorAll('#svtabs button').forEach(x=>x.classList.toggle('on',x.dataset.svt===k));const a=$('#svNovo'),m=$('#svMeus');if(a)a.hidden=k!=='novo';if(m)m.hidden=k!=='meus';if(k==='meus')renderMeus('servico')}
+setInterval(()=>{if(!document.hidden&&cur==='servicos'&&svtab==='meus')renderMeus('servico')},45000);
 
 /* ---------- Serviços: agenda ---------- */
 let svcQ={},svcDay='',svcSlot='',agendaCache=[];
@@ -1223,7 +1266,7 @@ async function sendSvc(){const P=lang==='pt',V=DATA.servicos;
  svcQ={};svcSlot='';btn.disabled=false;
  sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Quase lá!':'Almost done!'}</h4><p>${id?(P?'Sua solicitação foi registrada na agenda. Agora envie para o anfitrião pelo WhatsApp:':'Your request is on the schedule. Now send it to the host on WhatsApp:'):(P?'Não foi possível registrar na agenda agora, mas você pode enviar o pedido direto pelo WhatsApp:':'We could not save it to the schedule right now, but you can send it straight on WhatsApp:')}</p><p style="white-space:pre-line;background:#fff;border-radius:14px;padding:12px;font:14px/1.5 Outfit,sans-serif">${esc(msg.replace(/\*/g,''))}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp,msg)}" target="_blank" rel="noopener" data-close>${I('wa')}${P?'Enviar pelo WhatsApp':'Send on WhatsApp'}</a>`);
  if(erro)console.warn('pedido:',erro);
- if(cur==='servicos'){show('servicos','none')}
+ if(cur==='servicos'){svtab=id?'meus':svtab;show('servicos','none')}
 }
 
 /* ---------- Mercadinho: carrinho salvo + PIX ---------- */
@@ -1276,6 +1319,7 @@ async function show(id,dir){
  if(id==='mapa'||id==='passeios'){etab=id;id='explore';try{history.replaceState(null,'','#explore')}catch(_){}}
  else if(id==='explore'&&dir==='in')etab='lugares';
  if(id==='comer'&&dir==='in'){curDish='all';curCat='all'}
+ if(id==='servicos'&&dir==='in')svtab='novo';
  const s=S.find(x=>x.id===id);
  if(!s){showView($('#home'),'back');cur='';mark();setTimeout(()=>{conferirVersao(false);conferirConteudo(false)},400);return}
  const page=$('#page');
@@ -1629,7 +1673,7 @@ async function loadPedidos(){const bx=$('#pedBox');if(!bx)return;
  const OPS={servico:[['pendente','Aguardando'],['confirmado','Confirmado'],['concluido','Concluído'],['cancelado','Cancelado']],mercado:[['pendente','Aguardando conferência'],['pago','Pago'],['cancelado','Cancelado']]};
  const one=p=>`<div class="ped"><div class="h"><span>${p.tipo==='servico'?esc(p.h):esc(new Date(p.criado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))} · ${esc(p.nome||'')}${p.suite?' — '+esc(p.suite):''}</span><span class="stt ${esc(p.status)}">${esc((OPS[p.tipo].find(o=>o[0]===p.status)||[,p.status])[1])}</span></div><p>${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join(' · ')}<br><b>${brl(p.total)}</b>${p.obs?`<br><i>Obs.: ${esc(p.obs)}</i>`:''}</p><div class="row"><select data-ped="${esc(p.id)}">${OPS[p.tipo].map(([k,l])=>`<option value="${k}"${k===p.status?' selected':''}>${l}</option>`).join('')}</select><button class="ib" data-pdel="${esc(p.id)}" aria-label="Excluir">${I('trash')}</button></div></div>`;
  const porDia=l=>{let h='',d0='';l.forEach(p=>{if(p.d!==d0){d0=p.d;h+=`<div class="dayh">${esc(dataLeg(p.d))}</div>`}h+=one(p)});return h};
- bx.innerHTML=box('cal','Agenda de serviços',prox.length?`${prox.filter(p=>p.status!=='cancelado').length} atendimento(s) a partir de hoje. Mude o status para organizar; cancelar libera o horário.`:'Nenhum serviço agendado a partir de hoje.',porDia(prox)+`<button class="act" id="pedReload" style="width:100%;margin-top:14px">${I('dl')}Atualizar</button>`)
+ bx.innerHTML=box('cal','Agenda de serviços',prox.length?`${prox.filter(p=>p.status!=='cancelado').length} atendimento(s) a partir de hoje. Mude o status para organizar: o hóspede acompanha em “Minhas solicitações”. Cancelar libera o horário.`:'Nenhum serviço agendado a partir de hoje.',porDia(prox)+`<button class="act" id="pedReload" style="width:100%;margin-top:14px">${I('dl')}Atualizar</button>`)
   +box('cart','Mercadinho',mc.length?'Compras avisadas pelos hóspedes. Confira o PIX no banco e marque como pago.':'Nenhuma compra avisada ainda.',mc.slice(0,60).map(one).join(''))
   +(ant.length?`<details class="abox"><summary style="font:700 16px Outfit,sans-serif;color:var(--g8);cursor:pointer">${I('clock','style="vertical-align:-6px;color:var(--gold3)"')} Serviços anteriores (${ant.length})</summary>${porDia(ant.slice(0,80))}</details>`:'');
 }
@@ -1727,6 +1771,8 @@ document.addEventListener('click',async e=>{
    return}
   const dy=e.target.closest('[data-day]');if(dy){svcDay=dy.dataset.day;svcSlot='';renderAgenda();return}
   const sl=e.target.closest('[data-slot]');if(sl){svcSlot=sl.dataset.slot;renderAgenda();return}
+  const svt=e.target.closest('[data-svt]');if(svt){svTab(svt.dataset.svt);$('#page').scrollBy({top:Math.min(0,$('#svtabs').getBoundingClientRect().top-80),behavior:'smooth'});return}
+  if(e.target.closest('[data-svref]')){renderMeus('servico');toast(lang==='pt'?'Status atualizado':'Status refreshed');return}
   if(e.target.closest('#svcSend')){sendSvc();return}
   if(e.target.closest('#cartOpen')){cartSheet();return}
   if(e.target.closest('#payPix')){pixSheet();return}
