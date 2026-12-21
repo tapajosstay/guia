@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261221.143956">
+<meta name="versao" content="20261221.202501">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -1078,6 +1078,12 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .pq-aut .i{width:15px;height:15px}
 
 .svpg{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(217,174,76,.4);font:600 14px Outfit,sans-serif;color:var(--muted)}
+
+.plist .pl.plf{flex-direction:row;gap:12px;align-items:flex-start}
+.plist .plf .plc{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.plist .plf .plc small{display:block}
+.pthumb{flex:none;width:72px;height:72px;border-radius:14px;background:#e9dfc4 center/cover no-repeat;border:1px solid rgba(217,174,76,.4);box-shadow:0 6px 14px -10px rgba(7,42,24,.7)}
+.rname.sm{font-size:17px}
 /* símbolo oficial do Pix: mínimo de 24 px nos botões (Manual de Uso da Marca Pix) */
 .act svg.i:has(use[href="#i-pix"]),#cmdPay svg.i,h4>svg.i:has(use[href="#i-pix"]){width:24px!important;height:24px!important}
 
@@ -1653,7 +1659,7 @@ function food(c,cat){curDish=c;if(cat!==undefined)curCat=cat;else if(c!=='all')c
  const ap=r=>r.end||(r.n+', Santarém - PA'),gq=r=>r.q||(r.n+' Santarém PA');
  let h=dish?card(`<div class="fhead"><span>${P?'Onde provar':'Where to try'} <b>${tx(dish.n)}</b></span><button data-dish="all">${I('x')}${P?'Ver todos':'Show all'}</button></div>`,'vis'):'';
  h+=dest.map(f=>{const ph=f.img||f.fotos[0]||'';return card(`${ph?`<div class="pic" data-src="${esc(ph)}" data-rest="${f.i}" style="cursor:pointer"><span>${I('img','style="width:16px;height:16px;vertical-align:-3px"')} ${P?'Ver fotos':'See photos'}</span></div>`:''}<div class="person"><div style="flex:1"><button class="rname" data-rest="${f.i}">${esc(f.n)}</button> <span class="badge">★ ${P?'Destaque':'Featured'}</span>${rcats(f).length?`<div style="font:500 12px Outfit;color:var(--gold3);margin-top:4px;text-transform:uppercase;letter-spacing:.05em">${rcats(f).map(k=>L((CATS.find(c=>c[0]===k)||[,b(k,k)])[1])).join(' · ')}</div>`:''}<div style="color:var(--muted);font-size:15px;margin-top:4px">${tx(f.d)}</div></div><div style="text-align:right"><div class="stars">${'★'.repeat(+f.r||0)}</div><b style="font:600 14px Outfit;color:var(--g7)">${esc(f.p)}</b></div></div>${mapsBtn(gq(f),0,ap(f))}${f.wa?`<div class="acts" style="margin-top:8px"><a class="act" href="${wa(f.wa)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a></div>`:''}`)}).join('');
- if(outros.length)h+=card(`<h4>${I('food')}${dest.length?(P?'Outras opções':'More options'):(P?'Restaurantes':'Restaurants')}</h4><div class="plist">${outros.map(f=>`<div class="pl"><b>${esc(f.n)}</b>${L(f.d)?`<small>${tx(f.d)}</small>`:''}${mapsBtn(gq(f),0,ap(f),1)}</div>`).join('')}</div>`);
+ if(outros.length)h+=card(`<h4>${I('food')}${dest.length?(P?'Outras opções':'More options'):(P?'Restaurantes':'Restaurants')}</h4><div class="plist">${outros.map(f=>{const ph=f.img||(f.fotos||[])[0]||'';return `<div class="pl plf">${ph?`<button class="pthumb" data-src="${esc(ph)}" data-rest="${f.i}" aria-label="${P?'Ver fotos':'See photos'}"></button>`:''}<div class="plc">${ph?`<button class="rname sm" data-rest="${f.i}">${esc(f.n)}</button>`:`<b>${esc(f.n)}</b>`}${L(f.d)?`<small>${tx(f.d)}</small>`:''}${mapsBtn(gq(f),0,ap(f),1)}</div></div>`}).join('')}</div>`);
  if(!list.length)h+=card(`<p>${P?'Ainda não há restaurantes cadastrados aqui.':'No restaurants listed here yet.'}</p>`);
  $('#flist').innerHTML=h;hydrate($('#flist'));reveal();
 }
@@ -2468,8 +2474,12 @@ document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||el.datas
 });
 document.addEventListener('change',async e=>{const el=e.target;
  if(el.dataset&&el.dataset.up){const f=el.files[0];if(!f)return;const lab=el.closest('.upl');lab.classList.add('busy');lab.lastChild.textContent='';
-  try{const u=await compress(f);const ref=await store.putImg(u);setP(draft,el.dataset.up,ref);setDirty(true);rerenderTab();toast('Foto carregada — clique em Salvar')}
-  catch(err){toast(err.message||'Erro ao enviar a foto');lab.classList.remove('busy')}return}
+  const txt0='Enviar foto do celular';
+  try{const u=await withTimeout(compress(f),30000);const ref=await withTimeout(store.putImg(u),45000);setP(draft,el.dataset.up,ref);setDirty(true);rerenderTab();
+   /* salva na hora: assim a foto não se perde se a pessoa sair do painel sem tocar em Salvar */
+   await saveAll()}
+  catch(err){lab.classList.remove('busy');lab.lastChild.textContent=txt0;el.value='';
+   sheet(`<h4>Não foi possível enviar a foto</h4><p>${esc(err&&err.message||String(err))}</p><p class="help">${store.mode==='firebase'?'Confira a internet e se você entrou com o e-mail de administrador liberado nas regras do Firestore. Depois tente de novo.':'Tente uma foto menor.'}</p><button class="act gold" style="width:100%" data-close>OK</button>`)}return}
  if(el.id==='bkFile'){const f=el.files[0];if(f)$('#bkTxt').value=await f.text()}
   if(el.dataset&&el.dataset.ped){const p=pedCache.find(x=>x.id===el.dataset.ped);if(!p)return;const st=el.value;
    try{await store.updPedido(p.id,{status:st});if(p.tipo==='pagamento'&&st==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await pdRefPago(r);if(st==='cancelado'&&p.ag){await store.delAgenda(p.ag).catch(()=>{});await store.updPedido(p.id,{ag:''}).catch(()=>{})}toast('Status atualizado ✓')}catch(err){toast('Erro: '+(err.message||err))}loadPedidos()}
