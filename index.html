@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261221.001541">
+<meta name="versao" content="20261221.080310">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -525,6 +525,10 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .sheet h4{margin:0 0 10px;font:700 22px Lora,serif;color:var(--g8)}
 .sheet ol{margin:0 0 16px;padding-left:22px;display:grid;gap:8px}
 .grab{width:44px;height:5px;border-radius:3px;background:#d8cfb6;margin:-8px auto 16px}
+.shead{position:sticky;top:-22px;z-index:3;margin:-22px -22px 6px;padding:14px 22px 4px;background:linear-gradient(var(--cream) 75%,rgba(250,244,230,0));touch-action:none;cursor:grab}
+.shead .grab{width:56px;height:6px;margin:0 auto 8px;background:#cdbf98}
+.shx{position:absolute;right:12px;top:10px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#efe5cb;color:var(--g8)}
+.shx .i{width:20px;height:20px}
 .ptr{position:absolute;z-index:58;top:0;left:50%;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-70px);pointer-events:none;opacity:0}
 .ptr-c{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--g9);border:1.5px solid var(--gold);box-shadow:0 10px 24px -8px rgba(0,0,0,.5);color:var(--gold2)}
 .ptr-c svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -756,6 +760,36 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .smap .sempty{padding-right:40px}
 .smap .sempty button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--g8)}
 .smap .sempty button .i{width:16px;height:16px}
+
+.sgal{margin-top:16px;padding-top:14px;border-top:1px solid rgba(217,174,76,.35)}
+.sgal-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sgal-h span{display:inline-flex;align-items:center;gap:8px;font:700 17px Lora,serif;color:var(--g8)}
+.sgal-h span .i{color:var(--gold3)}
+.sgal-h small{font:13px Outfit,sans-serif;color:var(--muted)}
+.ssel{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px;padding:2px 18px 10px;scrollbar-width:none}
+.ssel::-webkit-scrollbar{display:none}
+.ssel button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 14px 6px 8px;border-radius:16px;border:1px solid #e3d6b0;background:#fff;text-align:left;transition:.25s var(--ease)}
+.ssel button b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--cream);font:700 15px Outfit,sans-serif;color:var(--g7);flex:none}
+.ssel button span{font:600 14px/1.2 Outfit,sans-serif;color:var(--g8);max-width:120px}
+.ssel button.on{background:var(--g8);border-color:var(--g8);box-shadow:0 8px 18px -10px rgba(12,58,35,.9)}
+.ssel button.on b{background:var(--goldg);color:var(--g9)}
+.ssel button.on span{color:var(--cream)}
+#sfotos.fade{animation:accIn .35s var(--ease)}
+.sviewer{position:relative;border-radius:18px;overflow:hidden;background:#dfe9d6}
+.strack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strack::-webkit-scrollbar{display:none}
+.sph{flex:none;width:100%;aspect-ratio:4/3;background:#dfe9d6 center/cover no-repeat;scroll-snap-align:center;cursor:zoom-in}
+.snav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,250,240,.9);color:var(--g8);box-shadow:0 4px 12px -4px rgba(0,0,0,.4);z-index:2;transition:opacity .2s}
+.snav.prev{left:8px}.snav.next{right:8px}
+.snav.next .i{transform:rotate(180deg)}
+.snav:disabled{opacity:0;pointer-events:none}
+.scount{position:absolute;right:10px;bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(12,58,35,.85);color:var(--gold2);font:600 12px Outfit,sans-serif;z-index:2}
+.sdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.sdots i{width:7px;height:7px;border-radius:50%;background:#d9cda9;transition:.25s}
+.sdots i.on{width:20px;border-radius:4px;background:var(--gold3)}
+.sph-empty{display:grid;place-items:center;gap:4px;text-align:center;aspect-ratio:4/3;border-radius:18px;border:1.5px dashed #d9c48a;background:repeating-linear-gradient(135deg,#fbf6ea 0 12px,#f6efdc 12px 24px);color:var(--muted);font:14px Outfit,sans-serif}
+.sph-empty .i{width:34px;height:34px;color:var(--gold3)}
+.sph-empty b{font:700 17px Lora,serif;color:var(--g8)}
 </style>
 <div class="ptr" id="ptr" aria-hidden="true"><div class="ptr-c"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg></div><span id="ptrT"></span></div>
 <div class="toast" id="toast"></div>
@@ -835,7 +869,7 @@ const DEF={
  howto:[b('**Ar-condicionado:** controle na mesa de cabeceira; recomendamos 23 °C.','**A/C:** remote on the bedside table; we suggest 23 °C.'),b('**TV:** use o controle preto, botão Home para Netflix, YouTube e outros.','**TV:** black remote, Home button for Netflix, YouTube and more.'),b('**Chuveiro:** girar para a esquerda deixa a água mais quente.','**Shower:** turn left for warmer water.')],
  lixo:b('Leve seu lixo até a **lixeira grande da lavanderia**. As coletas ocorrem às segundas, quartas e sextas.','Take your trash to the **large bin in the laundry area**. Collection on Mondays, Wednesdays and Fridays.'),
  suites:['01 · Onça Pintada','02 · Mico Leão Dourado','03 · Bicho Preguiça','04 · Pássaros da Amazônia'],
- suite:{video:'',fotos:[],mapa:'img/mapa-suites.jpg',
+ suite:{video:'',fotos:[],mapa:'img/mapa-suites.jpg',fs:[[],[],[],[]],
   acesso:{img:'img/acesso.jpg',video:'',texto:b('Siga o passo a passo para entrar no Tapajós Stay e abrir a sua suíte: leitor facial na fachada e fechadura com senha na porta.','Follow the steps to enter Tapajós Stay and open your suite: face reader at the entrance and keypad lock on your door.')},
   itens:[{q:'01',n:b('Cama Queen luxo','Luxury queen bed'),v:1700},{q:'04',n:b('Travesseiros','Pillows'),v:240},{q:'04',n:b('Fronhas para travesseiro 300 fios','300-thread pillowcases'),v:257},{q:'01',n:b('Lençol baixo de colchão 200 fios','200-thread fitted sheet'),v:70},{q:'01',n:b('Lençol acima de colchão 200 fios','200-thread flat sheet'),v:70},{q:'01',n:b('Coberta King Size','King-size blanket'),v:294.22},{q:'02',n:b('Toalhas de banho Karsten 500 g/m²','Karsten bath towels 500 g/m²'),v:120},{q:'01',n:b('Toalha de rosto Karsten 500 g/m²','Karsten face towel 500 g/m²'),v:57.48},{q:'01',n:b('Rede','Hammock'),v:150},{q:'01',n:b('Estante completa com 02 gavetas','Shelf unit with 2 drawers'),v:3000},{q:'01',n:b('Cadeira Tramontina','Tramontina chair'),v:280},{q:'01',n:b('Smart TV Toshiba 40"','Toshiba 40" smart TV'),v:1400},{q:'01',n:b('Frigobar Midea 68 litros','Midea 68-litre minibar'),v:900},{q:'01',n:b('Chaleira elétrica','Electric kettle'),v:78.9},{q:'01',n:b('Espelho de corpo inteiro','Full-length mirror'),v:600},{q:'01',n:b('Lixeira de metal','Metal bin'),v:42},{q:'01',n:b('Ar-condicionado Midea 12.000 BTUs','Midea 12,000 BTU air conditioner'),v:2000},{q:'01',n:b('Espelho de banheiro','Bathroom mirror'),v:200},{q:'01',n:b('Secador de cabelos','Hair dryer'),v:119},{q:'01',n:b('Esterilizador de escova dental','Toothbrush sterilizer'),v:60},{q:'01',n:b('Chuveiro elétrico 220 V','220 V electric shower'),v:196},{q:'01',n:b('Cesto com haste para papel','Paper basket with stand'),v:70},{q:'01',n:b('Barco em melamina','Melamine boat tray'),v:90},{q:'03',n:b('Dispensers de banheiro','Bathroom dispensers'),v:160},{q:'02',n:b('Pratos de porcelana','Porcelain plates'),v:72},{q:'02',n:b('Canecas de porcelana','Porcelain mugs'),v:90},{q:'02',n:b('Copos de vidro','Glasses'),v:36},{q:'02',n:b('Facas','Knives'),v:23.8},{q:'02',n:b('Garfos','Forks'),v:22},{q:'02',n:b('Colheres','Spoons'),v:22}],
   aviso:b('Em caso de dano ou extravio, o hóspede arcará com o reembolso dos valores descritos. O descumprimento das regras da casa pode gerar multa.','In case of damage or loss, the guest will reimburse the amounts listed. Breaking the house rules may result in a fine.')},
@@ -882,7 +916,7 @@ const DEF={
  servicos:{texto:b('Escolha os serviços, o dia e o horário. A solicitação vai direto para o WhatsApp do anfitrião, que confirma o atendimento.','Choose the services, the day and the time. Your request goes straight to the host on WhatsApp, who will confirm it.'),
   itens:[{n:b('Limpeza de quarto','Room cleaning'),d:b('Segunda a sexta','Monday to Friday'),v:30},{n:b('Troca de enxoval completo','Full linen change'),d:b('',''),v:50},{n:b('Toalha de banho','Bath towel'),d:b('Troca avulsa','Single item'),v:10},{n:b('Toalha de rosto','Face towel'),d:b('Troca avulsa','Single item'),v:7},{n:b('Cobertor','Blanket'),d:b('Troca avulsa','Single item'),v:30},{n:b('Fronha de travesseiro','Pillowcase'),d:b('Troca avulsa','Single item'),v:7},{n:b('Lençol de cama','Bed sheet'),d:b('Troca avulsa','Single item'),v:20},{n:b('Lençol baixo de colchão','Fitted sheet'),d:b('Troca avulsa','Single item'),v:20},{n:b('Travesseiro + fronha','Pillow + pillowcase'),d:b('Troca avulsa','Single item'),v:30},{n:b('Lavanderia','Laundry'),d:b('Taxa única','One-off fee'),v:20}],
   dias:{1:true,2:true,3:true,4:true,5:true},horarios:'09:00, 10:00, 11:00, 14:00, 15:00, 16:00',vagas:1,prazo:14},
- mercadinho:{texto:b('Pegue o que precisar e adicione ao carrinho. O carrinho fica salvo no seu celular: pague tudo de uma vez pelo PIX, quando quiser.','Take what you need and add it to the cart. The cart stays saved on your phone: pay everything at once by PIX, whenever you like.'),foto:'',
+ mercadinho:{texto:b('Pegue o que precisar e adicione à sua comanda. Pague pelo PIX quando quiser: a cada vez ou tudo junto no check-out.','Take what you need and add it to your tab. Pay by PIX whenever you like: each time or all together at check-out.'),foto:'',
   produtos:[{id:'agua',n:b('Água mineral 500 ml','Mineral water 500 ml'),v:4,img:''},{id:'refri',n:b('Refrigerante lata','Soft drink can'),v:6,img:''},{id:'suco',n:b('Suco de caixinha','Boxed juice'),v:5,img:''},{id:'choc',n:b('Chocolate','Chocolate'),v:7,img:''},{id:'bisc',n:b('Biscoito','Cookies'),v:5,img:''},{id:'cafe',n:b('Café solúvel (sachê)','Instant coffee (sachet)'),v:3,img:''}],
   pix:{chave:'',nome:'Tapajos Stay',cidade:'Santarem'}},
  saude:[{n:b('UPA 24h','24-hour emergency care (UPA)'),end:'',q:'UPA 24 horas Santarém PA'},{n:b('Unimed Santarém','Unimed Santarém'),end:'',q:'Unimed Santarém PA'}],
@@ -911,7 +945,7 @@ const S=[
  {id:'explore',ic:'compass',t:b('Explore Santarém','Explore Santarém'),s:b('Lugares, passeios e o mapa turístico da Pérola do Tapajós.','Places, tours and the tourist map of the Pearl of the Tapajós.')},
  {id:'comer',ic:'food',t:b('Onde comer','Where to eat'),s:b('Sabores da floresta e do rio.','Flavours of the forest and the river.')},
  {id:'servicos',ic:'bell',t:b('Serviços','Services'),s:b('Limpeza, enxoval e lavanderia com dia e horário marcados.','Cleaning, linen and laundry, booked for the day and time you choose.')},
- {id:'mercadinho',ic:'cart',t:b('Mercadinho','Mini market'),s:b('Pegue, adicione ao carrinho e pague no PIX.','Grab it, add it to the cart and pay by PIX.')},
+ {id:'mercadinho',ic:'cart',t:b('Mercadinho','Mini market'),s:b('Pegue, adicione à comanda e pague no PIX.','Grab it, add it to your tab and pay by PIX.')},
  {id:'parceiros',ic:'hand',t:b('Parceiros','Partners'),s:b('Descontos exclusivos para hóspedes.','Exclusive discounts for guests.')},
  {id:'motoristas',ic:'car',t:b('Motoristas particulares','Private drivers'),s:b('Motoristas de confiança, indicados por nós.','Trusted drivers we recommend.')},
  {id:'contato',ic:'chat',t:b('Fale conosco','Contact us'),s:b('Estamos aqui para ajudar, a qualquer hora.','We are here to help, any time.')}
@@ -929,6 +963,7 @@ const norm=d=>{const o=clone(DEF);if(d&&typeof d==='object')for(const k in d)o[k
   const fx={'Frigobar Media 68 litros':'Frigobar Midea 68 litros','Ar-condicionado Bravolt 12.000':'Ar-condicionado Midea 12.000 BTUs','Chuveiro elétrico 200 V':'Chuveiro elétrico 220 V'};(o.suite&&o.suite.itens||[]).forEach(i=>{const df=DEF.suite.itens.find(x=>x.n.pt===fx[i.n&&i.n.pt]);if(df)i.n=clone(df.n)});o._v=3}
  ['suite','servicos','mercadinho'].forEach(k=>o[k]=fillDef(o[k],DEF[k]));
  ['suites','saude'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=clone(DEF[k])});
+ if(!Array.isArray(o.suite.fs))o.suite.fs=[];while(o.suite.fs.length<o.suites.length)o.suite.fs.push([]);o.suite.fs=o.suite.fs.map(x=>Array.isArray(x)?x:[]);
  // posições antigas (mapa ilustrativo) → posições no mapa real
  const fix=(it,df)=>{if(it&&it.mx==null){it.mx=df?df.mx:55;it.my=df?df.my:32}};
  fix(o.endereco,DEF.endereco);(o.lugares||[]).forEach(l=>{fix(l,DEF.lugares.find(x=>x.n.pt===(l.n&&l.n.pt)));if(!l.c)l.c='tur'});
@@ -1095,7 +1130,7 @@ const R={
   +acc('wifi','wifi','Wi-Fi',esc(D.wifi.ssid),`<div class="wrow" style="border-top:0;padding-top:0"><div><small>${L(T.wifiNet)}</small><b>${esc(D.wifi.ssid)}</b></div></div><div class="wrow"><div><small>${L(T.wifiPass)}</small><b>${esc(D.wifi.pass)}</b></div><button class="cbtn" data-copy="${esc(D.wifi.pass)}">${I('copy','style="width:18px;height:18px"')}${L(T.copy)}</button></div>`,true)
   +acc('check','clock','Check-in & Check-out',`${esc(D.checkin)} · ${esc(D.checkout)}`,`<div class="kv"><div><small>Check-in</small><b>${esc(D.checkin)}</b></div><div><small>Check-out</small><b>${esc(D.checkout)}</b></div></div>`)
   +(U.acesso.img||U.acesso.video||L(U.acesso.texto)?acc('acesso','key',P?'Como acessar':'How to get in',P?'Leitor facial e fechadura da suíte':'Face reader and suite lock',(L(U.acesso.texto)?`<p>${fmt(U.acesso.texto)}</p>`:'')+thumb(U.acesso.img,1)+vbtn(U.acesso.video,P?'Assistir ao vídeo do tutorial':'Watch the tutorial video')):'')
-  +(U.mapa?acc('mapa','map',P?'Mapa das suítes':'Suite map',P?'Encontre a sua suíte':'Find your suite',thumb(U.mapa,1)):'')
+  +(U.mapa||D.suites.length?acc('mapa','map',P?'Mapa e fotos das suítes':'Suite map and photos',P?'Encontre e conheça a sua suíte':'Find and get to know your suite',thumb(U.mapa,1)+suiteGal()):'')
   +(D.regras.length?acc('regras','rules',P?'Regras da casa':'House rules','',`<ul>${D.regras.map(r=>`<li${r.x?' class="dest"':''}><span>${fmt(r)}</span></li>`).join('')}</ul>`):'')
   +(D.howto.length?acc('howto','tool',P?'Como usar':'How to use',P?'Ar-condicionado, TV e chuveiro':'A/C, TV and shower',`<ul>${D.howto.map(r=>`<li><span>${fmt(r)}</span></li>`).join('')}</ul>`):'')
   +(L(D.lixo)?acc('lixo','trash',P?'Lixo':'Trash','',`<p>${fmt(D.lixo)}</p>`):'')
@@ -1114,7 +1149,7 @@ const R={
   +card(`<h4>${I('key')}${P?'3. Seus dados':'3. Your details'}</h4>${hospForm()}<div class="fgx"><label for="hObs">${P?'Observação (opcional)':'Note (optional)'}</label><textarea id="hObs" rows="2"></textarea></div><div class="sumbar"><span>Total</span><b id="svcTot">${brl(0)}</b></div><div class="acts"><button class="act gold" id="svcSend" style="width:100%">${I('wa')}${P?'Solicitar ao anfitrião':'Send request to host'}</button></div><p class="note">${P?'O anfitrião confirma o atendimento pelo WhatsApp.':'The host will confirm on WhatsApp.'}</p>`)
   +`</div><div id="svMeus"${svtab==='meus'?'':' hidden'}><div id="meusPed" style="display:grid;gap:14px"></div></div>`},
  mercadinho(){const M=DATA.mercadinho,P=lang==='pt';
-  return `<div class="chips etabs two" id="mktabs"><button data-mkt="prod"${mktab==='prod'?' class="on"':''}>${I('cart','style="width:18px;height:18px"')}${P?'Produtos':'Products'}</button><button data-mkt="meus"${mktab==='meus'?' class="on"':''}>${I('list','style="width:18px;height:18px"')}${P?'Minhas compras':'My purchases'}<span class="cnt" id="mkCnt"></span></button></div>`
+  return `<div class="chips etabs two" id="mktabs"><button data-mkt="prod"${mktab==='prod'?' class="on"':''}>${I('cart','style="width:18px;height:18px"')}${P?'Produtos':'Products'}</button><button data-mkt="meus"${mktab==='meus'?' class="on"':''}>${I('list','style="width:18px;height:18px"')}${P?'Minha comanda':'My tab'}<span class="cnt" id="mkCnt"></span></button></div>`
   +`<div id="mkProd" class="svpane"${mktab==='prod'?'':' hidden'}>`
   +card(`${pic(M.foto)}<h4>${I('cart')}${P?'Mercadinho':'Mini market'}</h4><p>${fmt(M.texto)}</p>`)
   +card(`<div id="prodList">${M.produtos.map(p=>`<div class="svc"><div class="pim"${p.img?` data-src="${esc(p.img)}"`:''}>${p.img?'':I('cart')}</div><div class="n"><b>${tx(p.n)}</b><small>${brl(p.v)}</small></div>${qtyCtl('pr',p.id,(cart.it[p.id]||{}).q||0)}</div>`).join('')||`<p>${P?'Nenhum produto cadastrado ainda.':'No products yet.'}</p>`}</div>`)
@@ -1124,6 +1159,29 @@ const R={
   +(DATA.saude.length?card(`<h4>${I('cross')}${lang==='pt'?'Saúde':'Health care'}</h4>${DATA.saude.map(h=>`<div class="hl"><b>${tx(h.n)}</b>${h.end?`<small>${esc(h.end)}</small>`:''}${mapsBtn(h.q||h.end,0,apq(h.n,h.end),1)}</div>`).join('')}`,'health'):'')
   +card(`<h4>${I('star')}${lang==='pt'?'Como está sua estadia?':'How is your stay?'}</h4><div class="rate" id="rate">${[1,2,3,4,5].map(n=>`<button data-r="${n}" aria-label="${n}">★</button>`).join('')}</div><textarea id="fb" rows="3" placeholder="${lang==='pt'?'Conte pra gente…':'Tell us…'}"></textarea><div class="acts"><button class="act gold" id="sendFb">${I('send')}${lang==='pt'?'Enviar pelo WhatsApp':'Send via WhatsApp'}</button></div>`)}
 };
+
+/* ---------- Minha suíte: fotos por suíte ---------- */
+let suiteSel=-1;
+const suiteParts=nm=>{const m=String(nm).match(/^\s*(\d+)\s*[·\-–—.:]?\s*(.*)$/);return m?[m[1],m[2]||nm]:['',nm]};
+function suiteGal(){const S=DATA.suites;if(!S.length)return '';const P=lang==='pt';
+ if(suiteSel<0||suiteSel>=S.length){const h=S.indexOf(hosp.suite);suiteSel=h>=0?h:0}
+ return `<div class="sgal"><div class="sgal-h"><span>${I('img','style="width:18px;height:18px"')}${P?'Fotos das suítes':'Suite photos'}</span><small>${P?'Escolha a suíte':'Choose a suite'}</small></div>
+  <div class="ssel" id="ssel" role="tablist">${S.map((x,i)=>{const [n,t]=suiteParts(x);return `<button role="tab" data-suite="${i}" aria-selected="${i===suiteSel}"${i===suiteSel?' class="on"':''}>${n?`<b>${esc(n)}</b>`:''}<span>${esc(t)}</span></button>`}).join('')}</div>
+  <div id="sfotos">${suiteFotos(suiteSel)}</div></div>`}
+function suiteFotos(i){const P=lang==='pt',f=((DATA.suite.fs||[])[i]||[]).filter(Boolean),nm=suiteParts(DATA.suites[i]||'')[1];
+ if(!f.length)return `<div class="sph-empty">${I('img')}<b>${esc(nm)}</b><span>${P?'Fotos em breve.':'Photos coming soon.'}</span></div>`;
+ return `<div class="sviewer"><button class="snav prev" data-snav="-1" aria-label="${P?'Foto anterior':'Previous photo'}"${f.length<2?' hidden':''}>${I('back')}</button>
+  <div class="strack" id="strack">${f.map((r,k)=>`<div class="sph" data-src="${esc(r)}" data-zoom="${esc(r)}" role="img" aria-label="${esc(nm)} — ${P?'foto':'photo'} ${k+1}"></div>`).join('')}</div>
+  <button class="snav next" data-snav="1" aria-label="${P?'Próxima foto':'Next photo'}"${f.length<2?' hidden':''}>${I('back')}</button>
+  <div class="scount"><span id="sidx">1</span>/${f.length}</div></div>
+  ${f.length>1?`<div class="sdots" id="sdots">${f.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div>`:''}`}
+function pickSuite(i){suiteSel=i;document.querySelectorAll('#ssel button').forEach(b=>{const on=+b.dataset.suite===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ const box=$('#sfotos');if(!box)return;box.classList.remove('fade');void box.offsetWidth;box.innerHTML=suiteFotos(i);box.classList.add('fade');hydrate(box);bindTrack();
+ const b=document.querySelector('#ssel .on');b&&b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+function bindTrack(){const tr=$('#strack');if(!tr||tr._b)return;tr._b=1;
+ tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth)),n=tr.children.length;$('#sidx')&&($('#sidx').textContent=Math.min(n,k+1));document.querySelectorAll('#sdots i').forEach((d,j)=>d.classList.toggle('on',j===k));
+  const pv=document.querySelector('.snav.prev'),nx=document.querySelector('.snav.next');if(pv)pv.disabled=k<=0;if(nx)nx.disabled=k>=n-1},{passive:true});
+ tr.dispatchEvent(new Event('scroll'))}
 
 /* ---------- Explore: abas ---------- */
 const ETABS=[['lugares','compass',b('Lugares','Places')],['pe','walk',b('A pé','On foot')],['passeios','boat',b('Passeios','Tours')],['mapa','map',b('Mapa','Map')]];
@@ -1317,7 +1375,7 @@ const dh=t=>{const d=new Date(t);return `${z2(d.getDate())}/${z2(d.getMonth()+1)
 function mkTab(k){mktab=k;document.querySelectorAll('#mktabs button').forEach(x=>x.classList.toggle('on',x.dataset.mkt===k));const a=$('#mkProd'),m=$('#mkMeus');if(a)a.hidden=k!=='prod';if(m)m.hidden=k!=='meus';updCartBar();if(k==='meus')renderCompras()}
 function mkCnt(){const c=$('#mkCnt');if(c)c.textContent=abertas().length||''}
 function buySheet(){const P=lang==='pt',l=cartList();if(!l.length)return;
- sheet(`<h4>${I('cart','style="vertical-align:-4px;color:var(--gold3)"')} ${P?'Confirmar compra':'Confirm purchase'}</h4><div class="cartl">${l.map(x=>`<div class="svc"><div class="n"><b>${x.q}× ${esc(x.n)}</b><small>${brl(x.v)} ${P?'cada':'each'}</small></div><span class="pr">${brl(x.v*x.q)}</span></div>`).join('')}</div><div class="sumbar"><span>Total</span><b>${brl(cartTotal())}</b></div>${hospForm()}<p class="note" style="text-align:left">${P?'A compra vai para “Minhas compras”. Você paga no PIX quando quiser: agora ou tudo junto no check-out.':'The purchase goes to “My purchases”. Pay by PIX whenever you like: now or all together at check-out.'}</p><div class="acts" style="flex-direction:column"><button class="act gold" id="buyOk" style="width:100%">${I('check')}${P?'Confirmar compra':'Confirm purchase'}</button><button class="act" data-close style="width:100%">${P?'Voltar':'Back'}</button></div>`)}
+ sheet(`<h4>${I('cart','style="vertical-align:-4px;color:var(--gold3)"')} ${P?'Adicionar à comanda':'Add to your tab'}</h4><div class="cartl">${l.map(x=>`<div class="svc"><div class="n"><b>${x.q}× ${esc(x.n)}</b><small>${brl(x.v)} ${P?'cada':'each'}</small></div><span class="pr">${brl(x.v*x.q)}</span></div>`).join('')}</div><div class="sumbar"><span>Total</span><b>${brl(cartTotal())}</b></div>${hospForm()}<p class="note" style="text-align:left">${P?'Os itens vão para a sua comanda. Você paga no PIX quando quiser: agora ou tudo junto no check-out.':'Items go to your tab. Pay by PIX whenever you like: now or all together at check-out.'}</p><div class="acts" style="flex-direction:column"><button class="act gold" id="buyOk" style="width:100%">${I('check')}${P?'Confirmar e adicionar':'Confirm and add'}</button><button class="act" data-close style="width:100%">${P?'Voltar':'Back'}</button></div>`)}
 async function buyOk(){const P=lang==='pt';if(!hospOk())return;const l=cartList();if(!l.length){closeSheet();return}
  const btn=$('#buyOk');btn.disabled=true;
  const c={id:'c'+Date.now().toString(36),em:Date.now(),itens:l.map(x=>({n:x.n,q:x.q,v:x.v})),total:l.reduce((t,x)=>t+x.v*x.q,0),pago:false,rid:''};
@@ -1325,14 +1383,14 @@ async function buyOk(){const P=lang==='pt';if(!hospOk())return;const l=cartList(
  const all=comprasL();all.unshift(c);saveCompras(all);
  cart={it:{}};saveCart();
  const ab=emAberto();
- sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Compra registrada':'Purchase recorded'}</h4><div class="bigtot">${brl(c.total)}<small>${P?`Total em aberto: <b>${brl(ab)}</b>`:`Total due: <b>${brl(ab)}</b>`}</small></div><div class="acts" style="flex-direction:column"><button class="act gold" id="payOpen" style="width:100%">${I('pix')}${P?'Pagar agora com PIX':'Pay now with PIX'}</button><button class="act" data-close style="width:100%">${P?'Pagar depois (até o check-out)':'Pay later (by check-out)'}</button></div>`);
+ sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Adicionado à comanda':'Added to your tab'}</h4><div class="bigtot">${brl(c.total)}<small>${P?`Total em aberto: <b>${brl(ab)}</b>`:`Total due: <b>${brl(ab)}</b>`}</small></div><div class="acts" style="flex-direction:column"><button class="act gold" id="payOpen" style="width:100%">${I('pix')}${P?'Pagar agora com PIX':'Pay now with PIX'}</button><button class="act" data-close style="width:100%">${P?'Pagar depois (até o check-out)':'Pay later (by check-out)'}</button></div>`);
  mktab='meus';if(cur==='mercadinho')show('mercadinho','none');
 }
 async function renderCompras(){const box=$('#comprasBox');mkCnt();if(!box)return;const P=lang==='pt';let l=comprasL();
  const draw=()=>{const ab=abertas(l),tot=ab.reduce((t,c)=>t+c.total,0),st=c=>c.rs==='cancelado'?'cancelado':(c.pago||c.rs==='pago')?'pago':'apagar';
   const lb={apagar:P?'A pagar':'Due',pago:P?'Pago':'Paid',cancelado:P?'Cancelada':'Cancelled'};
-  box.innerHTML=(l.length?card(`<div class="mktot"><small class="sub2" style="display:block;margin:0">${P?'Total em aberto':'Total due'}</small><div class="bigtot">${brl(tot)}</div>${tot>0?`<button class="act gold" id="payOpen" style="width:100%">${I('pix')}${P?'Pagar com PIX':'Pay with PIX'}</button><p class="note">${P?'Pague a cada compra ou tudo de uma vez no check-out. Cada pagamento quita as compras em aberto.':'Pay after each purchase or all at once at check-out. Each payment settles the open purchases.'}</p>`:`<p class="note" style="margin:0">${I('check','style="width:16px;height:16px;vertical-align:-3px;color:var(--g6)"')} ${P?'Tudo pago. Obrigado!':'All paid. Thank you!'}</p>`}</div>`,'vis'):'')
-   +(l.length?l.map(c=>card(`<div class="compra ${st(c)}"><div class="h"><b>${esc(dh(c.em))}</b><span class="stt ${st(c)}">${lb[st(c)]}</span></div><div class="it">${c.itens.map(i=>`${i.q}× ${esc(i.n)}`).join('<br>')}</div><div class="tt"><span>Total</span><span>${brl(c.total)}</span></div>${c.pagoEm?`<small class="sub2" style="display:block;margin:6px 0 0">${P?'Pago em':'Paid on'} ${esc(dh(c.pagoEm))}</small>`:''}</div>`,'vis')).join(''):card(`<div class="sempty2">${I('cart')}<p>${P?'Você ainda não comprou nada no Mercadinho.':'You have not bought anything yet.'}</p><button class="act gold" data-mkt="prod">${I('plus')}${P?'Ver produtos':'See products'}</button></div>`,'vis'));
+  box.innerHTML=(l.length?card(`<div class="mktot"><small class="sub2" style="display:block;margin:0">${P?'Total em aberto':'Total due'}</small><div class="bigtot">${brl(tot)}</div>${tot>0?`<button class="act gold" id="payOpen" style="width:100%">${I('pix')}${P?'Pagar com PIX':'Pay with PIX'}</button><p class="note">${P?'Pague a cada vez ou tudo de uma vez no check-out. Cada pagamento quita o que está em aberto na comanda.':'Pay each time or all at once at check-out. Each payment settles what is open on your tab.'}</p>`:`<p class="note" style="margin:0">${I('check','style="width:16px;height:16px;vertical-align:-3px;color:var(--g6)"')} ${P?'Tudo pago. Obrigado!':'All paid. Thank you!'}</p>`}</div>`,'vis'):'')
+   +(l.length?l.map(c=>card(`<div class="compra ${st(c)}"><div class="h"><b>${esc(dh(c.em))}</b><span class="stt ${st(c)}">${lb[st(c)]}</span></div><div class="it">${c.itens.map(i=>`${i.q}× ${esc(i.n)}`).join('<br>')}</div><div class="tt"><span>Total</span><span>${brl(c.total)}</span></div>${c.pagoEm?`<small class="sub2" style="display:block;margin:6px 0 0">${P?'Pago em':'Paid on'} ${esc(dh(c.pagoEm))}</small>`:''}</div>`,'vis')).join(''):card(`<div class="sempty2">${I('cart')}<p>${P?'Sua comanda está vazia.':'Your tab is empty.'}</p><button class="act gold" data-mkt="prod">${I('plus')}${P?'Ver produtos':'See products'}</button></div>`,'vis'));
   mkCnt()};
  draw();
  // o anfitrião pode marcar uma compra como paga ou cancelada no painel
@@ -1359,7 +1417,7 @@ async function paid(){const P=lang==='pt';if(!hospOk())return;const all=comprasL
  let id='';try{id=await withTimeout(store.addPedido(pg),9000)}catch(e){console.warn('pagamento:',e)}
  all.forEach(c=>{if(ab.some(x=>x.id===c.id)){c.pago=true;c.pagoEm=agora;c.pgid=id}});saveCompras(all);
  const msg=`*Pagamento PIX — Mercadinho Tapajós Stay*\nHóspede: ${pg.nome}${pg.suite?' — Suíte '+pg.suite:''}\n${ab.map(c=>`• Compra de ${dh(c.em)}: ${c.itens.map(i=>`${i.q}× ${i.n}`).join(', ')} — ${brl(c.total)}`).join('\n')}\n*Total pago: ${brl(tot)}*${id?'\nCódigo: '+id.slice(0,6).toUpperCase():''}`;
- sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Pagamento registrado':'Payment recorded'}</h4><p>${P?`As compras em aberto (${brl(tot)}) foram quitadas. Envie o aviso ao anfitrião pelo WhatsApp e, se puder, anexe o comprovante do PIX.`:`Your open purchases (${brl(tot)}) are settled. Send the notice to your host on WhatsApp and, if you can, attach the PIX receipt.`}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp,msg)}" target="_blank" rel="noopener" data-close>${I('wa')}${P?'Avisar pelo WhatsApp':'Notify on WhatsApp'}</a>`);
+ sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Pagamento registrado':'Payment recorded'}</h4><p>${P?`Sua comanda (${brl(tot)}) foi quitada. Envie o aviso ao anfitrião pelo WhatsApp e, se puder, anexe o comprovante do PIX.`:`Your open purchases (${brl(tot)}) are settled. Send the notice to your host on WhatsApp and, if you can, attach the PIX receipt.`}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp,msg)}" target="_blank" rel="noopener" data-close>${I('wa')}${P?'Avisar pelo WhatsApp':'Notify on WhatsApp'}</a>`);
  mktab='meus';if(cur==='mercadinho')show('mercadinho','none');
 }
 
@@ -1393,7 +1451,7 @@ async function show(id,dir){
 const AFTER={
  apartamento(){const D=DATA,P=lang==='pt',q=D.endereco.maps||D.endereco.texto;if(!q)return '';
   return `<div class="locbar">${I('pin')}<div class="t"><b>${P?'Localização':'Location'}</b><span>${esc(D.endereco.texto)}</span></div>${isIOS?`<a href="${amaps(D.endereco.texto||q)}" target="_blank" rel="noopener">${I('map')}Apple</a><a class="alt" href="${gmaps(q)}" target="_blank" rel="noopener">${I('ext')}Google</a>`:`<a href="${gmaps(q)}" target="_blank" rel="noopener">${I('ext')}${P?'Ver rota':'Directions'}</a>`}</div>`},
- mercadinho(){const P=lang==='pt';return `<div class="cartbar" id="cartbar"><div class="t"><span id="cbN"></span><b id="cbT"></b></div><button class="act gold" id="buyOpen">${I('check')}${P?'Comprar':'Buy'}</button></div>`}
+ mercadinho(){const P=lang==='pt';return `<div class="cartbar" id="cartbar"><div class="t"><span id="cbN"></span><b id="cbT"></b></div><button class="act gold" id="buyOpen">${I('plus')}${P?'Adicionar à comanda':'Add to tab'}</button></div>`}
 };
 function svcUpd(){const t=$('#svcTot');if(t)t.textContent=brl(svcTotal())}
 function mark(){document.querySelectorAll('#dnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===cur))}
@@ -1412,9 +1470,20 @@ function setLang(l){
 const openMenu=()=>app.classList.add('menu-open'),closeMenu=()=>app.classList.remove('menu-open');
 
 /* ---------- diálogos ---------- */
-function sheet(html){$('#sheet').innerHTML=`<div class="grab"></div>${html}`;$('#modal').classList.add('on')}
-const closeSheet=()=>$('#modal').classList.remove('on');
-function ask(msg,okTxt='Confirmar'){return new Promise(res=>{sheet(`<h4>Confirmar</h4><p style="margin:0 0 16px">${esc(msg)}</p><div class="btn2"><button class="act" id="askNo">Cancelar</button><button class="act gold danger" id="askYes">${esc(okTxt)}</button></div>`);$('#askNo').onclick=()=>{closeSheet();res(false)};$('#askYes').onclick=()=>{closeSheet();res(true)}})}
+let sheetClose=null;
+function sheet(html){if(sheetClose){const f=sheetClose;sheetClose=null;f()}const sh=$('#sheet');sh.style.transform='';sh.scrollTop=0;sh.innerHTML=`<div class="shead"><div class="grab"></div><button class="shx" data-close aria-label="${lang==='pt'?'Fechar':'Close'}">${I('x')}</button></div>${html}`;$('#modal').classList.add('on')}
+const closeSheet=()=>{$('#modal').classList.remove('on');const sh=$('#sheet');sh.style.transform='';if(sheetClose){const f=sheetClose;sheetClose=null;f()}};
+/* arrastar a janela para baixo fecha (pela alça, pelo topo ou quando o conteúdo já está no início) */
+(()=>{const sh=$('#sheet');let y0=null,dy=0,t0=0,on=false;
+ sh.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.target,r=sh.getBoundingClientRect(),y=e.touches[0].clientY;
+  if(t.closest('input,textarea,select,.gal,.days,.cartl .qty'))return;
+  if(y-r.top<64||sh.scrollTop<=0){y0=y;dy=0;t0=Date.now();on=false}},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;
+  if(!on){if(dy>8&&(sh.scrollTop<=0||y0-sh.getBoundingClientRect().top<64)){on=true;sh.style.transition='none'}else if(dy<-4){y0=null;return}else return}
+  e.preventDefault();sh.style.transform=`translateY(${Math.max(0,dy)}px)`},{passive:false});
+ const end=()=>{if(y0==null)return;const v=dy/Math.max(1,Date.now()-t0);sh.style.transition='';if(on&&(dy>120||v>.6)){sh.style.transform='translateY(100%)';setTimeout(closeSheet,180)}else sh.style.transform='';y0=null;on=false};
+ sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)})();
+function ask(msg,okTxt='Confirmar'){return new Promise(res=>{sheet(`<h4>Confirmar</h4><p style="margin:0 0 16px">${esc(msg)}</p><div class="btn2"><button class="act" id="askNo">Cancelar</button><button class="act gold danger" id="askYes">${esc(okTxt)}</button></div>`);sheetClose=()=>res(false);$('#askNo').onclick=()=>{closeSheet()};$('#askYes').onclick=()=>{sheetClose=null;closeSheet();res(true)}})}
 
 /* ---------- login ---------- */
 function openLogin(){
@@ -1645,6 +1714,7 @@ const NEW={
  motoristas:()=>({n:'Novo motorista',car:b('',''),l:b('Português','Portuguese'),wa:'',img:''}),
   emergencias:()=>({num:'',l:b('','')}),
   suites:()=>'Nova suíte',fotos:()=>'',
+  'suite.fs':()=>'',
   'suite.itens':()=>({q:'01',n:b('Novo item',''),v:0}),
   'servicos.itens':()=>({n:b('Novo serviço',''),d:b('',''),v:0}),
   'mercadinho.produtos':()=>({id:'x'+Date.now().toString(36),n:b('Novo produto',''),v:0,img:''}),
@@ -1660,7 +1730,7 @@ const TAB={
   apto:()=>box('img','Fotos e vídeo institucional','Galeria no topo de “Minha suíte”. Envie fotos horizontais.',list('suite.fotos','Adicionar foto',(it,i)=>'Foto '+(i+1),k=>imgf('Foto',k))+fld('Vídeo institucional (link do YouTube)','suite.video',{ph:'https://youtu.be/…',help:'Pode ser um vídeo “não listado” no YouTube. Se ficar vazio, o botão não aparece.'}))
    +box('key','Check-in e check-out','',`<div class="row2">${fld('Check-in','checkin',{type:'time'})}${fld('Check-out','checkout',{type:'time'})}</div>`)
    +box('lock','Como acessar','Tutorial da entrada (leitor facial) e da fechadura da suíte.',fld('Texto','suite.acesso.texto',{bi:1,area:1,rows:2})+imgf('Imagem do tutorial','suite.acesso.img')+fld('Vídeo do tutorial (link do YouTube)','suite.acesso.video',{ph:'https://youtu.be/…'}))
-   +box('map','Mapa das suítes','A imagem abre em tela cheia para o hóspede ampliar.',imgf('Imagem do mapa','suite.mapa')+`<label class="lbl">Suítes (aparecem na hora de pedir serviços e no Mercadinho)</label>`+list('suites','Adicionar suíte',it=>it,k=>fld('Nome da suíte',k,{ph:'01 · Onça Pintada'})))
+   +box('map','Mapa e fotos das suítes','O mapa abre em tela cheia para o hóspede ampliar. Abaixo dele, o hóspede escolhe a suíte e vê as fotos dela.',imgf('Imagem do mapa','suite.mapa')+`<label class="lbl">Suítes (aparecem nas fotos, nos serviços e no Mercadinho)</label>`+list('suites','Adicionar suíte',it=>it,k=>fld('Nome da suíte',k,{ph:'01 · Onça Pintada'})+`<label class="lbl">Fotos desta suíte</label>`+list('suite.fs.'+k.split('.')[1],'Adicionar foto',(f,j)=>'Foto '+(j+1),kk=>imgf('Foto',kk))))
    +box('rules','Regras da casa','Cada item vira uma linha da lista. Use **texto** para negrito. “Destacar” deixa a regra em um quadro amarelo.',list('regras','Adicionar regra',it=>(it.x?'★ ':'')+PT(it),k=>fld('Regra',k,{bi:1,area:1,rows:2})+inp(k+'.x',{chk:'Destacar esta regra'})))
    +box('tool','Como usar','Instruções dos aparelhos e da casa.',list('howto','Adicionar instrução',it=>PT(it).replace(/\*\*/g,''),k=>fld('Instrução',k,{bi:1,area:1,rows:2})))
    +box('trash','Lixo','',fld('Texto','lixo',{bi:1,area:1}))
@@ -1792,6 +1862,7 @@ document.addEventListener('change',async e=>{const el=e.target;
    try{await store.updPedido(p.id,{status:st});if(p.tipo==='pagamento'&&st==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await store.updPedido(r,{status:'pago'}).catch(()=>{});if(st==='cancelado'&&p.ag){await store.delAgenda(p.ag).catch(()=>{});await store.updPedido(p.id,{ag:''}).catch(()=>{})}toast('Status atualizado ✓')}catch(err){toast('Erro: '+(err.message||err))}loadPedidos()}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('li')){d.open?openSet.add(d.dataset.k):openSet.delete(d.dataset.k)}
+ if(d.classList&&d.classList.contains('acc')&&d.open&&d.dataset.acc==='mapa')setTimeout(bindTrack,30);
  if(d.classList&&d.classList.contains('acc')&&d.open){const pg=d.closest('.view');let moved=false;
   pg&&pg.querySelectorAll('details.acc[open]').forEach(x=>{if(x!==d){const above=x.compareDocumentPosition(d)&Node.DOCUMENT_POSITION_FOLLOWING;x.open=false;if(above)moved=true}});
   // a seção que fechou ficava acima: traz a que abriu para perto do topo
@@ -1801,9 +1872,9 @@ async function adminClick(e){
  const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;renderAdmin();$('#admin').scrollTop=0;return true}
  const ac=t.closest('[data-act]');
  if(ac){e.preventDefault();const p=ac.dataset.path,i=+ac.dataset.i,arr=val(p)||[],key=p.split('.').at(-1);
-  if(ac.dataset.act==='add'){arr.push((NEW[p.replace(/\.\d+\./g,'.')]||NEW[key])());setP(draft,p,arr);openSet.add(p+'.'+(arr.length-1))}
-  else if(ac.dataset.act==='del'){const nm=ac.closest('summary').querySelector('.lt').textContent;if(!(await ask(`Excluir “${nm}”?`,'Excluir')))return true;arr.splice(i,1);[...openSet].filter(k=>k.startsWith(p+'.')).forEach(k=>openSet.delete(k))}
-  else{const j=ac.dataset.act==='up'?i-1:i+1;if(j<0||j>=arr.length)return true;[arr[i],arr[j]]=[arr[j],arr[i]];const a=openSet.has(p+'.'+i),bb=openSet.has(p+'.'+j);openSet.delete(p+'.'+i);openSet.delete(p+'.'+j);a&&openSet.add(p+'.'+j);bb&&openSet.add(p+'.'+i)}
+  if(ac.dataset.act==='add'){arr.push((NEW[p.replace(/\.\d+\./g,'.')]||NEW[p.replace(/\.\d+$/,'')]||NEW[key])());setP(draft,p,arr);if(p==='suites'){draft.suite.fs=draft.suite.fs||[];while(draft.suite.fs.length<arr.length)draft.suite.fs.push([])}openSet.add(p+'.'+(arr.length-1))}
+  else if(ac.dataset.act==='del'){const nm=ac.closest('summary').querySelector('.lt').textContent;if(!(await ask(`Excluir “${nm}”?`,'Excluir')))return true;arr.splice(i,1);if(p==='suites'&&Array.isArray(draft.suite.fs))draft.suite.fs.splice(i,1);[...openSet].filter(k=>k.startsWith(p+'.')).forEach(k=>openSet.delete(k))}
+  else{const j=ac.dataset.act==='up'?i-1:i+1;if(j<0||j>=arr.length)return true;[arr[i],arr[j]]=[arr[j],arr[i]];if(p==='suites'&&Array.isArray(draft.suite.fs)){const F=draft.suite.fs;while(F.length<arr.length)F.push([]);[F[i],F[j]]=[F[j],F[i]]}const a=openSet.has(p+'.'+i),bb=openSet.has(p+'.'+j);openSet.delete(p+'.'+i);openSet.delete(p+'.'+j);a&&openSet.add(p+'.'+j);bb&&openSet.add(p+'.'+i)}
   setDirty(true);rerenderTab();return true}
   const amv=t.closest('[data-amv]');if(amv){amview=amv.dataset.amv;aSKeep=null;rerenderTab();return true}
   const sv=t.closest('[data-sv]');if(sv&&aSMap){const r=aRefs()[+sv.dataset.sv];aSMap.sel=+sv.dataset.sv;pinSel=pidOf(r);aStreetRender(false);renderPinEdit(false);aShowMap();aSMap.m.flyTo([r.ref.lat,r.ref.lng],18);return true}
@@ -1850,6 +1921,8 @@ document.addEventListener('click',async e=>{
  const l=e.target.closest('[data-l]');if(l){setLang(l.dataset.l);return}
  const c=e.target.closest('[data-copy]');if(c){copy(c.dataset.copy);return}
   const lx=e.target.closest('[data-lbx-x]');if(lx){closeLbx();return}
+  const su=e.target.closest('[data-suite]');if(su){pickSuite(+su.dataset.suite);return}
+  const sn=e.target.closest('[data-snav]');if(sn){const tr=$('#strack');tr&&tr.scrollBy({left:tr.clientWidth*(+sn.dataset.snav),behavior:'smooth'});return}
   const zm=e.target.closest('[data-zoom]');if(zm){zoomImg(zm.dataset.zoom);return}
   const yt=e.target.closest('[data-yt]');if(yt){playYT(yt.dataset.yt);return}
   const et=e.target.closest('[data-et]');if(et){exploreTab(et.dataset.et);$('#page').scrollTop=Math.min($('#page').scrollTop,$('.pband')?$('.pband').offsetHeight-10:0);return}
@@ -1976,7 +2049,7 @@ $('#novaVBtn').onclick=()=>aplicarVersao(true);
  const TXT={pull:b('Puxe para atualizar','Pull to refresh'),ready:b('Solte para atualizar','Release to refresh'),busy:b('Atualizando…','Refreshing…'),done:b('Atualizado ✓','Updated ✓')};
  let y0=null,pull=0,busy=false,view=null;
  const set=(d,anim)=>{if(view){view.style.transition=anim?'transform .35s var(--ease)':'none';view.style.transform=d>0?`translateY(${Math.min(d,110)*.42}px)`:''}ptr.classList.toggle('anim',!!anim);ptr.style.transform=`translate(-50%,${Math.min(d,110)-70}px)`;ptr.style.opacity=Math.min(1,d/50);svgI.style.transform=`rotate(${d*3}deg)`};
- const can=t=>!busy&&!app.classList.contains('menu-open')&&!$('#modal').classList.contains('on')&&!(t.closest&&t.closest('.tm-svg,.tm-ov,.lbx,.smap,.days,.gal,input,textarea,select'))&&cur!=='admin';
+ const can=t=>!busy&&!app.classList.contains('menu-open')&&!$('#modal').classList.contains('on')&&!(t.closest&&t.closest('.tm-svg,.tm-ov,.lbx,.smap,.days,.gal,.strack,.ssel,input,textarea,select'))&&cur!=='admin';
  document.addEventListener('touchstart',e=>{const v=e.target.closest&&e.target.closest('.view');if(!v||v.scrollTop>0||e.touches.length>1||!can(e.target)){y0=null;return}view=v;y0=e.touches[0].clientY;pull=0},{passive:true});
  document.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy<=0||view.scrollTop>0){if(pull>0){pull=0;set(0)}return}
   pull=dy*.5;if(e.cancelable)e.preventDefault();set(pull);const r=pull>72;ptr.classList.toggle('ready',r);ptrT.textContent=L(r?TXT.ready:TXT.pull)},{passive:false});
