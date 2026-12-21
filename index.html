@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261221.090725">
+<meta name="versao" content="20261221.092515">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -1060,6 +1060,22 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .cm-none .i{width:22px;height:22px;color:var(--gold3);flex:none}
 .cm-acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .cm-ghost{background:#fffaf0!important;color:var(--g8)!important;border:1px solid #d9c894}
+
+/* autorização de entrada */
+.autz{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;padding:14px;border-radius:16px;background:#fffaf0;border:1.5px solid #e0d1a6;cursor:pointer;transition:border-color .2s,background .2s}
+.autz input{position:absolute;opacity:0;width:1px;height:1px}
+.autz .bx{flex:none;width:26px;height:26px;margin-top:1px;border-radius:8px;border:2px solid #cdbb8a;background:#fff;display:grid;place-items:center;color:transparent;transition:.2s}
+.autz .bx .i{width:17px;height:17px}
+.autz input:checked+.bx{background:linear-gradient(160deg,#21814c,#0f4a2c);border-color:#0f4a2c;color:#fff}
+.autz input:focus-visible+.bx{box-shadow:0 0 0 3px rgba(217,174,76,.35)}
+.autz:has(input:checked){border-color:#2f9a62;background:#f3faf5}
+.autz .tx{display:flex;flex-direction:column;gap:3px}
+.autz b{font:700 15px Outfit,sans-serif;color:var(--g8)}
+.autz small{font:13px/1.45 Outfit,sans-serif;color:var(--muted)}
+.autz.shake{animation:autzSh .45s;border-color:#d9534f}
+@keyframes autzSh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.pq-aut{display:flex;align-items:center;gap:6px;margin:9px 0 0;padding:7px 10px;border-radius:10px;background:#eef7f1;font:600 13px Outfit,sans-serif;color:#16602f}
+.pq-aut .i{width:15px;height:15px}
 </style>
 <div class="ptr" id="ptr" aria-hidden="true"><div class="ptr-c"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg></div><span id="ptrT"></span></div>
 <div class="toast" id="toast"></div>
@@ -1415,7 +1431,7 @@ const R={
   return `<div class="chips etabs two" id="svtabs"><button data-svt="novo"${svtab==='novo'?' class="on"':''}>${I('bell','style="width:18px;height:18px"')}${P?'Solicitar':'Request'}</button><button data-svt="meus"${svtab==='meus'?' class="on"':''}>${I('clock','style="width:18px;height:18px"')}${P?'Minhas solicitações':'My requests'}<span class="cnt" id="svCnt"></span></button></div><div id="svNovo" class="svpane"${svtab==='novo'?'':' hidden'}>`+card(`<h4>${I('bell')}${P?'Serviços Tapajós Stay':'Tapajós Stay services'}</h4><p>${fmt(V.texto)}</p>`)
   +card(`<h4>${I('list')}${P?'1. Escolha os serviços':'1. Choose the services'}</h4><div id="svcList">${V.itens.map((x,i)=>`<div class="svc"><div class="n"><b>${tx(x.n)}</b>${L(x.d)?`<small>${tx(x.d)}</small>`:''}</div><span class="pr">${brl(x.v)}</span>${qtyCtl('sv',i,svcQ[i]||0)}</div>`).join('')}</div>`)
   +card(`<h4>${I('cal')}${P?'2. Dia e horário':'2. Day and time'}</h4><div class="days" id="days"></div><div class="slots" id="slots"><div class="em">${P?'Carregando a agenda…':'Loading schedule…'}</div></div>`)
-  +card(`<h4>${I('key')}${P?'3. Seus dados':'3. Your details'}</h4>${hospForm()}<div class="fgx"><label for="hObs">${P?'Observação (opcional)':'Note (optional)'}</label><textarea id="hObs" rows="2"></textarea></div><div class="sumbar"><span>Total</span><b id="svcTot">${brl(0)}</b></div><div class="acts"><button class="act gold" id="svcSend" style="width:100%">${I('wa')}${P?'Solicitar ao anfitrião':'Send request to host'}</button></div><p class="note">${P?'O anfitrião confirma o atendimento pelo WhatsApp.':'The host will confirm on WhatsApp.'}</p>`)
+  +card(`<h4>${I('key')}${P?'3. Seus dados':'3. Your details'}</h4>${hospForm()}<div class="fgx"><label for="hObs">${P?'Observação (opcional)':'Note (optional)'}</label><textarea id="hObs" rows="2"></textarea></div><label class="autz" for="hAut"><input type="checkbox" id="hAut"><span class="bx">${I('check')}</span><span class="tx"><b>${P?'Autorizo a entrada na minha suíte':'I authorise entry to my suite'}</b><small>${P?'A equipe do Tapajós Stay pode entrar na suíte no dia e horário escolhidos para realizar o serviço, mesmo que eu não esteja.':'The Tapajós Stay team may enter the suite on the chosen day and time to carry out the service, even if I am not there.'}</small></span></label><div class="sumbar"><span>Total</span><b id="svcTot">${brl(0)}</b></div><div class="acts"><button class="act gold" id="svcSend" style="width:100%">${I('wa')}${P?'Solicitar ao anfitrião':'Send request to host'}</button></div><p class="note">${P?'O anfitrião confirma o atendimento pelo WhatsApp.':'The host will confirm on WhatsApp.'}</p>`)
   +`</div><div id="svMeus"${svtab==='meus'?'':' hidden'}><div id="meusPed" style="display:grid;gap:14px"></div></div>`},
  mercadinho(){const M=DATA.mercadinho,P=lang==='pt';
   return `<div class="chips etabs two" id="mktabs"><button data-mkt="prod"${mktab==='prod'?' class="on"':''}>${I('cart','style="width:18px;height:18px"')}${P?'Produtos':'Products'}</button><button data-mkt="meus"${mktab==='meus'?' class="on"':''}>${I('list','style="width:18px;height:18px"')}${P?'Minha comanda':'My tab'}<span class="cnt" id="mkCnt"></span></button></div>`
@@ -1631,10 +1647,12 @@ async function sendSvc(){const P=lang==='pt',V=DATA.servicos;
  if(!itens.length){toast(P?'Escolha pelo menos um serviço':'Choose at least one service');return}
  if(!svcDay||!svcSlot){toast(P?'Escolha o dia e o horário':'Choose the day and time');$('#days').scrollIntoView({block:'center',behavior:'smooth'});return}
  if(!hospOk())return;
+ const au=$('#hAut');if(!au||!au.checked){toast(P?'Marque a autorização de entrada na suíte':'Please authorise entry to your suite');const lb=$('.autz');if(lb){lb.scrollIntoView({block:'center',behavior:'smooth'});lb.classList.remove('shake');void lb.offsetWidth;lb.classList.add('shake')}return}
  const btn=$('#svcSend');btn.disabled=true;
- const ped={tipo:'servico',status:'pendente',nome:hosp.nome.slice(0,60),suite:hosp.suite.slice(0,60),obs:($('#hObs').value||'').trim().slice(0,300),itens,total:svcTotal(),d:svcDay,h:svcSlot,criado:Date.now()};
+ const ped={tipo:'servico',status:'pendente',nome:hosp.nome.slice(0,60),suite:hosp.suite.slice(0,60),obs:($('#hObs').value||'').trim().slice(0,300),itens,total:svcTotal(),d:svcDay,h:svcSlot,aut:true,criado:Date.now()};
  let id='',erro='';try{id=await withTimeout(store.addPedido(ped,{d:svcDay,h:svcSlot}),9000);addMeu(id)}catch(e){erro=String(e.message||e)}
- const msg=`*Solicitação de serviço — Tapajós Stay*\nHóspede: ${ped.nome}${ped.suite?' — Suíte '+ped.suite:''}\nData: ${dataLeg(ped.d,ped.h)}\n${itens.map(i=>`• ${i.q}× ${i.n} — ${brl(i.v*i.q)}`).join('\n')}\n*Total: ${brl(ped.total)}*${ped.obs?'\nObs.: '+ped.obs:''}${id?'\nCódigo: '+id.slice(0,6).toUpperCase():''}`;
+ if(!id&&/permission|insufficient/i.test(erro)){/* regras antigas do Firestore: envia sem o campo novo, com a autorização na observação */const p2={...ped,obs:('[Entrada autorizada] '+ped.obs).trim().slice(0,300)};delete p2.aut;try{id=await withTimeout(store.addPedido(p2,{d:svcDay,h:svcSlot}),9000);addMeu(id);erro=''}catch(e){erro=String(e.message||e)}}
+ const msg=`*Solicitação de serviço — Tapajós Stay*\nHóspede: ${ped.nome}${ped.suite?' — Suíte '+ped.suite:''}\nData: ${dataLeg(ped.d,ped.h)}\n${itens.map(i=>`• ${i.q}× ${i.n} — ${brl(i.v*i.q)}`).join('\n')}\n*Total: ${brl(ped.total)}*\n✅ Autorizo a entrada na suíte para o serviço${ped.obs?'\nObs.: '+ped.obs:''}${id?'\nCódigo: '+id.slice(0,6).toUpperCase():''}`;
  svcQ={};svcSlot='';btn.disabled=false;
  sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Quase lá!':'Almost done!'}</h4><p>${id?(P?'Sua solicitação foi registrada na agenda. Agora envie para o anfitrião pelo WhatsApp:':'Your request is on the schedule. Now send it to the host on WhatsApp:'):(P?'Não foi possível registrar na agenda agora, mas você pode enviar o pedido direto pelo WhatsApp:':'We could not save it to the schedule right now, but you can send it straight on WhatsApp:')}</p><p style="white-space:pre-line;background:#fff;border-radius:14px;padding:12px;font:14px/1.5 Outfit,sans-serif">${esc(msg.replace(/\*/g,''))}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp,msg)}" target="_blank" rel="noopener" data-close>${I('wa')}${P?'Enviar pelo WhatsApp':'Send on WhatsApp'}</a>`);
  if(erro)console.warn('pedido:',erro);
@@ -1974,8 +1992,8 @@ function mountAdminMap(){
 /* =====================================================
    PAINEL ADMINISTRADOR
    ===================================================== */
-let draft=null,dirty=false,tab='geral';const openSet=new Set();
-const TABS=[['geral','Início','home'],['apto','Minha suíte','key'],['explore','Explore','compass'],['mapa','Mapa','map'],['passeios','Passeios','boat'],['comer','Onde comer','food'],['servicos','Serviços','bell'],['mercadinho','Mercadinho','cart'],['pedidos','Pedidos','cal'],['parceiros','Parceiros','hand'],['motoristas','Motoristas','car'],['contato','Contatos','chat'],['backup','Backup','save']];
+let draft=null,dirty=false,tab='pedidos';const openSet=new Set();
+const TABS=[['pedidos','Pedidos','cal'],['geral','Início','home'],['apto','Minha suíte','key'],['explore','Explore','compass'],['mapa','Mapa','map'],['passeios','Passeios','boat'],['comer','Onde comer','food'],['servicos','Serviços','bell'],['mercadinho','Mercadinho','cart'],['parceiros','Parceiros','hand'],['motoristas','Motoristas','car'],['contato','Contatos','chat'],['backup','Backup','save']];
 function setDirty(v){dirty=v;const sb=$('#savebar');if(!sb)return;sb.classList.toggle('dirty',v);$('#sbSt').textContent=v?'Alterações não salvas':'Tudo salvo';$('#sbSave').disabled=!v;$('#sbUndo').disabled=!v}
 /* campos */
 const val=p=>getP(draft,p);
@@ -2140,7 +2158,7 @@ function pdCard(p,acts=true){const T=PD_T[p.tipo]||['list',''],st=p.status,hoje=
  const a=acts?pdActs(p):'';
  return `<article class="pq t-${esc(p.tipo)} s-${esc(st)}${pdNew.has(p.id)?' novo':''}${pdSel?' selm':''}${pdSel&&pdSel.has(p.id)?' picked':''}" data-pid="${esc(p.id)}">
  <div class="pq-h"><div class="av">${esc(pdIni(p.nome))}<span class="pck">${I('check')}</span></div><div class="pq-who"><b>${esc(p.nome||'Hóspede')}</b><span>${I(T[0])}${T[1]}${p.suite?' · '+esc(pdSu(p.suite)):''}</span></div><div class="pq-r"><span class="stt ${esc(st)}">${esc((PD_ST[p.tipo]||{})[st]||st)}</span><small>${quando}</small></div></div>
- ${itens?`<div class="pq-it">${itens}</div>`:''}${p.obs?`<p class="pq-obs">“${esc(p.obs)}”</p>`:''}
+ ${itens?`<div class="pq-it">${itens}</div>`:''}${p.tipo==='servico'&&(p.aut||/^\[Entrada autorizada\]/.test(p.obs||''))?`<p class="pq-aut">${I('key')}Entrada na suíte autorizada</p>`:''}${p.obs?`<p class="pq-obs">“${esc(p.obs)}”</p>`:''}
  <div class="pq-f"><b class="pq-tot">${brl(p.total)}</b><button class="pq-more" data-pdm="${esc(p.id)}" aria-label="Mais opções"><i></i><i></i><i></i></button></div>${a?`<div class="pq-a">${a}</div>`:''}</article>`}
 function pdHero(S){const n=new Date(),h=n.getHours(),saud=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
  const dt=n.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),nh=new Set(S.aberto.map(pdHosp)).size;
@@ -2338,7 +2356,7 @@ function pdMore(id){const p=pedCache.find(x=>x.id===id);if(!p)return;const T=PD_
  sheet(`<div class="pm-h"><div class="av lg">${esc(pdIni(p.nome))}</div><div><h4 style="margin:0">${esc(p.nome||'Hóspede')}</h4><p class="help" style="margin:2px 0 0">${T[1]}${p.suite?' · '+esc(p.suite):''}</p></div></div>
  <div class="pm-when">${I(p.tipo==='servico'?'cal':'clock')}<span>${p.tipo==='servico'?esc(dataLeg(p.d,p.h)):'Enviado em '+esc(new Date(p.criado||0).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</span></div>
  <div class="pm-it">${(p.itens||[]).map(i=>`<div><span>${i.q>1?`<b>${i.q}×</b> `:''}${esc(i.n)}</span>${i.v!=null&&i.v!==''?`<span>${brl(num(i.v)*(i.q||1))}</span>`:''}</div>`).join('')||'<div><span>Sem itens</span></div>'}</div>
- <div class="pm-tot"><span>Total</span><b>${brl(p.total)}</b></div>${p.obs?`<p class="pq-obs">“${esc(p.obs)}”</p>`:''}
+ <div class="pm-tot"><span>Total</span><b>${brl(p.total)}</b></div>${p.tipo==='servico'&&(p.aut||/^\[Entrada autorizada\]/.test(p.obs||''))?`<p class="pq-aut">${I('key')}Entrada na suíte autorizada pelo hóspede</p>`:''}${p.obs?`<p class="pq-obs">“${esc(p.obs)}”</p>`:''}
  <p class="pm-l">Situação</p><div class="pm-st">${Object.entries(PD_ST[p.tipo]||{}).map(([k,l])=>`<button class="${k===p.status?'on':''}" data-pmst="${k}"><span class="stt ${k}">${l}</span>${k===p.status?I('check'):''}</button>`).join('')}</div>
  ${p.tipo==='servico'?`<p class="pm-l">Pagamento</p><div class="pm-st"><button class="${p.pg?'':'on'}" data-pmpg="0"><span class="stt pendente">Em aberto</span>${p.pg?'':I('check')}</button><button class="${p.pg?'on':''}" data-pmpg="1"><span class="stt pago">Pago</span>${p.pg?I('check'):''}</button></div>`:''}
  <button class="act danger" id="pmDel" style="width:100%;margin-top:16px;background:#fff;border:1px solid">${I('trash')}Excluir pedido</button>`);

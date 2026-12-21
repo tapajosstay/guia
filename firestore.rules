@@ -30,7 +30,8 @@ service cloud.firestore {
         && request.resource.data.nome.size() <= 80
         && request.resource.data.itens is list
         && request.resource.data.itens.size() <= 60
-        && request.resource.data.keys().hasOnly(['tipo', 'status', 'nome', 'suite', 'obs', 'itens', 'total', 'd', 'h', 'criado', 'ag', 'refs'])
+        && request.resource.data.keys().hasOnly(['tipo', 'status', 'nome', 'suite', 'obs', 'itens', 'total', 'd', 'h', 'criado', 'ag', 'refs', 'aut'])
+        && (!('aut' in request.resource.data) || request.resource.data.aut is bool)
         && (!('refs' in request.resource.data) || (request.resource.data.refs is list && request.resource.data.refs.size() <= 100));
       allow get: if true;
       allow list, update, delete: if isAdmin();
