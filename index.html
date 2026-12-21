@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261221.093336">
+<meta name="versao" content="20261221.100419">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -1077,6 +1077,8 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .pq-aut{display:flex;align-items:center;gap:6px;margin:9px 0 0;padding:7px 10px;border-radius:10px;background:#eef7f1;font:600 13px Outfit,sans-serif;color:#16602f}
 .pq-aut .i{width:15px;height:15px}
 
+.svpg{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(217,174,76,.4);font:600 14px Outfit,sans-serif;color:var(--muted)}
+
 .plist .plh{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pdist{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border-radius:999px;background:linear-gradient(160deg,#196a40,#0c3a23);color:#fff;font:700 13px Outfit,sans-serif;white-space:nowrap;box-shadow:0 6px 12px -8px rgba(7,42,24,.8)}
 .pdist .i{width:15px;height:15px;color:var(--gold2)}
@@ -1616,18 +1618,24 @@ async function renderMeus(tipo){const box=$('#meusPed');if(!box)return;const P=l
   const hoje=ymd(new Date());ps.sort((a,b)=>{const fa=a.d<hoje||a.status==='concluido'||a.status==='cancelado',fb=b.d<hoje||b.status==='concluido'||b.status==='cancelado';return fa-fb||(fa?(b.d+b.h).localeCompare(a.d+a.h):(a.d+a.h).localeCompare(b.d+b.h))});
   setCnt(ps.filter(p=>p.status==='pendente'||p.status==='confirmado').length);
   if(!ps.length){$('#meusPed').innerHTML=svEmpty();return}
+  const sp=svPg(),ok=p=>p.status==='confirmado'||p.status==='concluido';svcPs=ps.filter(p=>ok(p)&&!p.pg&&!sp[p.id]);
+  const svTot=svcPs.reduce((t,p)=>t+num(p.total),0),temPg=ps.some(p=>ok(p));
+  const payTag=p=>!ok(p)?'':p.pg?`<span class="stt pago">${P?'Pago':'Paid'}</span>`:sp[p.id]?`<span class="stt concluido">${P?'Pagamento enviado':'Payment sent'}</span>`:`<span class="stt apagar">${P?'A pagar':'Due'}</span>`;
+  const topo=temPg?card(`<div class="mktot"><small class="sub2" style="display:block;margin:0">${P?'Serviços a pagar':'Services due'}</small><div class="bigtot">${brl(svTot)}</div>${svTot>0?`<button class="act gold" id="svPay" style="width:100%">${I('pix')}${P?'Pagar com PIX':'Pay with PIX'}</button><p class="note">${P?'Pague cada serviço depois de confirmado, ou tudo junto no check-out.':'Pay each service once confirmed, or everything together at check-out.'}</p>`:`<p class="note" style="margin:0">${I('check','style="width:16px;height:16px;vertical-align:-3px;color:var(--g6)"')} ${P?'Nenhum serviço a pagar agora.':'Nothing to pay right now.'}</p>`}</div>`,'vis'):'';
   const MSG={pendente:b('Aguardando a confirmação do anfitrião.','Waiting for the host to confirm.'),confirmado:b('Confirmado! O atendimento será no dia e horário marcados.','Confirmed! See you on the booked day and time.'),concluido:b('Serviço concluído. Obrigado!','Service completed. Thank you!'),cancelado:b('Solicitação cancelada. Se precisar, fale com o anfitrião.','Request cancelled. Contact your host if needed.')};
-  $('#meusPed').innerHTML=ps.map(p=>{const n={pendente:1,confirmado:2,concluido:3}[p.status]||0,c=p.status==='cancelado',cod=p.id.slice(0,6).toUpperCase();
+  $('#meusPed').innerHTML=topo+ps.map(p=>{const n={pendente:1,confirmado:2,concluido:3}[p.status]||0,c=p.status==='cancelado',cod=p.id.slice(0,6).toUpperCase();
    return card(`<div class="sreq"><div class="h"><div><b>${esc(dataLeg(p.d,p.h))}</b><small>${P?'Código':'Code'} ${cod}${p.suite?' · '+esc(p.suite):''}</small></div><span class="stt ${esc(p.status)}">${L(STT[p.status]||b(p.status,p.status))}</span></div>
     <div class="stp${c?' cancel':''}">${[['pendente',P?'Enviado':'Sent'],['confirmado',P?'Confirmado':'Confirmed'],['concluido',P?'Concluído':'Done']].map(([k,t],i)=>`<div class="${!c&&n>i?'on':''}"><i></i>${t}</div>`).join('')}</div>
     <div class="msg${c?' c':''}">${L(MSG[p.status]||b('',''))}</div>
-    <div class="it">${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join('<br>')}</div><div class="tt"><span>Total</span><span>${brl(p.total)}</span></div>
+    <div class="it">${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join('<br>')}</div><div class="tt"><span>Total</span><span>${brl(p.total)}</span></div>${payTag(p)?`<div class="svpg"><span>${P?'Pagamento':'Payment'}</span>${payTag(p)}</div>`:p.status==='pendente'?`<p class="note" style="text-align:left;margin:8px 0 0">${P?'O pagamento fica disponível quando o anfitrião confirmar.':'Payment becomes available once the host confirms.'}</p>`:''}
     <div class="acts"><a class="act sm" href="${wa(DATA.contato.whatsapp,(P?'Olá! Sobre a minha solicitação ':'Hi! About my request ')+cod+' ('+dataLeg(p.d,p.h)+')')}" target="_blank" rel="noopener">${I('wa')}${P?'Falar sobre este pedido':'Ask about this request'}</a></div></div>`,'vis')}).join('')
    +`<div class="acts" style="justify-content:center;margin-top:0"><button class="act sm" data-svref>${I('dl')}${P?'Atualizar status':'Refresh status'}</button></div>`;
   return}
  if(!ps.length)return;
  $('#meusPed').innerHTML=card(`<h4>${I('clock')}${P?'Minhas compras':'My purchases'}</h4>${ps.map(p=>`<div class="mped"><div class="h"><span>${esc(new Date(p.criado).toLocaleDateString(P?'pt-BR':'en'))}</span><span class="stt ${esc(p.status)}">${L(STT[p.status]||b(p.status,p.status))}</span></div><div>${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join(' · ')}</div><div style="color:var(--g8);font-weight:600">${brl(p.total)}</div></div>`).join('')}`,'vis');
 }
+let payKind='merc',svcPs=[];
+const svPg=()=>{try{return JSON.parse(LS.get('ts-svpg')||'{}')}catch(_){return {}}};
 const setCnt=n=>{const c=$('#svCnt');if(c)c.textContent=n||''};
 const svEmpty=()=>{const P=lang==='pt';return card(`<div class="sempty2">${I('bell')}<p>${P?'Você ainda não fez nenhuma solicitação neste celular.':'You have not made any requests on this phone yet.'}</p><button class="act gold" data-svt="novo">${I('plus')}${P?'Solicitar um serviço':'Request a service'}</button></div>`,'vis')};
 function svTab(k){svtab=k;document.querySelectorAll('#svtabs button').forEach(x=>x.classList.toggle('on',x.dataset.svt===k));const a=$('#svNovo'),m=$('#svMeus');if(a)a.hidden=k!=='novo';if(m)m.hidden=k!=='meus';if(k==='meus')renderMeus('servico')}
@@ -1717,13 +1725,21 @@ function pixPayload(chave,nome,cidade,valor,txid){
  let c=0xFFFF;for(let i=0;i<p.length;i++){c^=p.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}
  return p+c.toString(16).toUpperCase().padStart(4,'0')}
 const loadQR=()=>window.qrcode?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='qrcode.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
-function pixSheet(){const P=lang==='pt',X=DATA.mercadinho.pix,tot=emAberto();if(tot<=0){closeSheet();return}
+function pixSheet(){const P=lang==='pt',X=DATA.mercadinho.pix,tot=payKind==='svc'?svcPs.reduce((t,p)=>t+num(p.total),0):emAberto();if(tot<=0){closeSheet();return}
  if(!X.chave){sheet(`<h4>PIX</h4><p>${P?'O pagamento por PIX ainda não foi configurado. Fale com o anfitrião:':'PIX payment is not set up yet. Please contact your host:'}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a>`);return}
  const code=pixPayload(X.chave,X.nome,X.cidade,tot,'TSTAY'+Date.now().toString(36).toUpperCase());
- sheet(`<h4>${I('pix','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Pagar com PIX':'Pay with PIX'}</h4><div class="bigtot">${brl(tot)}<small>${P?'Aponte a câmera do app do banco para o QR Code ou use o “copia e cola”.':'Scan the QR code with your banking app or use copy and paste.'}</small></div><div class="qrbox" id="qrbox">${P?'Gerando QR Code…':'Generating QR code…'}</div><div class="pixcode" id="pixcode">${esc(code)}</div><div class="acts" style="flex-direction:column"><button class="act" data-copy="${esc(code)}" style="width:100%">${I('copy')}${P?'Copiar código PIX':'Copy PIX code'}</button></div>${hospForm()}<div class="acts" style="flex-direction:column"><button class="act gold" id="paid" style="width:100%">${I('check')}${P?'Já paguei — avisar o anfitrião':'I have paid — notify host'}</button></div>`);
+ sheet(`<h4>${I('pix','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Pagar com PIX':'Pay with PIX'}</h4><p class="sub2" style="margin:-4px 0 6px">${payKind==='svc'?(P?'Serviços':'Services'):(P?'Mercadinho':'Mini market')}</p><div class="bigtot">${brl(tot)}<small>${P?'Aponte a câmera do app do banco para o QR Code ou use o “copia e cola”.':'Scan the QR code with your banking app or use copy and paste.'}</small></div><div class="qrbox" id="qrbox">${P?'Gerando QR Code…':'Generating QR code…'}</div><div class="pixcode" id="pixcode">${esc(code)}</div><div class="acts" style="flex-direction:column"><button class="act" data-copy="${esc(code)}" style="width:100%">${I('copy')}${P?'Copiar código PIX':'Copy PIX code'}</button></div>${hospForm()}<div class="acts" style="flex-direction:column"><button class="act gold" id="paid" style="width:100%">${I('check')}${P?'Já paguei — avisar o anfitrião':'I have paid — notify host'}</button></div>`);
  loadQR().then(()=>{const q=qrcode(0,'M');q.addData(code);q.make();const el=$('#qrbox');if(el)el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true,alt:'QR Code PIX'})}).catch(()=>{const el=$('#qrbox');if(el)el.textContent=P?'Use o código abaixo.':'Use the code below.'});
 }
-async function paid(){const P=lang==='pt';if(!hospOk())return;const all=comprasL(),ab=abertas(all);if(!ab.length){closeSheet();return}
+async function paidSvc(){const P=lang==='pt';if(!hospOk())return;const ab=svcPs.slice();if(!ab.length){closeSheet();return}
+ const btn=$('#paid');btn.disabled=true;const tot=ab.reduce((t,p)=>t+num(p.total),0),agora=Date.now();
+ const pg={tipo:'pagamento',status:'pendente',nome:hosp.nome.slice(0,60),suite:hosp.suite.slice(0,60),itens:ab.map(p=>({n:'Serviço de '+dataLeg(p.d,p.h),q:1,v:num(p.total)})),total:tot,refs:ab.map(p=>p.id),criado:agora};
+ let id='';try{id=await withTimeout(store.addPedido(pg),9000)}catch(e){console.warn('pagamento:',e)}
+ const m=svPg();ab.forEach(p=>m[p.id]=agora);LS.set('ts-svpg',JSON.stringify(m));
+ const msg=`*Pagamento PIX — Serviços Tapajós Stay*\nHóspede: ${pg.nome}${pg.suite?' — Suíte '+pg.suite:''}\n${ab.map(p=>`• ${dataLeg(p.d,p.h)}: ${(p.itens||[]).map(i=>`${i.q}× ${i.n}`).join(', ')} — ${brl(p.total)}`).join('\n')}\n*Total pago: ${brl(tot)}*${id?'\nCódigo: '+id.slice(0,6).toUpperCase():''}`;
+ sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Pagamento registrado':'Payment recorded'}</h4><p>${P?`Os serviços (${brl(tot)}) foram marcados como pagos. Envie o aviso ao anfitrião pelo WhatsApp e, se puder, anexe o comprovante do PIX.`:`Your services (${brl(tot)}) are marked as paid. Send the notice to your host on WhatsApp and, if you can, attach the PIX receipt.`}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp,msg)}" target="_blank" rel="noopener" data-close>${I('wa')}${P?'Avisar pelo WhatsApp':'Notify on WhatsApp'}</a>`);
+ renderMeus('servico')}
+async function paid(){if(payKind==='svc')return paidSvc();const P=lang==='pt';if(!hospOk())return;const all=comprasL(),ab=abertas(all);if(!ab.length){closeSheet();return}
  const btn=$('#paid');btn.disabled=true;const tot=ab.reduce((t,c)=>t+c.total,0),agora=Date.now();
  const pg={tipo:'pagamento',status:'pendente',nome:hosp.nome.slice(0,60),suite:hosp.suite.slice(0,60),itens:ab.map(c=>({n:'Compra de '+dh(c.em),q:1,v:c.total})),total:tot,refs:ab.map(c=>c.rid).filter(Boolean),criado:agora};
  let id='';try{id=await withTimeout(store.addPedido(pg),9000)}catch(e){console.warn('pagamento:',e)}
@@ -2147,13 +2163,14 @@ const pdHosp=p=>(p.nome||'Hóspede')+(p.suite?' · '+p.suite:'');
 const pdSu=x=>String(x||'').split(/\s[–—-]\s/)[0];
 const pdTot=l=>l.reduce((t,p)=>t+num(p.total),0);
 const pdItens=p=>(p.itens||[]).map(i=>`${i.q>1?i.q+'× ':''}${i.n}`).join(', ');
+async function pdRefPago(r){let c=pedCache.find(x=>x.id===r);if(!c){try{c=await store.getPedido(r)}catch(_){}}return store.updPedido(r,c&&c.tipo==='servico'?{pg:true}:{status:'pago'}).catch(()=>{})}
 function pdStats(){const hoje=ymd(new Date()),L=pedCache,sv=L.filter(p=>p.tipo==='servico');
  const hojeL=sv.filter(p=>p.d===hoje&&p.status!=='cancelado').sort((a,b)=>String(a.h).localeCompare(String(b.h)));
  const aconf=sv.filter(p=>p.status==='pendente'&&p.d>=hoje).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
  const atras=sv.filter(p=>(p.status==='pendente'||p.status==='confirmado')&&p.d<hoje).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
  const pix=L.filter(p=>p.tipo==='pagamento'&&p.status==='pendente');
  const conf=new Set(pix.flatMap(p=>p.refs||[]));
- const aberto=L.filter(p=>(p.tipo==='mercado'&&p.status==='pendente'&&!conf.has(p.id))||(p.tipo==='servico'&&(p.status==='confirmado'||p.status==='concluido')&&!p.pg));
+ const aberto=L.filter(p=>(p.tipo==='mercado'&&p.status==='pendente'&&!conf.has(p.id))||(p.tipo==='servico'&&(p.status==='confirmado'||p.status==='concluido')&&!p.pg&&!conf.has(p.id)));
  const n=new Date(),nowM=n.getHours()*60+n.getMinutes();
  const prox=hojeL.find(p=>{if(p.status==='concluido')return false;const [h,m]=String(p.h||'0:0').split(':').map(Number);return h*60+m>=nowM-30});
  return {hoje,hojeL,aconf,atras,pix,conf,aberto,prox,acao:aconf.length+pix.length+atras.length}}
@@ -2253,10 +2270,10 @@ async function pdSet(id,st,el){const p=pedCache.find(x=>x.id===id);if(!p||p.stat
  if(st==='cancelado'&&p.tipo==='pagamento'&&!(await ask(`Marcar o PIX de ${brl(p.total)} como não recebido? As compras de ${p.nome||'hóspede'} voltam a ficar em aberto.`,'Não recebi')))return;
  const card=el&&el.closest('.pq');if(card&&pdView==='fila'){card.style.maxHeight=card.offsetHeight+'px';void card.offsetWidth;card.classList.add('out');await new Promise(r=>setTimeout(r,300))}
  const old=p.status,ch=[];p.status=st;
- if(p.tipo==='pagamento'&&st==='pago')(p.refs||[]).forEach(r=>{const c=pedCache.find(x=>x.id===r);if(c){ch.push([c,c.status]);c.status='pago'}});
+ if(p.tipo==='pagamento'&&st==='pago')(p.refs||[]).forEach(r=>{const c=pedCache.find(x=>x.id===r);if(c){if(c.tipo==='servico'){if(!c.pg){ch.push([c,c.status]);c.pg=true}}else{ch.push([c,c.status]);c.status='pago'}}});
  renderPed();
  try{await store.updPedido(p.id,{status:st});
-  if(p.tipo==='pagamento'&&st==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await store.updPedido(r,{status:'pago'}).catch(()=>{});
+  if(p.tipo==='pagamento'&&st==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await pdRefPago(r);
   if(st==='cancelado'&&p.ag){await store.delAgenda(p.ag).catch(()=>{});await store.updPedido(p.id,{ag:''}).catch(()=>{});p.ag=''}
   const M={confirmado:'Atendimento confirmado ✓',concluido:'Serviço marcado como feito ✓',pago:p.tipo==='pagamento'?'PIX conferido — compras quitadas ✓':'Marcado como pago ✓',cancelado:p.tipo==='servico'?'Horário liberado':'Marcado como não recebido',pendente:'Pedido reaberto'};
   toast(M[st]||'Status atualizado ✓')}
@@ -2276,7 +2293,7 @@ function pdRange(){const t=new Date();t.setHours(12,0,0,0);const h=ymd(t);
 const pdBr=d=>{const [y,m,dd]=String(d).split('-');return `${dd}/${m}/${y}`};
 function pdRangeLbl(){const [a,b,l]=pdRange();if(l)return l.charAt(0).toUpperCase()+l.slice(1);return a===b?pdBr(a):`${pdBr(a)} a ${pdBr(b)}`}
 /* situação de cada linha da comanda: pago | pix (aguardando conferência) | aberto */
-function pdLinhaSt(p,S){if(p.tipo==='mercado')return p.status==='pago'?'pago':S.conf.has(p.id)?'pix':'aberto';return p.pg?'pago':'aberto'}
+function pdLinhaSt(p,S){if(p.tipo==='mercado')return p.status==='pago'?'pago':S.conf.has(p.id)?'pix':'aberto';return p.pg?'pago':S.conf.has(p.id)?'pix':'aberto'}
 const PD_LST={pago:['pago','Pago'],pix:['concluido','PIX a conferir'],aberto:['pendente','Em aberto']};
 function pdComanda(k){const S=pdStats(),[a,b]=pdRange();
  const inR=p=>{const d=pdDateOf(p);return d>=a&&d<=b},inS=p=>!k||pdSuKey(p.suite)===k;
@@ -2309,9 +2326,9 @@ function pdComandas(S){const su=(DATA.suites||[]).map(pdSuKey);pedCache.forEach(
 async function pdApply(items){const ch=[];
  items=items.map(([p,x])=>[p,typeof x==='string'?{status:x}:x]);
  items.forEach(([p,o])=>{const old={};Object.keys(o).forEach(k=>old[k]=p[k]);ch.push([p,old]);Object.assign(p,o);
-  if(p.tipo==='pagamento'&&o.status==='pago')(p.refs||[]).forEach(r=>{const c=pedCache.find(x=>x.id===r);if(c&&c.status==='pendente'){ch.push([c,{status:c.status}]);c.status='pago'}})});
+  if(p.tipo==='pagamento'&&o.status==='pago')(p.refs||[]).forEach(r=>{const c=pedCache.find(x=>x.id===r);if(!c)return;if(c.tipo==='servico'){if(!c.pg){ch.push([c,{pg:c.pg}]);c.pg=true}}else if(c.status==='pendente'){ch.push([c,{status:c.status}]);c.status='pago'}})});
  renderPed();
- try{for(const [p,o] of items){await store.updPedido(p.id,o);if(p.tipo==='pagamento'&&o.status==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await store.updPedido(r,{status:'pago'}).catch(()=>{})}return true}
+ try{for(const [p,o] of items){await store.updPedido(p.id,o);if(p.tipo==='pagamento'&&o.status==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await pdRefPago(r)}return true}
  catch(err){ch.reverse().forEach(([c,o])=>Object.assign(c,o));renderPed();toast('Erro: '+(err.message||err));return false}}
 async function pdQuitar(){if(!pdSuite)return;const c=pdComanda(pdSuite);
  const it=c.linhas.filter(p=>pdLinhaSt(p,c.S)!=='pago').map(p=>[p,p.tipo==='servico'?{pg:true}:{status:'pago'}]).concat(c.pix.filter(p=>p.status==='pendente').map(p=>[p,{status:'pago'}]));
@@ -2392,7 +2409,7 @@ document.addEventListener('change',async e=>{const el=e.target;
   catch(err){toast(err.message||'Erro ao enviar a foto');lab.classList.remove('busy')}return}
  if(el.id==='bkFile'){const f=el.files[0];if(f)$('#bkTxt').value=await f.text()}
   if(el.dataset&&el.dataset.ped){const p=pedCache.find(x=>x.id===el.dataset.ped);if(!p)return;const st=el.value;
-   try{await store.updPedido(p.id,{status:st});if(p.tipo==='pagamento'&&st==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await store.updPedido(r,{status:'pago'}).catch(()=>{});if(st==='cancelado'&&p.ag){await store.delAgenda(p.ag).catch(()=>{});await store.updPedido(p.id,{ag:''}).catch(()=>{})}toast('Status atualizado ✓')}catch(err){toast('Erro: '+(err.message||err))}loadPedidos()}
+   try{await store.updPedido(p.id,{status:st});if(p.tipo==='pagamento'&&st==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await pdRefPago(r);if(st==='cancelado'&&p.ag){await store.delAgenda(p.ag).catch(()=>{});await store.updPedido(p.id,{ag:''}).catch(()=>{})}toast('Status atualizado ✓')}catch(err){toast('Erro: '+(err.message||err))}loadPedidos()}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('li')){d.open?openSet.add(d.dataset.k):openSet.delete(d.dataset.k)}
  if(d.classList&&d.classList.contains('acc')&&d.open&&d.dataset.acc==='mapa')setTimeout(bindTrack,30);
@@ -2492,7 +2509,8 @@ document.addEventListener('click',async e=>{
   const mkt=e.target.closest('[data-mkt]');if(mkt){closeSheet();mkTab(mkt.dataset.mkt);return}
   if(e.target.closest('#buyOpen')){buySheet();return}
   if(e.target.closest('#buyOk')){buyOk();return}
-  if(e.target.closest('#payOpen')){pixSheet();return}
+  if(e.target.closest('#payOpen')){payKind='merc';pixSheet();return}
+  if(e.target.closest('#svPay')){payKind='svc';pixSheet();return}
   if(e.target.closest('#paid')){paid();return}
   const mp=e.target.closest('[data-mp]');if(mp&&gMap){gMap.select(+mp.dataset.mp);return}
   if(mp&&sMap){selectStreet(+mp.dataset.mp);return}
