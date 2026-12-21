@@ -20,17 +20,18 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Pedidos de serviços e do Mercadinho.
+    // Pedidos de serviços, compras do Mercadinho e avisos de pagamento PIX.
     // O hóspede cria o pedido e consulta só o seu (pelo código);
     // a lista completa, as mudanças de status e a exclusão são só do admin.
     match /pedidos/{id} {
       allow create: if request.resource.data.status == 'pendente'
-        && request.resource.data.tipo in ['servico', 'mercado']
+        && request.resource.data.tipo in ['servico', 'mercado', 'pagamento']
         && request.resource.data.nome is string
         && request.resource.data.nome.size() <= 80
         && request.resource.data.itens is list
         && request.resource.data.itens.size() <= 60
-        && request.resource.data.keys().hasOnly(['tipo', 'status', 'nome', 'suite', 'obs', 'itens', 'total', 'd', 'h', 'criado', 'ag']);
+        && request.resource.data.keys().hasOnly(['tipo', 'status', 'nome', 'suite', 'obs', 'itens', 'total', 'd', 'h', 'criado', 'ag', 'refs'])
+        && (!('refs' in request.resource.data) || (request.resource.data.refs is list && request.resource.data.refs.size() <= 100));
       allow get: if true;
       allow list, update, delete: if isAdmin();
     }

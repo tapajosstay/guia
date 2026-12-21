@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261220.232902">
+<meta name="versao" content="20261221.001541">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -719,6 +719,14 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .sleg .r button[data-pedit]{background:var(--g8);color:var(--gold2);border-color:var(--g8)}
 .svpane{display:grid;gap:14px}
 .svpane[hidden],#svMeus[hidden]{display:none!important}
+.mktot{text-align:center}
+.mktot .bigtot{margin:2px 0 10px}
+.compra .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.compra .h b{font:700 16px Lora,serif;color:var(--g8)}
+.compra .it{font:14px/1.5 Outfit,sans-serif;color:var(--ink);margin-top:6px}
+.compra .tt{display:flex;justify-content:space-between;margin-top:6px;font:600 15px Outfit,sans-serif;color:var(--g8)}
+.compra.pago{opacity:.75}
+.stt.apagar{background:#fff1cc;color:#7a5410}
 .etabs .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#b0352a;color:#fff;font:700 11px Outfit,sans-serif;margin-left:2px}
 .etabs .cnt:empty{display:none}
 .sreq .h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -1106,9 +1114,11 @@ const R={
   +card(`<h4>${I('key')}${P?'3. Seus dados':'3. Your details'}</h4>${hospForm()}<div class="fgx"><label for="hObs">${P?'Observação (opcional)':'Note (optional)'}</label><textarea id="hObs" rows="2"></textarea></div><div class="sumbar"><span>Total</span><b id="svcTot">${brl(0)}</b></div><div class="acts"><button class="act gold" id="svcSend" style="width:100%">${I('wa')}${P?'Solicitar ao anfitrião':'Send request to host'}</button></div><p class="note">${P?'O anfitrião confirma o atendimento pelo WhatsApp.':'The host will confirm on WhatsApp.'}</p>`)
   +`</div><div id="svMeus"${svtab==='meus'?'':' hidden'}><div id="meusPed" style="display:grid;gap:14px"></div></div>`},
  mercadinho(){const M=DATA.mercadinho,P=lang==='pt';
-  return card(`${pic(M.foto)}<h4>${I('cart')}${P?'Mercadinho':'Mini market'}</h4><p>${fmt(M.texto)}</p>`)
+  return `<div class="chips etabs two" id="mktabs"><button data-mkt="prod"${mktab==='prod'?' class="on"':''}>${I('cart','style="width:18px;height:18px"')}${P?'Produtos':'Products'}</button><button data-mkt="meus"${mktab==='meus'?' class="on"':''}>${I('list','style="width:18px;height:18px"')}${P?'Minhas compras':'My purchases'}<span class="cnt" id="mkCnt"></span></button></div>`
+  +`<div id="mkProd" class="svpane"${mktab==='prod'?'':' hidden'}>`
+  +card(`${pic(M.foto)}<h4>${I('cart')}${P?'Mercadinho':'Mini market'}</h4><p>${fmt(M.texto)}</p>`)
   +card(`<div id="prodList">${M.produtos.map(p=>`<div class="svc"><div class="pim"${p.img?` data-src="${esc(p.img)}"`:''}>${p.img?'':I('cart')}</div><div class="n"><b>${tx(p.n)}</b><small>${brl(p.v)}</small></div>${qtyCtl('pr',p.id,(cart.it[p.id]||{}).q||0)}</div>`).join('')||`<p>${P?'Nenhum produto cadastrado ainda.':'No products yet.'}</p>`}</div>`)
-  +`<div id="meusPed"></div>`},
+  +`</div><div id="mkMeus" class="svpane"${mktab==='meus'?'':' hidden'}><div id="comprasBox" style="display:grid;gap:14px"></div></div>`},
  contato(){const C=DATA.contato;return card(`<h4>${I('chat')}${lang==='pt'?'Fale com o anfitrião':'Talk to your host'}</h4><p>${fmt(C.texto)}</p><div class="acts">${C.whatsapp?`<a class="act gold" href="${wa(C.whatsapp)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a>`:''}${C.phone?`<button class="act" data-copy="${esc(C.phone)}">${I('phone')}${esc(C.phone)}</button>`:''}${C.email?`<button class="act" data-copy="${esc(C.email)}">${I('mail')}${esc(C.email)}</button>`:''}</div>`)
   +(DATA.emergencias.length?card(`<h4>${I('alert')}${lang==='pt'?'Emergências':'Emergencies'}</h4><div class="emerg">${DATA.emergencias.map(e=>`<a href="tel:${digits(e.num)}"><b>${esc(e.num)}</b><small>${tx(e.l)}</small></a>`).join('')}</div>`):'')
   +(DATA.saude.length?card(`<h4>${I('cross')}${lang==='pt'?'Saúde':'Health care'}</h4>${DATA.saude.map(h=>`<div class="hl"><b>${tx(h.n)}</b>${h.end?`<small>${esc(h.end)}</small>`:''}${mapsBtn(h.q||h.end,0,apq(h.n,h.end),1)}</div>`).join('')}`,'health'):'')
@@ -1295,32 +1305,62 @@ const cartList=()=>Object.entries(cart.it).filter(([,x])=>x&&x.q>0).map(([id,x])
 const cartTotal=()=>cartList().reduce((t,x)=>t+x.v*x.q,0);
 function cartAdd(id,d){const p=DATA.mercadinho.produtos.find(x=>x.id===id),it=cart.it[id]||(p?{n:PT(p.n),v:num(p.v),q:0}:null);if(!it)return 0;
  if(p){it.n=PT(p.n);it.v=num(p.v)}it.q=Math.max(0,Math.min(99,(it.q||0)+d));if(it.q)cart.it[id]=it;else delete cart.it[id];cart.em=Date.now();saveCart();
- if(d>0&&!cart.avisado){cart.avisado=1;saveCart();toast(lang==='pt'?'Adicionado e salvo no carrinho ✓':'Added and saved to your cart ✓')}
  updCartBar();return it.q}
-function updCartBar(){const bar=$('#cartbar');if(!bar)return;const l=cartList(),n=l.reduce((t,x)=>t+x.q,0),P=lang==='pt';bar.classList.toggle('on',n>0);$('#cbN').textContent=n?(P?`${n} ${n>1?'itens':'item'} no carrinho`:`${n} item${n>1?'s':''} in cart`):'';$('#cbT').textContent=brl(cartTotal())}
-function cartSheet(){const P=lang==='pt',l=cartList();
- if(!l.length){closeSheet();return}
- sheet(`<h4>${I('cart','style="vertical-align:-4px;color:var(--gold3)"')} ${P?'Seu carrinho':'Your cart'}</h4><p class="note" style="text-align:left;margin:-4px 0 8px">${P?'Fica salvo neste celular até você pagar.':'Saved on this phone until you pay.'}</p><div class="cartl">${l.map(x=>`<div class="svc"><div class="n"><b>${esc(x.n)}</b><small>${brl(x.v)} · ${brl(x.v*x.q)}</small></div>${qtyCtl('cr',x.id,x.q)}</div>`).join('')}</div><div class="sumbar"><span>Total</span><b>${brl(cartTotal())}</b></div><div class="acts" style="flex-direction:column"><button class="act gold" id="payPix" style="width:100%">${I('pix')}${P?'Pagar com PIX':'Pay with PIX'}</button><button class="act" data-close style="width:100%">${P?'Continuar comprando':'Keep shopping'}</button></div>`)}
+function updCartBar(){const bar=$('#cartbar');if(!bar)return;const l=cartList(),n=l.reduce((t,x)=>t+x.q,0),P=lang==='pt';bar.classList.toggle('on',n>0&&mktab==='prod');$('#cbN').textContent=n?(P?`${n} ${n>1?'itens selecionados':'item selecionado'}`:`${n} item${n>1?'s':''} selected`):'';$('#cbT').textContent=brl(cartTotal())}
+/* compras registradas neste celular: ficam “a pagar” até o hóspede pagar no PIX */
+let mktab='prod';
+const comprasL=()=>{try{return JSON.parse(LS.get('ts-compras')||'[]')}catch(_){return []}};
+const saveCompras=l=>LS.set('ts-compras',JSON.stringify(l.slice(0,200)));
+const abertas=(l=comprasL())=>l.filter(c=>!c.pago&&c.rs!=='cancelado'&&c.rs!=='pago');
+const emAberto=()=>abertas().reduce((t,c)=>t+c.total,0);
+const dh=t=>{const d=new Date(t);return `${z2(d.getDate())}/${z2(d.getMonth()+1)} ${z2(d.getHours())}:${z2(d.getMinutes())}`};
+function mkTab(k){mktab=k;document.querySelectorAll('#mktabs button').forEach(x=>x.classList.toggle('on',x.dataset.mkt===k));const a=$('#mkProd'),m=$('#mkMeus');if(a)a.hidden=k!=='prod';if(m)m.hidden=k!=='meus';updCartBar();if(k==='meus')renderCompras()}
+function mkCnt(){const c=$('#mkCnt');if(c)c.textContent=abertas().length||''}
+function buySheet(){const P=lang==='pt',l=cartList();if(!l.length)return;
+ sheet(`<h4>${I('cart','style="vertical-align:-4px;color:var(--gold3)"')} ${P?'Confirmar compra':'Confirm purchase'}</h4><div class="cartl">${l.map(x=>`<div class="svc"><div class="n"><b>${x.q}× ${esc(x.n)}</b><small>${brl(x.v)} ${P?'cada':'each'}</small></div><span class="pr">${brl(x.v*x.q)}</span></div>`).join('')}</div><div class="sumbar"><span>Total</span><b>${brl(cartTotal())}</b></div>${hospForm()}<p class="note" style="text-align:left">${P?'A compra vai para “Minhas compras”. Você paga no PIX quando quiser: agora ou tudo junto no check-out.':'The purchase goes to “My purchases”. Pay by PIX whenever you like: now or all together at check-out.'}</p><div class="acts" style="flex-direction:column"><button class="act gold" id="buyOk" style="width:100%">${I('check')}${P?'Confirmar compra':'Confirm purchase'}</button><button class="act" data-close style="width:100%">${P?'Voltar':'Back'}</button></div>`)}
+async function buyOk(){const P=lang==='pt';if(!hospOk())return;const l=cartList();if(!l.length){closeSheet();return}
+ const btn=$('#buyOk');btn.disabled=true;
+ const c={id:'c'+Date.now().toString(36),em:Date.now(),itens:l.map(x=>({n:x.n,q:x.q,v:x.v})),total:l.reduce((t,x)=>t+x.v*x.q,0),pago:false,rid:''};
+ try{c.rid=await withTimeout(store.addPedido({tipo:'mercado',status:'pendente',nome:hosp.nome.slice(0,60),suite:hosp.suite.slice(0,60),itens:c.itens,total:c.total,criado:c.em}),9000)}catch(e){console.warn('compra:',e)}
+ const all=comprasL();all.unshift(c);saveCompras(all);
+ cart={it:{}};saveCart();
+ const ab=emAberto();
+ sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Compra registrada':'Purchase recorded'}</h4><div class="bigtot">${brl(c.total)}<small>${P?`Total em aberto: <b>${brl(ab)}</b>`:`Total due: <b>${brl(ab)}</b>`}</small></div><div class="acts" style="flex-direction:column"><button class="act gold" id="payOpen" style="width:100%">${I('pix')}${P?'Pagar agora com PIX':'Pay now with PIX'}</button><button class="act" data-close style="width:100%">${P?'Pagar depois (até o check-out)':'Pay later (by check-out)'}</button></div>`);
+ mktab='meus';if(cur==='mercadinho')show('mercadinho','none');
+}
+async function renderCompras(){const box=$('#comprasBox');mkCnt();if(!box)return;const P=lang==='pt';let l=comprasL();
+ const draw=()=>{const ab=abertas(l),tot=ab.reduce((t,c)=>t+c.total,0),st=c=>c.rs==='cancelado'?'cancelado':(c.pago||c.rs==='pago')?'pago':'apagar';
+  const lb={apagar:P?'A pagar':'Due',pago:P?'Pago':'Paid',cancelado:P?'Cancelada':'Cancelled'};
+  box.innerHTML=(l.length?card(`<div class="mktot"><small class="sub2" style="display:block;margin:0">${P?'Total em aberto':'Total due'}</small><div class="bigtot">${brl(tot)}</div>${tot>0?`<button class="act gold" id="payOpen" style="width:100%">${I('pix')}${P?'Pagar com PIX':'Pay with PIX'}</button><p class="note">${P?'Pague a cada compra ou tudo de uma vez no check-out. Cada pagamento quita as compras em aberto.':'Pay after each purchase or all at once at check-out. Each payment settles the open purchases.'}</p>`:`<p class="note" style="margin:0">${I('check','style="width:16px;height:16px;vertical-align:-3px;color:var(--g6)"')} ${P?'Tudo pago. Obrigado!':'All paid. Thank you!'}</p>`}</div>`,'vis'):'')
+   +(l.length?l.map(c=>card(`<div class="compra ${st(c)}"><div class="h"><b>${esc(dh(c.em))}</b><span class="stt ${st(c)}">${lb[st(c)]}</span></div><div class="it">${c.itens.map(i=>`${i.q}× ${esc(i.n)}`).join('<br>')}</div><div class="tt"><span>Total</span><span>${brl(c.total)}</span></div>${c.pagoEm?`<small class="sub2" style="display:block;margin:6px 0 0">${P?'Pago em':'Paid on'} ${esc(dh(c.pagoEm))}</small>`:''}</div>`,'vis')).join(''):card(`<div class="sempty2">${I('cart')}<p>${P?'Você ainda não comprou nada no Mercadinho.':'You have not bought anything yet.'}</p><button class="act gold" data-mkt="prod">${I('plus')}${P?'Ver produtos':'See products'}</button></div>`,'vis'));
+  mkCnt()};
+ draw();
+ // o anfitrião pode marcar uma compra como paga ou cancelada no painel
+ const comR=l.filter(c=>c.rid&&!c.pago&&c.rs!=='cancelado');if(!comR.length)return;
+ const rs=await Promise.all(comR.map(c=>store.getPedido(c.rid).then(p=>p&&p.status).catch(()=>null)));let mud=false;
+ comR.forEach((c,i)=>{if(rs[i]&&rs[i]!==c.rs&&rs[i]!=='pendente'){c.rs=rs[i];mud=true}});
+ if(mud){const all=comprasL();all.forEach(x=>{const y=comR.find(c=>c.id===x.id);if(y)x.rs=y.rs});saveCompras(all);l=all;if($('#comprasBox'))draw()}
+}
 function pixPayload(chave,nome,cidade,valor,txid){
  const f=(id,v)=>id+String(v.length).padStart(2,'0')+v,cl=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
  let p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',String(chave).trim()))+f('52','0000')+f('53','986')+(valor>0?f('54',valor.toFixed(2)):'')+f('58','BR')+f('59',cl(nome).slice(0,25)||'TAPAJOS STAY')+f('60',cl(cidade).slice(0,15)||'SANTAREM')+f('62',f('05',String(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'***'))+'6304';
  let c=0xFFFF;for(let i=0;i<p.length;i++){c^=p.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}
  return p+c.toString(16).toUpperCase().padStart(4,'0')}
 const loadQR=()=>window.qrcode?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='qrcode.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
-function pixSheet(){const P=lang==='pt',X=DATA.mercadinho.pix,tot=cartTotal();
+function pixSheet(){const P=lang==='pt',X=DATA.mercadinho.pix,tot=emAberto();if(tot<=0){closeSheet();return}
  if(!X.chave){sheet(`<h4>PIX</h4><p>${P?'O pagamento por PIX ainda não foi configurado. Fale com o anfitrião:':'PIX payment is not set up yet. Please contact your host:'}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a>`);return}
  const code=pixPayload(X.chave,X.nome,X.cidade,tot,'TSTAY'+Date.now().toString(36).toUpperCase());
  sheet(`<h4>${I('pix','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Pagar com PIX':'Pay with PIX'}</h4><div class="bigtot">${brl(tot)}<small>${P?'Aponte a câmera do app do banco para o QR Code ou use o “copia e cola”.':'Scan the QR code with your banking app or use copy and paste.'}</small></div><div class="qrbox" id="qrbox">${P?'Gerando QR Code…':'Generating QR code…'}</div><div class="pixcode" id="pixcode">${esc(code)}</div><div class="acts" style="flex-direction:column"><button class="act" data-copy="${esc(code)}" style="width:100%">${I('copy')}${P?'Copiar código PIX':'Copy PIX code'}</button></div>${hospForm()}<div class="acts" style="flex-direction:column"><button class="act gold" id="paid" style="width:100%">${I('check')}${P?'Já paguei — avisar o anfitrião':'I have paid — notify host'}</button></div>`);
  loadQR().then(()=>{const q=qrcode(0,'M');q.addData(code);q.make();const el=$('#qrbox');if(el)el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true,alt:'QR Code PIX'})}).catch(()=>{const el=$('#qrbox');if(el)el.textContent=P?'Use o código abaixo.':'Use the code below.'});
 }
-async function paid(){const P=lang==='pt';if(!hospOk())return;const l=cartList();if(!l.length){closeSheet();return}
- const btn=$('#paid');btn.disabled=true;
- const ped={tipo:'mercado',status:'pendente',nome:hosp.nome.slice(0,60),suite:hosp.suite.slice(0,60),itens:l.map(x=>({n:x.n,q:x.q,v:x.v})),total:cartTotal(),criado:Date.now()};
- let id='';try{id=await withTimeout(store.addPedido(ped),9000);addMeu(id)}catch(e){console.warn('pedido:',e)}
- const msg=`*Compra no Mercadinho — Tapajós Stay*\nHóspede: ${ped.nome}${ped.suite?' — Suíte '+ped.suite:''}\n${ped.itens.map(i=>`• ${i.q}× ${i.n} — ${brl(i.v*i.q)}`).join('\n')}\n*Total pago no PIX: ${brl(ped.total)}*${id?'\nCódigo: '+id.slice(0,6).toUpperCase():''}`;
- cart={it:{},avisado:cart.avisado};saveCart();updCartBar();
- sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Obrigado!':'Thank you!'}</h4><p>${P?'Envie o aviso ao anfitrião pelo WhatsApp. Se puder, anexe o comprovante do PIX.':'Send the notice to your host on WhatsApp. If you can, attach the PIX receipt.'}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp,msg)}" target="_blank" rel="noopener" data-close>${I('wa')}${P?'Avisar pelo WhatsApp':'Notify on WhatsApp'}</a>`);
- if(cur==='mercadinho')show('mercadinho','none');
+async function paid(){const P=lang==='pt';if(!hospOk())return;const all=comprasL(),ab=abertas(all);if(!ab.length){closeSheet();return}
+ const btn=$('#paid');btn.disabled=true;const tot=ab.reduce((t,c)=>t+c.total,0),agora=Date.now();
+ const pg={tipo:'pagamento',status:'pendente',nome:hosp.nome.slice(0,60),suite:hosp.suite.slice(0,60),itens:ab.map(c=>({n:'Compra de '+dh(c.em),q:1,v:c.total})),total:tot,refs:ab.map(c=>c.rid).filter(Boolean),criado:agora};
+ let id='';try{id=await withTimeout(store.addPedido(pg),9000)}catch(e){console.warn('pagamento:',e)}
+ all.forEach(c=>{if(ab.some(x=>x.id===c.id)){c.pago=true;c.pagoEm=agora;c.pgid=id}});saveCompras(all);
+ const msg=`*Pagamento PIX — Mercadinho Tapajós Stay*\nHóspede: ${pg.nome}${pg.suite?' — Suíte '+pg.suite:''}\n${ab.map(c=>`• Compra de ${dh(c.em)}: ${c.itens.map(i=>`${i.q}× ${i.n}`).join(', ')} — ${brl(c.total)}`).join('\n')}\n*Total pago: ${brl(tot)}*${id?'\nCódigo: '+id.slice(0,6).toUpperCase():''}`;
+ sheet(`<h4>${I('check','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Pagamento registrado':'Payment recorded'}</h4><p>${P?`As compras em aberto (${brl(tot)}) foram quitadas. Envie o aviso ao anfitrião pelo WhatsApp e, se puder, anexe o comprovante do PIX.`:`Your open purchases (${brl(tot)}) are settled. Send the notice to your host on WhatsApp and, if you can, attach the PIX receipt.`}</p><a class="act gold" style="width:100%" href="${wa(DATA.contato.whatsapp,msg)}" target="_blank" rel="noopener" data-close>${I('wa')}${P?'Avisar pelo WhatsApp':'Notify on WhatsApp'}</a>`);
+ mktab='meus';if(cur==='mercadinho')show('mercadinho','none');
 }
 
 /* ---------- navegação ---------- */
@@ -1339,20 +1379,21 @@ async function show(id,dir){
  else if(id==='explore'&&dir==='in')etab='lugares';
  if(id==='comer'&&dir==='in'){curDish='all';curCat='all'}
  if(id==='servicos'&&dir==='in')svtab='novo';
+ if(id==='mercadinho'&&dir==='in'){mktab='prod';if(cartList().length&&Date.now()-(cart.em||0)>6*3600e3){cart={it:{}};saveCart()}}
  const s=S.find(x=>x.id===id);
  if(!s){showView($('#home'),'back');cur='';mark();setTimeout(()=>{conferirVersao(false);conferirConteudo(false)},400);return}
  const page=$('#page');
  page.innerHTML=`<header class="phead"><button class="back" data-go="" aria-label="${L(T.back)}">${I('back')}</button><h2>${L(s.t)}</h2>${langSw()}</header>${band(s.ic,L(s.t),L(s.s))}<div class="pbody">${R[id]()}</div>${AFTER[id]?AFTER[id]():''}`;
  showView(page,dir);page.scrollTop=0;cur=id;
  if(id==='explore')exploreTab(etab);if(id==='comer')food(curDish,curCat);
- if(id==='servicos'){svcUpd();loadAgenda();renderMeus('servico')}if(id==='mercadinho'){updCartBar();renderMeus('mercado')}
+ if(id==='servicos'){svcUpd();loadAgenda();renderMeus('servico')}if(id==='mercadinho'){updCartBar();if(mktab==='meus')renderCompras();else mkCnt()}
  hydrate(page);reveal();mark();
  setTimeout(()=>{conferirVersao(false);conferirConteudo(false)},400);
 }
 const AFTER={
  apartamento(){const D=DATA,P=lang==='pt',q=D.endereco.maps||D.endereco.texto;if(!q)return '';
   return `<div class="locbar">${I('pin')}<div class="t"><b>${P?'Localização':'Location'}</b><span>${esc(D.endereco.texto)}</span></div>${isIOS?`<a href="${amaps(D.endereco.texto||q)}" target="_blank" rel="noopener">${I('map')}Apple</a><a class="alt" href="${gmaps(q)}" target="_blank" rel="noopener">${I('ext')}Google</a>`:`<a href="${gmaps(q)}" target="_blank" rel="noopener">${I('ext')}${P?'Ver rota':'Directions'}</a>`}</div>`},
- mercadinho(){const P=lang==='pt';return `<div class="cartbar" id="cartbar"><div class="t"><span id="cbN"></span><b id="cbT"></b></div><button class="act gold" id="cartOpen">${I('cart')}${P?'Ver carrinho':'View cart'}</button></div>`}
+ mercadinho(){const P=lang==='pt';return `<div class="cartbar" id="cartbar"><div class="t"><span id="cbN"></span><b id="cbT"></b></div><button class="act gold" id="buyOpen">${I('check')}${P?'Comprar':'Buy'}</button></div>`}
 };
 function svcUpd(){const t=$('#svcTot');if(t)t.textContent=brl(svcTotal())}
 function mark(){document.querySelectorAll('#dnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===cur))}
@@ -1716,13 +1757,17 @@ async function aStreetFind(i){const r=aRefs()[i];if(!r||!aSMap)return;toast('Bus
 
 async function loadPedidos(){const bx=$('#pedBox');if(!bx)return;
  try{pedCache=await withTimeout(store.listPedidos(),10000)}catch(e){bx.innerHTML=`<div class="mode demo">${I('alert')}<div><b>Não foi possível ler os pedidos.</b><br>${esc(e.message||e)}<br>Confira se as regras novas do Firestore (arquivo firestore.rules) foram publicadas no Firebase.</div></div>`;return}
- const hoje=ymd(new Date()),sv=pedCache.filter(p=>p.tipo==='servico'),mc=pedCache.filter(p=>p.tipo==='mercado');
+ const hoje=ymd(new Date()),sv=pedCache.filter(p=>p.tipo==='servico'),mc=pedCache.filter(p=>p.tipo==='mercado'),pgs=pedCache.filter(p=>p.tipo==='pagamento');
  const prox=sv.filter(p=>p.d>=hoje).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h)),ant=sv.filter(p=>p.d<hoje).sort((a,b)=>(b.d+b.h).localeCompare(a.d+a.h));
- const OPS={servico:[['pendente','Aguardando'],['confirmado','Confirmado'],['concluido','Concluído'],['cancelado','Cancelado']],mercado:[['pendente','Aguardando conferência'],['pago','Pago'],['cancelado','Cancelado']]};
+ const OPS={servico:[['pendente','Aguardando'],['confirmado','Confirmado'],['concluido','Concluído'],['cancelado','Cancelado']],mercado:[['pendente','A pagar'],['pago','Pago'],['cancelado','Cancelada']],pagamento:[['pendente','Conferir no banco'],['pago','Conferido'],['cancelado','Cancelado']]};
  const one=p=>`<div class="ped"><div class="h"><span>${p.tipo==='servico'?esc(p.h):esc(new Date(p.criado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))} · ${esc(p.nome||'')}${p.suite?' — '+esc(p.suite):''}</span><span class="stt ${esc(p.status)}">${esc((OPS[p.tipo].find(o=>o[0]===p.status)||[,p.status])[1])}</span></div><p>${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join(' · ')}<br><b>${brl(p.total)}</b>${p.obs?`<br><i>Obs.: ${esc(p.obs)}</i>`:''}</p><div class="row"><select data-ped="${esc(p.id)}">${OPS[p.tipo].map(([k,l])=>`<option value="${k}"${k===p.status?' selected':''}>${l}</option>`).join('')}</select><button class="ib" data-pdel="${esc(p.id)}" aria-label="Excluir">${I('trash')}</button></div></div>`;
  const porDia=l=>{let h='',d0='';l.forEach(p=>{if(p.d!==d0){d0=p.d;h+=`<div class="dayh">${esc(dataLeg(p.d))}</div>`}h+=one(p)});return h};
  bx.innerHTML=box('cal','Agenda de serviços',prox.length?`${prox.filter(p=>p.status!=='cancelado').length} atendimento(s) a partir de hoje. Mude o status para organizar: o hóspede acompanha em “Minhas solicitações”. Cancelar libera o horário.`:'Nenhum serviço agendado a partir de hoje.',porDia(prox)+`<button class="act" id="pedReload" style="width:100%;margin-top:14px">${I('dl')}Atualizar</button>`)
-  +box('cart','Mercadinho',mc.length?'Compras avisadas pelos hóspedes. Confira o PIX no banco e marque como pago.':'Nenhuma compra avisada ainda.',mc.slice(0,60).map(one).join(''))
+  +(()=>{const conf=new Set(pgs.filter(p=>p.status==='pendente').flatMap(p=>p.refs||[])),g={};
+   mc.filter(p=>p.status==='pendente').forEach(p=>{const k=(p.nome||'Hóspede')+(p.suite?' — '+p.suite:'');g[k]=g[k]||[0,0];g[k][conf.has(p.id)?1:0]+=num(p.total)});
+   const res=Object.keys(g).length?`<div class="ped" style="background:#fff7df"><div class="h"><span>Saldo por hóspede</span></div><p>${Object.entries(g).map(([k,[a,c]])=>`${esc(k)}: ${a?`<b>${brl(a)} em aberto</b>`:''}${a&&c?' · ':''}${c?`${brl(c)} pago, aguardando sua conferência`:''}`).join('<br>')}</p></div>`:'';
+   return box('pix','Pagamentos PIX',pgs.length?'Quando o hóspede paga, as compras dele ficam quitadas. Confira o valor no banco e marque como “Conferido”.':'Nenhum pagamento avisado ainda.',pgs.slice(0,40).map(one).join(''))
+    +box('cart','Compras do Mercadinho',mc.length?'O hóspede registra cada compra e paga quando quiser (até o check-out).':'Nenhuma compra registrada ainda.',res+mc.slice(0,80).map(one).join(''))})()
   +(ant.length?`<details class="abox"><summary style="font:700 16px Outfit,sans-serif;color:var(--g8);cursor:pointer">${I('clock','style="vertical-align:-6px;color:var(--gold3)"')} Serviços anteriores (${ant.length})</summary>${porDia(ant.slice(0,80))}</details>`:'');
 }
 async function saveAll(){
@@ -1744,7 +1789,7 @@ document.addEventListener('change',async e=>{const el=e.target;
   catch(err){toast(err.message||'Erro ao enviar a foto');lab.classList.remove('busy')}return}
  if(el.id==='bkFile'){const f=el.files[0];if(f)$('#bkTxt').value=await f.text()}
   if(el.dataset&&el.dataset.ped){const p=pedCache.find(x=>x.id===el.dataset.ped);if(!p)return;const st=el.value;
-   try{await store.updPedido(p.id,{status:st});if(st==='cancelado'&&p.ag){await store.delAgenda(p.ag).catch(()=>{});await store.updPedido(p.id,{ag:''}).catch(()=>{})}toast('Status atualizado ✓')}catch(err){toast('Erro: '+(err.message||err))}loadPedidos()}
+   try{await store.updPedido(p.id,{status:st});if(p.tipo==='pagamento'&&st==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await store.updPedido(r,{status:'pago'}).catch(()=>{});if(st==='cancelado'&&p.ag){await store.delAgenda(p.ag).catch(()=>{});await store.updPedido(p.id,{ag:''}).catch(()=>{})}toast('Status atualizado ✓')}catch(err){toast('Erro: '+(err.message||err))}loadPedidos()}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('li')){d.open?openSet.add(d.dataset.k):openSet.delete(d.dataset.k)}
  if(d.classList&&d.classList.contains('acc')&&d.open){const pg=d.closest('.view');let moved=false;
@@ -1817,15 +1862,17 @@ document.addEventListener('click',async e=>{
   const rs=e.target.closest('[data-rest]');if(rs){openRest(+rs.dataset.rest);return}
   const qb=e.target.closest('[data-q]');if(qb){const box=qb.closest('.qty'),k=box.dataset.qk,id=box.dataset.qid,d=+qb.dataset.q;
    if(k==='sv'){const i=+id;svcQ[i]=Math.max(0,Math.min(20,(svcQ[i]||0)+d));setQtyEl(box,svcQ[i]);svcUpd()}
-   else{const q=cartAdd(id,d);document.querySelectorAll(`.qty[data-qid="${CSS.escape(id)}"]`).forEach(x=>setQtyEl(x,q));if(k==='cr')cartSheet()}
+   else{const q=cartAdd(id,d);document.querySelectorAll(`.qty[data-qid="${CSS.escape(id)}"]`).forEach(x=>setQtyEl(x,q))}
    return}
   const dy=e.target.closest('[data-day]');if(dy){svcDay=dy.dataset.day;svcSlot='';renderAgenda();return}
   const sl=e.target.closest('[data-slot]');if(sl){svcSlot=sl.dataset.slot;renderAgenda();return}
   const svt=e.target.closest('[data-svt]');if(svt){svTab(svt.dataset.svt);$('#page').scrollBy({top:Math.min(0,$('#svtabs').getBoundingClientRect().top-80),behavior:'smooth'});return}
   if(e.target.closest('[data-svref]')){renderMeus('servico');toast(lang==='pt'?'Status atualizado':'Status refreshed');return}
   if(e.target.closest('#svcSend')){sendSvc();return}
-  if(e.target.closest('#cartOpen')){cartSheet();return}
-  if(e.target.closest('#payPix')){pixSheet();return}
+  const mkt=e.target.closest('[data-mkt]');if(mkt){closeSheet();mkTab(mkt.dataset.mkt);return}
+  if(e.target.closest('#buyOpen')){buySheet();return}
+  if(e.target.closest('#buyOk')){buyOk();return}
+  if(e.target.closest('#payOpen')){pixSheet();return}
   if(e.target.closest('#paid')){paid();return}
   const mp=e.target.closest('[data-mp]');if(mp&&gMap){gMap.select(+mp.dataset.mp);return}
   if(mp&&sMap){selectStreet(+mp.dataset.mp);return}
