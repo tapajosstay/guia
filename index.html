@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261221.085650">
+<meta name="versao" content="20261221.090725">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -1015,6 +1015,51 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .bk-ok{display:inline-flex;align-items:center;gap:7px;height:46px;padding:0 18px;border-radius:14px;background:var(--goldg);color:#33240a;font:700 15px Outfit,sans-serif;box-shadow:0 8px 18px -10px rgba(217,174,76,.9)}
 .bk-ok .i{width:18px;height:18px}
 .bk-ok:disabled{opacity:.45}
+
+/* comandas por suíte */
+.cm-f{margin-top:14px;padding:14px;border-radius:20px;background:#fff;border:1px solid #ece0c0;box-shadow:0 10px 24px -20px rgba(12,58,35,.6)}
+.cm-l{display:flex;align-items:center;gap:6px;margin:0 0 8px;font:700 12px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold3)}
+.cm-l .i{width:15px;height:15px}
+.cm-f .pd-chips{margin:0}
+.cm-f .cm-l:not(:first-child){margin-top:14px}
+.cm-su{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.cm-su::-webkit-scrollbar{display:none}
+.cm-s{flex:none;min-width:86px;max-width:130px;padding:9px 12px;border-radius:15px;border:1px solid #e0d1a6;background:#fffaf0;text-align:left;display:flex;flex-direction:column;transition:.25s}
+.cm-s b{font:700 18px Outfit,sans-serif;color:var(--g8)}
+.cm-s small{font:12px/1.25 Outfit,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-s.on{background:linear-gradient(160deg,#196a40,#0c3a23);border-color:#0c3a23;box-shadow:0 10px 18px -10px rgba(7,42,24,.8)}
+.cm-s.on b{color:var(--gold2)}.cm-s.on small{color:rgba(248,241,222,.75)}
+.cm-dt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cm-dt label{display:flex;flex-direction:column;gap:4px;font:600 12px Outfit,sans-serif;color:var(--muted)}
+.cm-dt input{height:44px;border-radius:12px;border:1px solid #e0d1a6;padding:0 10px;font:15px Outfit,sans-serif;color:var(--ink);background:#fffaf0;width:100%;box-sizing:border-box}
+.cm-card{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 12px 13px 14px;border-radius:18px;background:#fff;border:1px solid #ece0c0;text-align:left;box-shadow:0 10px 24px -18px rgba(12,58,35,.55)}
+.cm-card>.i{width:18px;height:18px;color:var(--gold3);transform:rotate(-90deg);flex:none}
+.pd-tot3.cm-t div:first-child b{color:var(--g8)}.pd-tot3.cm-t div:nth-child(2) b{color:#a3352a}
+.cm-n{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#196a40,#0c3a23);color:var(--gold2);font:700 18px Outfit,sans-serif}
+.cm-card .m{flex:1;min-width:0}.cm-card .m b{display:block;font:700 15px Outfit,sans-serif;color:var(--g8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cm-card .m small{display:block;font:12px Outfit,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-card .r{flex:none;text-align:right}.cm-card .r b{display:block;font:700 15px Outfit,sans-serif}.cm-card .r small{font:11px Outfit,sans-serif;color:var(--muted)}
+.cm-card .due{color:#a3352a}.cm-card .ok{color:#16602f}
+.cm-doc{margin-top:14px;border-radius:22px;background:#fff;border:1px solid #ece0c0;box-shadow:0 14px 30px -20px rgba(12,58,35,.6);overflow:hidden;scroll-margin-top:140px}
+.cm-head{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px;background:linear-gradient(165deg,#0f4a2c,#072a18);border-bottom:2px solid var(--gold)}
+.cm-head small{font:600 11px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.cm-head h4{margin:3px 0 2px;font:700 20px/1.2 Lora,serif;color:#fff}
+.cm-head p{margin:0;font:13px Outfit,sans-serif;color:rgba(248,241,222,.75)}
+.cm-badge{flex:none;padding:5px 11px;border-radius:999px;font:700 12px Outfit,sans-serif}
+.cm-badge.due{background:#fdecea;color:#a3352a}.cm-badge.ok{background:#dff3e4;color:#16602f}
+.cm-day{margin:14px 16px 2px;font:700 11px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold3)}
+.cm-li{display:flex;align-items:center;gap:10px;width:100%;padding:10px 16px;text-align:left;border-top:1px solid #f4ecd6}
+.cm-day+.cm-li{border-top:0}
+.cm-li .m{flex:1;min-width:0}.cm-li .m b{display:block;font:600 14px Outfit,sans-serif;color:var(--g8)}.cm-li .m small{display:block;font:12px Outfit,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-li .r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.cm-li .r b{font:700 14px Outfit,sans-serif;color:var(--ink)}
+.cm-sum{margin:14px 12px 12px;padding:6px 14px;border-radius:16px;background:#fbf6e8;border:1px solid #efe2bd}
+.cm-sum div{display:flex;justify-content:space-between;padding:7px 0;font:14px Outfit,sans-serif;color:var(--muted)}
+.cm-sum b{color:var(--ink);font-variant-numeric:tabular-nums}.cm-sum b.g{color:#16602f}.cm-sum b.b{color:#1f6fb0}
+.cm-sum .tot{border-top:1px dashed #dcc995;margin-top:2px;padding-top:10px}
+.cm-sum .tot span{font:700 15px Outfit,sans-serif;color:var(--g8)}.cm-sum .tot b{font:700 20px Outfit,sans-serif;color:#a3352a}
+.cm-none{display:flex;align-items:center;gap:10px;padding:22px 16px;font:14px Outfit,sans-serif;color:var(--muted)}
+.cm-none .i{width:22px;height:22px;color:var(--gold3);flex:none}
+.cm-acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.cm-ghost{background:#fffaf0!important;color:var(--g8)!important;border:1px solid #d9c894}
 </style>
 <div class="ptr" id="ptr" aria-hidden="true"><div class="ptr-c"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg></div><span id="ptrT"></span></div>
 <div class="toast" id="toast"></div>
@@ -2066,7 +2111,7 @@ async function aStreetFind(i){const r=aRefs()[i];if(!r||!aSMap)return;toast('Bus
 
 /* ===== Central de pedidos (painel do anfitrião) ===== */
 let pdView='fila',pdDay='',pdF='todos',pdQ='',pdTimer=null,pdLast=0,pdSeen=null;const pdNew=new Set(),pdOpen=new Set();let pdSel=null;
-const PDV=[['fila','Pendências','bell'],['agenda','Agenda','cal'],['hospedes','Hóspedes','key'],['historico','Histórico','clock']];
+const PDV=[['fila','Pendências','bell'],['agenda','Agenda','cal'],['comandas','Comandas','list'],['historico','Histórico','clock']];
 const PD_ST={servico:{pendente:'Aguardando',confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado'},mercado:{pendente:'A pagar',pago:'Pago',cancelado:'Cancelada'},pagamento:{pendente:'Conferir no banco',pago:'Conferido',cancelado:'Não recebido'}};
 const PD_T={servico:['bell','Serviço'],mercado:['cart','Mercadinho'],pagamento:['pix','PIX']};
 const pdIni=n=>{const w=String(n||'H').trim().split(/\s+/).filter(Boolean);return ((w[0]||'H')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()};
@@ -2081,7 +2126,7 @@ function pdStats(){const hoje=ymd(new Date()),L=pedCache,sv=L.filter(p=>p.tipo==
  const atras=sv.filter(p=>(p.status==='pendente'||p.status==='confirmado')&&p.d<hoje).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
  const pix=L.filter(p=>p.tipo==='pagamento'&&p.status==='pendente');
  const conf=new Set(pix.flatMap(p=>p.refs||[]));
- const aberto=L.filter(p=>p.tipo==='mercado'&&p.status==='pendente'&&!conf.has(p.id));
+ const aberto=L.filter(p=>(p.tipo==='mercado'&&p.status==='pendente'&&!conf.has(p.id))||(p.tipo==='servico'&&(p.status==='confirmado'||p.status==='concluido')&&!p.pg));
  const n=new Date(),nowM=n.getHours()*60+n.getMinutes();
  const prox=hojeL.find(p=>{if(p.status==='concluido')return false;const [h,m]=String(p.h||'0:0').split(':').map(Number);return h*60+m>=nowM-30});
  return {hoje,hojeL,aconf,atras,pix,conf,aberto,prox,acao:aconf.length+pix.length+atras.length}}
@@ -2103,7 +2148,7 @@ function pdHero(S){const n=new Date(),h=n.getHours(),saud=h<12?'Bom dia':h<18?'B
  return `<div class="pd-hero"><svg class="pd-leaf" viewBox="0 0 200 200"><use href="#monstera" width="200" height="200"/></svg>
  <div class="pd-top"><div><small>Central de pedidos</small><h3>${saud}!</h3><p>${esc(dt)}</p></div><button class="pd-live" id="pedReload" aria-label="Atualizar agora"><i></i><span>Ao vivo</span>${pdLast?`<em>${new Date(pdLast).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</em>`:''}</button></div>
  <div class="pd-msg${S.acao?' warn':''}">${S.acao?`${I('bell')}<span><b>${S.acao} ${S.acao>1?'itens esperam':'item espera'}</b> por você</span><button data-pdgo="fila">Resolver</button>`:`${I('check')}<span><b>Tudo em dia.</b> Nenhuma pendência agora.</span>`}</div>
- <div class="pd-kpis">${k('agenda','cal','Serviços hoje',S.hojeL.length,S.prox?`próximo às ${esc(S.prox.h)}`:S.hojeL.length?'todos feitos':'dia livre',0)}${k('fila','bell','A confirmar',S.aconf.length,S.aconf.length?'toque para ver':'nenhum',S.aconf.length)}${k('fila','pix','PIX a conferir',brl(pdTot(S.pix)),S.pix.length?`${S.pix.length} aviso${S.pix.length>1?'s':''} de pagamento`:'nenhum',S.pix.length)}${k('hospedes','cart','A receber',brl(pdTot(S.aberto)),nh?`${nh} hóspede${nh>1?'s':''} com conta aberta`:'nada em aberto',0)}</div></div>`}
+ <div class="pd-kpis">${k('agenda','cal','Serviços hoje',S.hojeL.length,S.prox?`próximo às ${esc(S.prox.h)}`:S.hojeL.length?'todos feitos':'dia livre',0)}${k('fila','bell','A confirmar',S.aconf.length,S.aconf.length?'toque para ver':'nenhum',S.aconf.length)}${k('fila','pix','PIX a conferir',brl(pdTot(S.pix)),S.pix.length?`${S.pix.length} aviso${S.pix.length>1?'s':''} de pagamento`:'nenhum',S.pix.length)}${k('comandas','cart','A receber',brl(pdTot(S.aberto)),nh?`${nh} hóspede${nh>1?'s':''} com conta aberta`:'nada em aberto',0)}</div></div>`}
 function pdEmpty(ic,t,s){return `<div class="pd-empty"><div class="ring">${I(ic)}</div><b>${t}</b><p>${s}</p></div>`}
 function pdFila(S){const sec=(ic,t,sub,l)=>l.length?`<section class="pd-sec"><h5>${I(ic)}${t}<span>${l.length}</span></h5>${sub?`<p>${sub}</p>`:''}${l.map(p=>pdCard(p)).join('')}</section>`:'';
  const hj=S.hojeL.filter(p=>p.status==='confirmado');
@@ -2120,11 +2165,6 @@ function pdBulkBar(){let b=$('#pdBulk');const bx=$('#pedBox');if(!bx)return;
  const l=[...pdSel].map(id=>pedCache.find(x=>x.id===id)).filter(Boolean),ok=l.filter(pdBaixaSt);
  b.innerHTML=`<div class="bk-i"><b>${l.length} pedido${l.length>1?'s':''}</b><span>${brl(pdTot(l))}</span></div><button class="bk-del" data-pdbulk="del" aria-label="Excluir selecionados">${I('trash')}</button><button class="bk-ok" data-pdbulk="baixa"${ok.length?'':' disabled'}>${I('check')}Dar baixa${ok.length&&ok.length<l.length?` (${ok.length})`:''}</button>`;
  b.classList.add('on')}
-async function pdApply(items){const ch=[];
- items.forEach(([p,st])=>{ch.push([p,p.status]);p.status=st;if(p.tipo==='pagamento'&&st==='pago')(p.refs||[]).forEach(r=>{const c=pedCache.find(x=>x.id===r);if(c&&c.status==='pendente'){ch.push([c,c.status]);c.status='pago'}})});
- renderPed();
- try{for(const [p,st] of items){await store.updPedido(p.id,{status:st});if(p.tipo==='pagamento'&&st==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await store.updPedido(r,{status:'pago'}).catch(()=>{})}return true}
- catch(err){ch.reverse().forEach(([c,s])=>c.status=s);renderPed();toast('Erro: '+(err.message||err));return false}}
 async function pdBulk(act){if(!pdSel||!pdSel.size)return;const l=[...pdSel].map(id=>pedCache.find(x=>x.id===id)).filter(Boolean);
  if(act==='del'){if(!(await ask(`Excluir ${l.length} pedido${l.length>1?'s':''}? Isso não pode ser desfeito.`,'Excluir')))return;
   try{for(const p of l){await store.delPedido(p.id);if(p.ag)await store.delAgenda(p.ag).catch(()=>{})}const ids=new Set(l.map(p=>p.id));pedCache=pedCache.filter(p=>!ids.has(p.id));pdSel=null;renderPed();toast(`${l.length} pedido${l.length>1?'s':''} excluído${l.length>1?'s':''}`)}catch(err){toast('Erro: '+(err.message||err));loadPedidos(true)}return}
@@ -2133,11 +2173,6 @@ async function pdBulk(act){if(!pdSel||!pdSel.size)return;const l=[...pdSel].map(
  const det=[nC?`${nC} compra${nC>1?'s':''}/PIX como pago${nC>1?'s':''}`:'',nS?`${nS} serviço${nS>1?'s':''} como concluído${nS>1?'s':''}`:''].filter(Boolean).join(' e ');
  if(!(await ask(`Dar baixa em ${it.length} pedido${it.length>1?'s':''} (${brl(pdTot(it.map(x=>x[0])))})? Ficam marcados ${det}.`,'Dar baixa')))return;
  pdSel=null;if(await pdApply(it))toast(`Baixa feita em ${it.length} pedido${it.length>1?'s':''} ✓`)}
-async function pdQuitar(k){const l=pedCache.filter(p=>pdHosp(p)===k&&p.status==='pendente'&&(p.tipo==='mercado'||p.tipo==='pagamento'));
- if(!l.length){toast('Nada em aberto nesta comanda');return}
- const mc=l.filter(p=>p.tipo==='mercado'),tot=pdTot(mc);
- if(!(await ask(`Dar baixa na comanda inteira de ${k}? ${mc.length} compra${mc.length>1?'s':''} (${brl(tot)}) ficam pagas${l.length>mc.length?' e os avisos de PIX ficam conferidos':''}.`,'Quitar comanda')))return;
- if(await pdApply(l.map(p=>[p,'pago'])))toast(`Comanda de ${(l[0].nome||'hóspede')} quitada ✓`)}
 function pdAgenda(S){const V=DATA.servicos||{},hs=String(V.horarios||'').split(/[,;\s]+/).filter(x=>/^\d{1,2}:\d{2}$/.test(x)).map(x=>x.padStart(5,'0'));
  const n=Math.max(7,Math.min(60,parseInt(V.prazo)||14)),t=new Date();t.setHours(12,0,0,0);const days=[];
  for(let i=-3;i<n;i++){const d=new Date(t);d.setDate(t.getDate()+i);days.push(d)}
@@ -2156,17 +2191,6 @@ function pdAgenda(S){const V=DATA.servicos||{},hs=String(V.horarios||'').split(/
  return `<div class="pd-strip" id="pdStrip">${strip}</div><div class="pd-legend"><span><i class="pendente"></i>aguardando</span><span><i class="confirmado"></i>confirmado</span><span><i class="concluido"></i>feito</span></div>
  <div class="pd-dayh"><b>${esc(lbl)}</b><span>${cnt?`${cnt} atendimento${cnt>1?'s':''} · ${brl(tot)}`:open?'Nenhum agendamento':''}</span></div>
  ${rows?`<div class="tl">${rows}</div>`:pdEmpty('cal','Dia sem atendimento',open?'Nenhum horário configurado. Defina os horários na aba Serviços.':'Este dia da semana está fechado na aba Serviços.')}`}
-function pdHospedes(S){const g=new Map();
- pedCache.forEach(p=>{const k=pdHosp(p);if(!g.has(k))g.set(k,{k,nome:p.nome||'Hóspede',suite:p.suite||'',l:[],ab:0,conf:0,pago:0,ult:0});const o=g.get(k);o.l.push(p);o.ult=Math.max(o.ult,p.criado||0);
-  if(p.tipo==='mercado'&&p.status==='pendente'){if(S.conf.has(p.id))o.conf+=num(p.total);else o.ab+=num(p.total)}
-  if(p.tipo==='mercado'&&p.status==='pago')o.pago+=num(p.total)});
- const arr=[...g.values()].sort((a,b)=>((b.ab+b.conf)>0)-((a.ab+a.conf)>0)||b.ult-a.ult);
- if(!arr.length)return pdEmpty('key','Nenhum hóspede ainda','Quando alguém pedir um serviço ou comprar no mercadinho, a conta dele aparece aqui.');
- const tAb=arr.reduce((t,o)=>t+o.ab,0),tCf=arr.reduce((t,o)=>t+o.conf,0);
- return `<div class="pd-tot3"><div><small>A receber</small><b>${brl(tAb)}</b></div><div><small>PIX a conferir</small><b>${brl(tCf)}</b></div><div><small>Hóspedes</small><b>${arr.length}</b></div></div>`+arr.map(o=>`<details class="hg" data-k="${esc(o.k)}"${pdOpen.has(o.k)?' open':''}><summary><div class="av lg">${esc(pdIni(o.nome))}</div><div class="hg-n"><b>${esc(o.nome)}</b><span>${o.suite?esc(pdSu(o.suite))+' · ':''}${esc(pdAgo(o.ult))}</span></div><div class="hg-v">${o.ab?`<b class="due">${brl(o.ab)}</b><small>em aberto</small>`:o.conf?`<b class="wait">${brl(o.conf)}</b><small>conferir PIX</small>`:`<b class="ok">${I('check')}</b><small>quitado</small>`}</div><span class="hg-ch">${I('chev')}</span></summary>
- <div class="hg-b"><div class="hg-sum"><div class="a"><small>Em aberto</small><b>${brl(o.ab)}</b></div><div class="c"><small>PIX a conferir</small><b>${brl(o.conf)}</b></div><div class="p"><small>Pago</small><b>${brl(o.pago)}</b></div></div>
- <div class="hg-tl">${o.l.slice().sort((a,b)=>(b.criado||0)-(a.criado||0)).map(p=>`<button class="hg-i" data-pdm="${esc(p.id)}"><span class="ti t-${esc(p.tipo)}">${I((PD_T[p.tipo]||['list'])[0])}</span><span class="m"><b>${p.tipo==='servico'?'Serviço · '+esc(dataLeg(p.d,p.h)):p.tipo==='pagamento'?'PIX enviado · '+esc(pdAgo(p.criado)):'Compra · '+esc(pdAgo(p.criado))}</b><small>${esc(pdItens(p))}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${esc(p.status)}">${esc((PD_ST[p.tipo]||{})[p.status]||p.status)}</span></span></button>`).join('')}</div>
- ${o.ab+o.conf>0?`<button class="act" data-pdquit="${esc(o.k)}" style="width:100%;margin-bottom:8px">${I('check')}Dar baixa na comanda inteira</button>`:''}<button class="act gold" data-pdcopy="${esc(o.k)}" style="width:100%">${I('copy')}Copiar comanda para o WhatsApp</button></div></details>`).join('')}
 function pdHistList(){const q=pdQ.trim().toLowerCase();
  const l=pedCache.filter(p=>(pdF==='todos'||p.tipo===pdF)&&(!q||`${p.nome} ${p.suite} ${pdItens(p)}`.toLowerCase().includes(q))).sort((a,b)=>(b.criado||0)-(a.criado||0));
  if(!l.length)return pdEmpty('list','Nada encontrado',q?'Tente outro nome, suíte ou item.':'Ainda não há pedidos deste tipo.');
@@ -2182,10 +2206,11 @@ function renderPed(anim){const bx=$('#pedBox');if(!bx)return;const S=pdStats();
  const seg=$('#pdSeg');seg.style.setProperty('--i',PDV.findIndex(v=>v[0]===pdView));
  seg.querySelectorAll('[data-pdv]').forEach(b=>{b.classList.toggle('on',b.dataset.pdv===pdView);let e=b.querySelector('em');const n=b.dataset.pdv==='fila'?S.acao:0;if(n){if(!e){e=document.createElement('em');b.appendChild(e)}e.textContent=n}else if(e)e.remove()});
  const body=$('#pdBody'),old=$('#pdStrip'),sx=old?old.scrollLeft:null;
- body.innerHTML=pdView==='agenda'?pdAgenda(S):pdView==='hospedes'?pdHospedes(S):pdView==='historico'?pdHist():pdFila(S);
+ body.innerHTML=pdView==='agenda'?pdAgenda(S):pdView==='comandas'?pdComandas(S):pdView==='historico'?pdHist():pdFila(S);
  if(anim){body.classList.remove('in');void body.offsetWidth;body.classList.add('in')}
  const st=$('#pdStrip');if(st){const on=st.querySelector('.on');if(sx!=null&&!anim)st.scrollLeft=sx;if(on){const to=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2;if(sx==null||anim)st.scrollLeft=to;else st.scrollTo({left:to,behavior:'smooth'})}}
  body.querySelectorAll('details.hg').forEach(d=>d.addEventListener('toggle',()=>{d.open?pdOpen.add(d.dataset.k):pdOpen.delete(d.dataset.k)}));
+ ['pdIni','pdFim'].forEach(id=>{const el=$('#'+id);if(el)el.onchange=()=>{if(!el.value)return;if(id==='pdIni'){pdIniD=el.value;if(pdFimD&&pdFimD<pdIniD)pdFimD=pdIniD}else{pdFimD=el.value;if(pdIniD&&pdIniD>pdFimD)pdIniD=pdFimD}renderPed()}});
  const q=$('#pdQ');if(q)q.oninput=()=>{pdQ=q.value;$('#pdList').innerHTML=pdHistList()};
  pdBulkBar();pdBadge();if(pdNew.size)setTimeout(()=>pdNew.clear(),5000)}
 async function loadPedidos(silent){const bx=$('#pedBox');if(!bx)return;const lv=$('#pedReload');if(lv)lv.classList.add('spin');
@@ -2209,21 +2234,118 @@ async function pdSet(id,st,el){const p=pedCache.find(x=>x.id===id);if(!p||p.stat
   const M={confirmado:'Atendimento confirmado ✓',concluido:'Serviço marcado como feito ✓',pago:p.tipo==='pagamento'?'PIX conferido — compras quitadas ✓':'Marcado como pago ✓',cancelado:p.tipo==='servico'?'Horário liberado':'Marcado como não recebido',pendente:'Pedido reaberto'};
   toast(M[st]||'Status atualizado ✓')}
  catch(err){p.status=old;ch.forEach(([c,s])=>c.status=s);renderPed();toast('Erro: '+(err.message||err))}}
+/* ===== Comandas por suíte e período ===== */
+let pdSuite='',pdPer='mes',pdIniD='',pdFimD='';
+const pdSuKey=x=>{const m=String(x||'').match(/\d+/);return m?String(+m[0]):String(x||'').trim().toLowerCase()};
+const pdSuNome=k=>{const s=(DATA.suites||[]).find(x=>pdSuKey(x)===k);return s?'Suíte '+s:(k?'Suíte '+k:'Sem suíte')};
+const pdDateOf=p=>p.tipo==='servico'&&p.d?p.d:ymd(new Date(p.criado||0));
+function pdRange(){const t=new Date();t.setHours(12,0,0,0);const h=ymd(t);
+ if(pdPer==='hoje')return [h,h,'Hoje'];
+ if(pdPer==='7'){const a=new Date(t);a.setDate(t.getDate()-6);return [ymd(a),h,'Últimos 7 dias']}
+ if(pdPer==='mes'){const a=new Date(t.getFullYear(),t.getMonth(),1,12),b=new Date(t.getFullYear(),t.getMonth()+1,0,12);return [ymd(a),ymd(b),t.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})]}
+ if(pdPer==='ant'){const a=new Date(t.getFullYear(),t.getMonth()-1,1,12),b=new Date(t.getFullYear(),t.getMonth(),0,12);return [ymd(a),ymd(b),a.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})]}
+ if(pdPer==='custom'){const a=pdIniD||h,b=pdFimD||h;return a<=b?[a,b,'']:[b,a,'']}
+ return ['0000-00-00','9999-99-99','Todo o período']}
+const pdBr=d=>{const [y,m,dd]=String(d).split('-');return `${dd}/${m}/${y}`};
+function pdRangeLbl(){const [a,b,l]=pdRange();if(l)return l.charAt(0).toUpperCase()+l.slice(1);return a===b?pdBr(a):`${pdBr(a)} a ${pdBr(b)}`}
+/* situação de cada linha da comanda: pago | pix (aguardando conferência) | aberto */
+function pdLinhaSt(p,S){if(p.tipo==='mercado')return p.status==='pago'?'pago':S.conf.has(p.id)?'pix':'aberto';return p.pg?'pago':'aberto'}
+const PD_LST={pago:['pago','Pago'],pix:['concluido','PIX a conferir'],aberto:['pendente','Em aberto']};
+function pdComanda(k){const S=pdStats(),[a,b]=pdRange();
+ const inR=p=>{const d=pdDateOf(p);return d>=a&&d<=b},inS=p=>!k||pdSuKey(p.suite)===k;
+ const linhas=pedCache.filter(p=>inS(p)&&inR(p)&&((p.tipo==='mercado'&&p.status!=='cancelado')||(p.tipo==='servico'&&(p.status==='confirmado'||p.status==='concluido')))).sort((x,y)=>(pdDateOf(x)+(x.h||'')).localeCompare(pdDateOf(y)+(y.h||''))||(x.criado||0)-(y.criado||0));
+ const pix=pedCache.filter(p=>inS(p)&&inR(p)&&p.tipo==='pagamento'&&p.status!=='cancelado').sort((x,y)=>(x.criado||0)-(y.criado||0));
+ const t={total:0,pago:0,pix:0,aberto:0};linhas.forEach(p=>{const v=num(p.total),s=pdLinhaSt(p,S);t.total+=v;t[s]+=v});
+ const hosp=[...new Set(linhas.concat(pix).map(p=>p.nome||'Hóspede'))];
+ return {k,linhas,pix,t,hosp,S}}
+function pdComandas(S){const su=(DATA.suites||[]).map(pdSuKey);pedCache.forEach(p=>{const k=pdSuKey(p.suite);if(k&&!su.includes(k))su.push(k)});
+ const chip=(k,top,sub)=>`<button class="cm-s${pdSuite===k?' on':''}" data-pdsu="${esc(k)}"><b>${top}</b><small>${sub}</small></button>`;
+ const PER=[['hoje','Hoje'],['7','7 dias'],['mes','Este mês'],['ant','Mês passado'],['tudo','Tudo'],['custom','Escolher datas']];
+ const [a,b]=pdRange();
+ let h=`<div class="cm-f"><p class="cm-l">${I('key')}Suíte</p><div class="cm-su">${chip('','Todas','visão geral')}${su.map(k=>{const n=(DATA.suites||[]).find(x=>pdSuKey(x)===k)||k;const parts=String(n).split(/\s*[·–—-]\s*/);return chip(k,esc(parts[0]),esc(parts.slice(1).join(' ')||'Suíte'))}).join('')}</div>
+ <p class="cm-l">${I('cal')}Período</p><div class="pd-chips">${PER.map(([k,l])=>`<button data-pdper="${k}" class="${k===pdPer?'on':''}">${l}</button>`).join('')}</div>
+ ${pdPer==='custom'?`<div class="cm-dt"><label><span>De</span><input type="date" id="pdIni" value="${esc(a)}"></label><label><span>Até</span><input type="date" id="pdFim" value="${esc(b)}"></label></div>`:''}</div>`;
+ if(!pdSuite){const rows=su.map(k=>({k,c:pdComanda(k)})).filter(x=>x.c.linhas.length||x.c.pix.length);
+  const T=rows.reduce((t,x)=>{t.total+=x.c.t.total;t.aberto+=x.c.t.aberto+x.c.t.pix;return t},{total:0,aberto:0});
+  h+=`<div class="pd-tot3 cm-t"><div><small>Consumo</small><b>${brl(T.total)}</b></div><div><small>A receber</small><b>${brl(T.aberto)}</b></div><div><small>Suítes</small><b>${rows.length}</b></div></div>`;
+  h+=rows.length?rows.map(({k,c})=>`<button class="cm-card" data-pdsu="${esc(k)}"><span class="cm-n">${esc(k.padStart(2,'0'))}</span><span class="m"><b>${esc(pdSuNome(k))}</b><small>${esc(c.hosp.join(', ')||'—')} · ${c.linhas.length} lançamento${c.linhas.length===1?'':'s'}</small></span><span class="r">${c.t.aberto+c.t.pix?`<b class="due">${brl(c.t.aberto+c.t.pix)}</b><small>a receber</small>`:`<b class="ok">${brl(c.t.total)}</b><small>quitada</small>`}</span>${I('chev')}</button>`).join(''):pdEmpty('list','Nenhum lançamento',`Nada registrado em ${esc(pdRangeLbl().toLowerCase())}.`);
+  return h}
+ const c=pdComanda(pdSuite);
+ h+=`<div class="cm-doc"><div class="cm-head"><div><small>Comanda</small><h4>${esc(pdSuNome(pdSuite))}</h4><p>${esc(pdRangeLbl())}${c.hosp.length?' · '+esc(c.hosp.join(', ')):''}</p></div><span class="cm-badge ${c.t.aberto+c.t.pix?'due':'ok'}">${c.t.aberto+c.t.pix?'Em aberto':'Quitada'}</span></div>`;
+ if(!c.linhas.length&&!c.pix.length)return h+`<div class="cm-none">${I('list')}<span>Nenhum lançamento nesta suíte no período escolhido.</span></div></div>`;
+ let d0='';c.linhas.forEach(p=>{const d=pdDateOf(p),s=pdLinhaSt(p,c.S),L=PD_LST[s];if(d!==d0){d0=d;h+=`<div class="cm-day">${esc(dataLeg(d))}</div>`}
+  h+=`<button class="cm-li" data-pdm="${esc(p.id)}"><span class="ti t-${esc(p.tipo)}">${I(p.tipo==='servico'?'bell':'cart')}</span><span class="m"><b>${p.tipo==='servico'?'Serviço'+(p.h?' · '+esc(p.h):''):'Mercadinho'}</b><small>${esc(pdItens(p))}${c.hosp.length>1?' · '+esc(p.nome||''):''}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${L[0]}">${L[1]}</span></span></button>`});
+ if(c.pix.length)h+=`<div class="cm-day">Pagamentos por PIX</div>`+c.pix.map(p=>`<button class="cm-li" data-pdm="${esc(p.id)}"><span class="ti t-pagamento">${I('pix')}</span><span class="m"><b>PIX de ${esc(p.nome||'hóspede')}</b><small>${esc(new Date(p.criado||0).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${esc(p.status)}">${esc(PD_ST.pagamento[p.status]||p.status)}</span></span></button>`).join('');
+ h+=`<div class="cm-sum"><div><span>Consumo no período</span><b>${brl(c.t.total)}</b></div><div><span>Pago</span><b class="g">${brl(c.t.pago)}</b></div>${c.t.pix?`<div><span>PIX a conferir</span><b class="b">${brl(c.t.pix)}</b></div>`:''}<div class="tot"><span>Em aberto</span><b>${brl(c.t.aberto+c.t.pix)}</b></div></div></div>
+ <div class="cm-acts"><button class="act gold" data-pdpdf style="width:100%">${I('dl')}Baixar PDF da comanda</button>${c.t.aberto+c.t.pix?`<button class="act" data-pdquit style="width:100%">${I('check')}Dar baixa na comanda inteira</button>`:''}<button class="act cm-ghost" data-pdcopy style="width:100%">${I('copy')}Copiar para o WhatsApp</button></div>`;
+ return h}
+async function pdApply(items){const ch=[];
+ items=items.map(([p,x])=>[p,typeof x==='string'?{status:x}:x]);
+ items.forEach(([p,o])=>{const old={};Object.keys(o).forEach(k=>old[k]=p[k]);ch.push([p,old]);Object.assign(p,o);
+  if(p.tipo==='pagamento'&&o.status==='pago')(p.refs||[]).forEach(r=>{const c=pedCache.find(x=>x.id===r);if(c&&c.status==='pendente'){ch.push([c,{status:c.status}]);c.status='pago'}})});
+ renderPed();
+ try{for(const [p,o] of items){await store.updPedido(p.id,o);if(p.tipo==='pagamento'&&o.status==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await store.updPedido(r,{status:'pago'}).catch(()=>{})}return true}
+ catch(err){ch.reverse().forEach(([c,o])=>Object.assign(c,o));renderPed();toast('Erro: '+(err.message||err));return false}}
+async function pdQuitar(){if(!pdSuite)return;const c=pdComanda(pdSuite);
+ const it=c.linhas.filter(p=>pdLinhaSt(p,c.S)!=='pago').map(p=>[p,p.tipo==='servico'?{pg:true}:{status:'pago'}]).concat(c.pix.filter(p=>p.status==='pendente').map(p=>[p,{status:'pago'}]));
+ if(!it.length){toast('Nada em aberto nesta comanda');return}
+ const v=c.t.aberto+c.t.pix,nS=it.filter(x=>x[0].tipo==='servico').length,nM=it.filter(x=>x[0].tipo==='mercado').length;
+ if(!(await ask(`Dar baixa na comanda da ${pdSuNome(pdSuite)} (${pdRangeLbl().toLowerCase()})? ${brl(v)} ficam pagos: ${[nM?`${nM} compra${nM>1?'s':''}`:'',nS?`${nS} serviço${nS>1?'s':''}`:''].filter(Boolean).join(' e ')}.`,'Quitar comanda')))return;
+ if(await pdApply(it))toast(`Comanda da ${pdSuNome(pdSuite)} quitada ✓`)}
+async function pdCopy(){if(!pdSuite)return;const c=pdComanda(pdSuite);
+ const ln=c.linhas.map(p=>`• ${pdBr(pdDateOf(p)).slice(0,5)} — ${p.tipo==='servico'?'Serviço: ':''}${pdItens(p)}: ${brl(p.total)} (${PD_LST[pdLinhaSt(p,c.S)][1].toLowerCase()})`);
+ const txt=`*Tapajós Stay — comanda*\n${pdSuNome(pdSuite)}${c.hosp.length?' · '+c.hosp.join(', '):''}\n${pdRangeLbl()}\n\n${ln.join('\n')}\n\nConsumo: ${brl(c.t.total)}\nPago: ${brl(c.t.pago)}\n*Em aberto: ${brl(c.t.aberto+c.t.pix)}*`;
+ try{await navigator.clipboard.writeText(txt);toast('Comanda copiada — é só colar no WhatsApp')}catch(_){sheet(`<h4>Comanda</h4><p class="help">Selecione e copie o texto:</p><textarea readonly style="width:100%;height:240px;font:14px Outfit,sans-serif">${esc(txt)}</textarea>`)}}
+function pdJsPDF(){if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve(window.jspdf.jsPDF);
+ return new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/jspdf.umd.min.js';s.onload=()=>window.jspdf?res(window.jspdf.jsPDF):rej(new Error('Gerador de PDF indisponível'));s.onerror=()=>rej(new Error('Sem conexão para gerar o PDF'));document.head.appendChild(s)})}
+async function pdPdf(){if(!pdSuite)return;const c=pdComanda(pdSuite);toast('Gerando PDF…');let J;try{J=await pdJsPDF()}catch(e){toast(e.message);return}
+ const doc=new J({unit:'mm',format:'a4'}),W=210,M=16,G=[12,58,35],GD=[246,220,138],GO=[168,120,31],INK=[23,50,37],MU=[93,111,98];
+ const cl=s=>String(s==null?'':s).replace(/\s*·\s*/g,' – ').replace(/[^\x20-\x7E\u00A0-\u00FF–—‘’“”•…]/g,'');
+ const head=()=>{doc.setFillColor(...G);doc.rect(0,0,W,40,'F');doc.setFillColor(...GD);doc.rect(0,40,W,1.2,'F');
+  doc.setFont('times','bold');doc.setFontSize(24);doc.setTextColor(...GD);doc.text('Tapajós Stay',M,19);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(248,241,222);doc.text('GUIA DO HÓSPEDE   |   SANTARÉM – PA',M,26);
+  doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(255,255,255);doc.text('Comanda',W-M,17,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...GD);doc.text(cl(pdSuNome(pdSuite)),W-M,24,{align:'right'});doc.setTextColor(248,241,222);doc.text(cl(pdRangeLbl()),W-M,30,{align:'right'})};
+ head();let y=52;
+ doc.setFontSize(9);doc.setTextColor(...MU);doc.text('HÓSPEDE'+(c.hosp.length>1?'S':''),M,y);doc.text('EMITIDA EM',W-M,y,{align:'right'});
+ doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...INK);doc.text(doc.splitTextToSize(cl(c.hosp.join(', ')||'—'),120),M,y+6);
+ doc.setFont('helvetica','normal');doc.text(new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),W-M,y+6,{align:'right'});
+ y+=18;const X={d:M+3,ds:M+26,v:W-M-34,s:W-M-3},th=()=>{doc.setFillColor(239,227,194);doc.roundedRect(M,y-5.5,W-2*M,9,1.5,1.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...GO);doc.text('DATA',X.d,y);doc.text('DESCRIÇÃO',X.ds,y);doc.text('VALOR',X.v,y,{align:'right'});doc.text('SITUAÇÃO',X.s,y,{align:'right'});y+=9};
+ const brk=h=>{if(y+h>272){doc.addPage();head();y=54;th()}};
+ th();
+ const row=(dt,tit,sub,val,st,stc,i)=>{doc.setFontSize(10);const lines=doc.splitTextToSize(cl(sub),X.v-X.ds-22),h=6+lines.length*4.4;brk(h);
+  if(i%2){doc.setFillColor(250,246,234);doc.rect(M,y-4.5,W-2*M,h,'F')}
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(...MU);doc.text(dt,X.d,y);
+  doc.setFont('helvetica','bold');doc.setTextColor(...INK);doc.text(cl(tit),X.ds,y);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...MU);doc.text(lines,X.ds,y+4.4);
+  doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...INK);doc.text(brl(val),X.v,y,{align:'right'});
+  doc.setFontSize(8.5);doc.setTextColor(...stc);doc.text(st,X.s,y,{align:'right'});y+=h};
+ const SC={pago:[22,96,47],pix:[31,111,176],aberto:[163,53,42]};
+ if(!c.linhas.length){doc.setFont('helvetica','italic');doc.setFontSize(10);doc.setTextColor(...MU);doc.text('Nenhum consumo no período.',X.ds,y+2);y+=10}
+ c.linhas.forEach((p,i)=>{const s=pdLinhaSt(p,c.S);row(pdBr(pdDateOf(p)).slice(0,5),p.tipo==='servico'?'Serviço'+(p.h?' às '+p.h:''):'Mercadinho',pdItens(p)+(c.hosp.length>1?' — '+(p.nome||''):''),p.total,PD_LST[s][1].toUpperCase(),SC[s],i)});
+ if(c.pix.length){y+=4;brk(16);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...GO);doc.text('PAGAMENTOS POR PIX',M,y);y+=6;
+  c.pix.forEach((p,i)=>row(new Date(p.criado||0).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),'PIX de '+(p.nome||'hóspede'),'Aviso de pagamento enviado pelo app',p.total,(PD_ST.pagamento[p.status]||'').toUpperCase(),p.status==='pago'?SC.pago:SC.pix,i))}
+ y+=6;brk(44);const bx=W-M-82;doc.setDrawColor(217,174,76);doc.setLineWidth(.4);doc.setFillColor(255,250,240);doc.roundedRect(bx,y,82,c.t.pix?40:33,2.5,2.5,'FD');
+ let yy=y+8;const tl=(l,v,col,b)=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(b?11:9.5);doc.setTextColor(...(b?INK:MU));doc.text(l,bx+5,yy);doc.setTextColor(...col);doc.text(brl(v),bx+77,yy,{align:'right'});yy+=7};
+ tl('Consumo no período',c.t.total,INK);tl('Pago',c.t.pago,SC.pago);if(c.t.pix)tl('PIX a conferir',c.t.pix,SC.pix);doc.setDrawColor(230,215,170);doc.line(bx+5,yy-4,bx+77,yy-4);yy+=1;tl('EM ABERTO',c.t.aberto+c.t.pix,c.t.aberto+c.t.pix?SC.aberto:SC.pago,true);
+ if(!(c.t.aberto+c.t.pix)){doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(...SC.pago);doc.text('QUITADA',M+4,y+20)}
+ const n=doc.getNumberOfPages(),ct=DATA.contato||{};for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(230,215,170);doc.line(M,283,W-M,283);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MU);doc.text(cl(['Tapajós Stay',ct.phone,ct.email].filter(Boolean).join('   |   ')),M,288);doc.text(`Página ${i} de ${n}`,W-M,288,{align:'right'})}
+ const [a,b]=pdRange(),nome=`Comanda Suite ${pdSuite.padStart(2,'0')} ${a===b?pdBr(a):pdPer==='tudo'?'completa':pdBr(a)+' a '+pdBr(b)}`.replace(/\//g,'-')+'.pdf';
+ const blob=doc.output('blob');
+ if(isIOS&&navigator.canShare){const f=new File([blob],nome,{type:'application/pdf'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nome});return}catch(e){if(e&&e.name==='AbortError')return}}}
+ const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=nome;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('PDF baixado ✓')}
 function pdMore(id){const p=pedCache.find(x=>x.id===id);if(!p)return;const T=PD_T[p.tipo]||['list','Pedido'];
  sheet(`<div class="pm-h"><div class="av lg">${esc(pdIni(p.nome))}</div><div><h4 style="margin:0">${esc(p.nome||'Hóspede')}</h4><p class="help" style="margin:2px 0 0">${T[1]}${p.suite?' · '+esc(p.suite):''}</p></div></div>
  <div class="pm-when">${I(p.tipo==='servico'?'cal':'clock')}<span>${p.tipo==='servico'?esc(dataLeg(p.d,p.h)):'Enviado em '+esc(new Date(p.criado||0).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</span></div>
  <div class="pm-it">${(p.itens||[]).map(i=>`<div><span>${i.q>1?`<b>${i.q}×</b> `:''}${esc(i.n)}</span>${i.v!=null&&i.v!==''?`<span>${brl(num(i.v)*(i.q||1))}</span>`:''}</div>`).join('')||'<div><span>Sem itens</span></div>'}</div>
  <div class="pm-tot"><span>Total</span><b>${brl(p.total)}</b></div>${p.obs?`<p class="pq-obs">“${esc(p.obs)}”</p>`:''}
  <p class="pm-l">Situação</p><div class="pm-st">${Object.entries(PD_ST[p.tipo]||{}).map(([k,l])=>`<button class="${k===p.status?'on':''}" data-pmst="${k}"><span class="stt ${k}">${l}</span>${k===p.status?I('check'):''}</button>`).join('')}</div>
+ ${p.tipo==='servico'?`<p class="pm-l">Pagamento</p><div class="pm-st"><button class="${p.pg?'':'on'}" data-pmpg="0"><span class="stt pendente">Em aberto</span>${p.pg?'':I('check')}</button><button class="${p.pg?'on':''}" data-pmpg="1"><span class="stt pago">Pago</span>${p.pg?I('check'):''}</button></div>`:''}
  <button class="act danger" id="pmDel" style="width:100%;margin-top:16px;background:#fff;border:1px solid">${I('trash')}Excluir pedido</button>`);
  $('#sheet').querySelectorAll('[data-pmst]').forEach(b=>b.onclick=()=>{if(b.dataset.pmst===p.status){closeSheet();return}closeSheet();pdSet(id,b.dataset.pmst)});
+ $('#sheet').querySelectorAll('[data-pmpg]').forEach(b=>b.onclick=async()=>{const v=b.dataset.pmpg==='1';closeSheet();if(!!p.pg===v)return;if(await pdApply([[p,{pg:v}]]))toast(v?'Serviço marcado como pago ✓':'Serviço voltou para em aberto')});
  $('#pmDel').onclick=async()=>{if(!(await ask(`Excluir o pedido de ${p.nome||'hóspede'}? Isso não pode ser desfeito.`,'Excluir')))return;
   try{await store.delPedido(p.id);if(p.ag)await store.delAgenda(p.ag).catch(()=>{});pedCache=pedCache.filter(x=>x.id!==p.id);renderPed();toast('Pedido excluído')}catch(err){toast('Erro: '+(err.message||err))}}}
-async function pdCopy(k){const S=pdStats(),l=pedCache.filter(p=>pdHosp(p)===k);let ab=0;
- const mc=l.filter(p=>p.tipo==='mercado'&&p.status!=='cancelado').sort((a,b)=>(a.criado||0)-(b.criado||0)).map(p=>{const s=p.status==='pago'?'pago':S.conf.has(p.id)?'PIX enviado':'em aberto';if(s==='em aberto')ab+=num(p.total);return `• ${new Date(p.criado||0).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} — ${pdItens(p)}: ${brl(p.total)} (${s})`});
- const sv=l.filter(p=>p.tipo==='servico'&&p.status!=='cancelado').map(p=>`• ${dataLeg(p.d,p.h)} — ${pdItens(p)}: ${brl(p.total)} (${PD_ST.servico[p.status]||p.status})`);
- const txt=`*Tapajós Stay — sua comanda*\n${k}\n\n${mc.length?'*Mercadinho*\n'+mc.join('\n')+'\n\n':''}${sv.length?'*Serviços*\n'+sv.join('\n')+'\n\n':''}*Em aberto: ${brl(ab)}*`;
- try{await navigator.clipboard.writeText(txt);toast('Comanda copiada — é só colar no WhatsApp')}catch(_){sheet(`<h4>Comanda</h4><p class="help">Selecione e copie o texto:</p><textarea readonly style="width:100%;height:240px;font:14px Outfit,sans-serif">${esc(txt)}</textarea>`)}}
 async function saveAll(){
  const btn=$('#sbSave');btn.disabled=true;$('#sbSt').textContent='Salvando…';
  try{await store.save(draft);DATA=clone(draft);LS.set('ts-cache',JSON.stringify(DATA));setDirty(false);renderHome();toast('Alterações salvas ✓')}
@@ -2269,14 +2391,17 @@ async function adminClick(e){
   if(pdSel){const it=t.closest('#pdBody [data-pid]');if(it&&!t.closest('.pd-selbar')){const id=it.dataset.pid;pdSel.has(id)?pdSel.delete(id):pdSel.add(id);it.classList.toggle('picked',pdSel.has(id));const sb=$('.pd-selbar.on span');if(sb)sb.innerHTML=pdSel.size?`<b>${pdSel.size}</b> selecionado${pdSel.size>1?'s':''}`:'Toque nos pedidos para marcar';pdBulkBar();return true}}
   const q_s=t.closest('[data-pdsel]');if(q_s){const a=q_s.dataset.pdsel;if(a==='on')pdSel=new Set();else if(a==='off')pdSel=null;else{const ids=[...document.querySelectorAll('#pdBody [data-pid]')].map(x=>x.dataset.pid);pdSel=pdSel&&ids.every(i=>pdSel.has(i))?new Set():new Set(ids)}renderPed();return true}
   const q_b=t.closest('[data-pdbulk]');if(q_b){pdBulk(q_b.dataset.pdbulk);return true}
-  const q_q=t.closest('[data-pdquit]');if(q_q){pdQuitar(q_q.dataset.pdquit);return true}
+  const q_q=t.closest('[data-pdquit]');if(q_q){pdQuitar();return true}
+  const q_su=t.closest('[data-pdsu]');if(q_su){pdSuite=q_su.dataset.pdsu;renderPed();if(pdSuite){const f=$('.cm-doc');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}return true}
+  const q_p=t.closest('[data-pdper]');if(q_p){if(q_p.dataset.pdper==='custom'&&pdPer!=='custom'){const r=pdRange();pdIniD=r[0]>'0000-00-00'?r[0]:ymd(new Date());pdFimD=r[1]<'9999'?r[1]:ymd(new Date())}pdPer=q_p.dataset.pdper;renderPed();return true}
+  if(t.closest('[data-pdpdf]')){pdPdf();return true}
   const q_v=t.closest('[data-pdv]');if(q_v){if(pdView!==q_v.dataset.pdv){pdView=q_v.dataset.pdv;pdSel=null;renderPed(true)}return true}
   const q_g=t.closest('[data-pdgo]');if(q_g){pdView=q_g.dataset.pdgo;pdSel=null;if(pdView==='agenda')pdDay=ymd(new Date());renderPed(true);const sg=$('#pdSeg');if(sg)sg.scrollIntoView({behavior:'smooth',block:'start'});return true}
   const q_d=t.closest('[data-pdday]');if(q_d){pdDay=q_d.dataset.pdday;renderPed();return true}
   const q_a=t.closest('[data-pda]');if(q_a){pdSet(q_a.dataset.pda,q_a.dataset.st,q_a);return true}
   const q_m=t.closest('[data-pdm]');if(q_m){pdMore(q_m.dataset.pdm);return true}
   const q_f=t.closest('[data-pdf]');if(q_f){pdF=q_f.dataset.pdf;renderPed();return true}
-  const q_c=t.closest('[data-pdcopy]');if(q_c){pdCopy(q_c.dataset.pdcopy);return true}
+  const q_c=t.closest('[data-pdcopy]');if(q_c){pdCopy();return true}
   const pd=t.closest('[data-pdel]');if(pd){const p=pedCache.find(x=>x.id===pd.dataset.pdel);if(!p||!(await ask(`Excluir o pedido de ${p.nome||'hóspede'}?`,'Excluir')))return true;try{await store.delPedido(p.id);if(p.ag)await store.delAgenda(p.ag).catch(()=>{});toast('Pedido excluído')}catch(err){toast('Erro: '+(err.message||err))}loadPedidos();return true}
  if(t.closest('#sbSave')){saveAll();return true}
  if(t.closest('#sbUndo')){if(await ask('Descartar todas as alterações não salvas?','Descartar')){draft=clone(DATA);setDirty(false);renderAdmin()}return true}
