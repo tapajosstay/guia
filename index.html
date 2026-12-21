@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261221.084059">
+<meta name="versao" content="20261221.085650">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -987,6 +987,34 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .hg-n span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hg-ch .i{transform:rotate(-90deg)}.hg[open] .hg-ch{transform:rotate(90deg)}
 .tl .pq-r small{display:none}
+
+/* baixa em massa */
+.pd-selbar{display:flex;align-items:center;gap:10px;margin-top:16px;font:13px Outfit,sans-serif;color:var(--muted)}
+.pd-selbar button{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid #cdbb8a;background:#fffaf0;font:600 13px Outfit,sans-serif;color:var(--g8)}
+.pd-selbar button .i{width:16px;height:16px}
+.pd-selbar.on{padding:6px 6px 6px 14px;border-radius:999px;background:var(--g8);color:var(--cream);box-shadow:0 10px 20px -12px rgba(7,42,24,.8)}
+.pd-selbar.on span{flex:1}.pd-selbar.on b{color:var(--gold2);font-size:15px}
+.pd-selbar.on button{border:0;background:rgba(246,220,138,.16);color:var(--gold2)}
+.pd-selbar.on button[data-pdsel=off]{width:38px;padding:0;justify-content:center}
+.av,.ti{position:relative}
+.pck{position:absolute;inset:-2px;border-radius:inherit;display:grid;place-items:center;background:#fff;border:2px solid #cdbb8a;color:transparent;opacity:0;transform:scale(.6);transition:.22s cubic-bezier(.2,1.3,.4,1)}
+.pck .i{width:20px;height:20px}
+.selm .pck{opacity:1;transform:none}
+.picked .pck{background:linear-gradient(160deg,#21814c,#0f4a2c);border-color:#0f4a2c;color:#fff}
+.pq.selm,.pr.selm{cursor:pointer;transition:box-shadow .2s,border-color .2s,transform .15s}
+.pq.selm .pq-a,.pq.selm .pq-more{display:none}
+.pq.selm:active,.pr.selm:active{transform:scale(.98)}
+.pq.picked,.pr.picked{border-color:#2f9a62;box-shadow:0 0 0 2px rgba(47,154,98,.35),0 10px 24px -18px rgba(12,58,35,.55);background:#f6fbf7}
+.pd-bulk{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:11;margin-top:14px;display:none;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:20px;background:linear-gradient(160deg,#165c37,#072a18);border:1px solid rgba(217,174,76,.5);box-shadow:0 18px 36px -12px rgba(0,0,0,.55);color:var(--cream);}
+.pd-bulk.on{display:flex;animation:pdUp .35s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes pdUp{from{transform:translateY(30px);opacity:0}}
+.bk-i{flex:1;min-width:0;display:flex;flex-direction:column}
+.bk-i b{font:700 15px Outfit,sans-serif;color:#fff}.bk-i span{font:600 13px Outfit,sans-serif;color:var(--gold2)}
+.bk-del{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#f3b1a8;border:1px solid rgba(243,177,168,.35)}
+.bk-del .i{width:19px;height:19px}
+.bk-ok{display:inline-flex;align-items:center;gap:7px;height:46px;padding:0 18px;border-radius:14px;background:var(--goldg);color:#33240a;font:700 15px Outfit,sans-serif;box-shadow:0 8px 18px -10px rgba(217,174,76,.9)}
+.bk-ok .i{width:18px;height:18px}
+.bk-ok:disabled{opacity:.45}
 </style>
 <div class="ptr" id="ptr" aria-hidden="true"><div class="ptr-c"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg></div><span id="ptrT"></span></div>
 <div class="toast" id="toast"></div>
@@ -2037,7 +2065,7 @@ async function aStreetFind(i){const r=aRefs()[i];if(!r||!aSMap)return;toast('Bus
  catch(e){toast('Busca indisponível agora. Posicione arrastando o pino.')}}
 
 /* ===== Central de pedidos (painel do anfitrião) ===== */
-let pdView='fila',pdDay='',pdF='todos',pdQ='',pdTimer=null,pdLast=0,pdSeen=null;const pdNew=new Set(),pdOpen=new Set();
+let pdView='fila',pdDay='',pdF='todos',pdQ='',pdTimer=null,pdLast=0,pdSeen=null;const pdNew=new Set(),pdOpen=new Set();let pdSel=null;
 const PDV=[['fila','Pendências','bell'],['agenda','Agenda','cal'],['hospedes','Hóspedes','key'],['historico','Histórico','clock']];
 const PD_ST={servico:{pendente:'Aguardando',confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado'},mercado:{pendente:'A pagar',pago:'Pago',cancelado:'Cancelada'},pagamento:{pendente:'Conferir no banco',pago:'Conferido',cancelado:'Não recebido'}};
 const PD_T={servico:['bell','Serviço'],mercado:['cart','Mercadinho'],pagamento:['pix','PIX']};
@@ -2065,8 +2093,8 @@ function pdCard(p,acts=true){const T=PD_T[p.tipo]||['list',''],st=p.status,hoje=
  const quando=p.tipo==='servico'?`${p.d===hoje?'Hoje':esc(dataLeg(p.d))} · ${esc(p.h||'')}`:esc(pdAgo(p.criado));
  const itens=(p.itens||[]).map(i=>`<span class="pchip">${i.q>1?`<b>${i.q}×</b> `:''}${esc(i.n)}</span>`).join('');
  const a=acts?pdActs(p):'';
- return `<article class="pq t-${esc(p.tipo)} s-${esc(st)}${pdNew.has(p.id)?' novo':''}" data-pid="${esc(p.id)}">
- <div class="pq-h"><div class="av">${esc(pdIni(p.nome))}</div><div class="pq-who"><b>${esc(p.nome||'Hóspede')}</b><span>${I(T[0])}${T[1]}${p.suite?' · '+esc(pdSu(p.suite)):''}</span></div><div class="pq-r"><span class="stt ${esc(st)}">${esc((PD_ST[p.tipo]||{})[st]||st)}</span><small>${quando}</small></div></div>
+ return `<article class="pq t-${esc(p.tipo)} s-${esc(st)}${pdNew.has(p.id)?' novo':''}${pdSel?' selm':''}${pdSel&&pdSel.has(p.id)?' picked':''}" data-pid="${esc(p.id)}">
+ <div class="pq-h"><div class="av">${esc(pdIni(p.nome))}<span class="pck">${I('check')}</span></div><div class="pq-who"><b>${esc(p.nome||'Hóspede')}</b><span>${I(T[0])}${T[1]}${p.suite?' · '+esc(pdSu(p.suite)):''}</span></div><div class="pq-r"><span class="stt ${esc(st)}">${esc((PD_ST[p.tipo]||{})[st]||st)}</span><small>${quando}</small></div></div>
  ${itens?`<div class="pq-it">${itens}</div>`:''}${p.obs?`<p class="pq-obs">“${esc(p.obs)}”</p>`:''}
  <div class="pq-f"><b class="pq-tot">${brl(p.total)}</b><button class="pq-more" data-pdm="${esc(p.id)}" aria-label="Mais opções"><i></i><i></i><i></i></button></div>${a?`<div class="pq-a">${a}</div>`:''}</article>`}
 function pdHero(S){const n=new Date(),h=n.getHours(),saud=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
@@ -2083,7 +2111,33 @@ function pdFila(S){const sec=(ic,t,sub,l)=>l.length?`<section class="pd-sec"><h5
   +sec('bell','Serviços para confirmar','O hóspede acompanha a resposta em “Minhas solicitações”.',S.aconf)
   +sec('cal','Agenda de hoje','Marque como feito quando terminar.',hj)
   +sec('alert','Ficaram para trás','Serviços de dias anteriores que ainda não foram finalizados.',S.atras);
- return h||pdEmpty('check','Tudo em dia!','Nenhum pedido esperando por você. Os novos aparecem aqui sozinhos.')}
+ return h?pdSelBar()+h:pdEmpty('check','Tudo em dia!','Nenhum pedido esperando por você. Os novos aparecem aqui sozinhos.')}
+function pdSelBar(){return pdSel?`<div class="pd-selbar on"><span>${pdSel.size?`<b>${pdSel.size}</b> selecionado${pdSel.size>1?'s':''}`:'Toque nos pedidos para marcar'}</span><button data-pdsel="all">Marcar todos</button><button data-pdsel="off" aria-label="Sair da seleção">${I('x')}</button></div>`:`<div class="pd-selbar"><button data-pdsel="on">${I('check')}Selecionar vários</button><span>para dar baixa de uma vez</span></div>`}
+function pdBaixaSt(p){if(p.tipo==='servico')return p.status==='pendente'||p.status==='confirmado'?'concluido':null;return p.status==='pendente'?'pago':null}
+function pdBulkBar(){let b=$('#pdBulk');const bx=$('#pedBox');if(!bx)return;
+ if(!pdSel||!pdSel.size){if(b)b.classList.remove('on');return}
+ if(!b){b=document.createElement('div');b.id='pdBulk';b.className='pd-bulk';bx.appendChild(b)}
+ const l=[...pdSel].map(id=>pedCache.find(x=>x.id===id)).filter(Boolean),ok=l.filter(pdBaixaSt);
+ b.innerHTML=`<div class="bk-i"><b>${l.length} pedido${l.length>1?'s':''}</b><span>${brl(pdTot(l))}</span></div><button class="bk-del" data-pdbulk="del" aria-label="Excluir selecionados">${I('trash')}</button><button class="bk-ok" data-pdbulk="baixa"${ok.length?'':' disabled'}>${I('check')}Dar baixa${ok.length&&ok.length<l.length?` (${ok.length})`:''}</button>`;
+ b.classList.add('on')}
+async function pdApply(items){const ch=[];
+ items.forEach(([p,st])=>{ch.push([p,p.status]);p.status=st;if(p.tipo==='pagamento'&&st==='pago')(p.refs||[]).forEach(r=>{const c=pedCache.find(x=>x.id===r);if(c&&c.status==='pendente'){ch.push([c,c.status]);c.status='pago'}})});
+ renderPed();
+ try{for(const [p,st] of items){await store.updPedido(p.id,{status:st});if(p.tipo==='pagamento'&&st==='pago'&&Array.isArray(p.refs))for(const r of p.refs)await store.updPedido(r,{status:'pago'}).catch(()=>{})}return true}
+ catch(err){ch.reverse().forEach(([c,s])=>c.status=s);renderPed();toast('Erro: '+(err.message||err));return false}}
+async function pdBulk(act){if(!pdSel||!pdSel.size)return;const l=[...pdSel].map(id=>pedCache.find(x=>x.id===id)).filter(Boolean);
+ if(act==='del'){if(!(await ask(`Excluir ${l.length} pedido${l.length>1?'s':''}? Isso não pode ser desfeito.`,'Excluir')))return;
+  try{for(const p of l){await store.delPedido(p.id);if(p.ag)await store.delAgenda(p.ag).catch(()=>{})}const ids=new Set(l.map(p=>p.id));pedCache=pedCache.filter(p=>!ids.has(p.id));pdSel=null;renderPed();toast(`${l.length} pedido${l.length>1?'s':''} excluído${l.length>1?'s':''}`)}catch(err){toast('Erro: '+(err.message||err));loadPedidos(true)}return}
+ const it=l.map(p=>[p,pdBaixaSt(p)]).filter(x=>x[1]);if(!it.length)return;
+ const nS=it.filter(x=>x[0].tipo==='servico').length,nC=it.length-nS;
+ const det=[nC?`${nC} compra${nC>1?'s':''}/PIX como pago${nC>1?'s':''}`:'',nS?`${nS} serviço${nS>1?'s':''} como concluído${nS>1?'s':''}`:''].filter(Boolean).join(' e ');
+ if(!(await ask(`Dar baixa em ${it.length} pedido${it.length>1?'s':''} (${brl(pdTot(it.map(x=>x[0])))})? Ficam marcados ${det}.`,'Dar baixa')))return;
+ pdSel=null;if(await pdApply(it))toast(`Baixa feita em ${it.length} pedido${it.length>1?'s':''} ✓`)}
+async function pdQuitar(k){const l=pedCache.filter(p=>pdHosp(p)===k&&p.status==='pendente'&&(p.tipo==='mercado'||p.tipo==='pagamento'));
+ if(!l.length){toast('Nada em aberto nesta comanda');return}
+ const mc=l.filter(p=>p.tipo==='mercado'),tot=pdTot(mc);
+ if(!(await ask(`Dar baixa na comanda inteira de ${k}? ${mc.length} compra${mc.length>1?'s':''} (${brl(tot)}) ficam pagas${l.length>mc.length?' e os avisos de PIX ficam conferidos':''}.`,'Quitar comanda')))return;
+ if(await pdApply(l.map(p=>[p,'pago'])))toast(`Comanda de ${(l[0].nome||'hóspede')} quitada ✓`)}
 function pdAgenda(S){const V=DATA.servicos||{},hs=String(V.horarios||'').split(/[,;\s]+/).filter(x=>/^\d{1,2}:\d{2}$/.test(x)).map(x=>x.padStart(5,'0'));
  const n=Math.max(7,Math.min(60,parseInt(V.prazo)||14)),t=new Date();t.setHours(12,0,0,0);const days=[];
  for(let i=-3;i<n;i++){const d=new Date(t);d.setDate(t.getDate()+i);days.push(d)}
@@ -2112,15 +2166,15 @@ function pdHospedes(S){const g=new Map();
  return `<div class="pd-tot3"><div><small>A receber</small><b>${brl(tAb)}</b></div><div><small>PIX a conferir</small><b>${brl(tCf)}</b></div><div><small>Hóspedes</small><b>${arr.length}</b></div></div>`+arr.map(o=>`<details class="hg" data-k="${esc(o.k)}"${pdOpen.has(o.k)?' open':''}><summary><div class="av lg">${esc(pdIni(o.nome))}</div><div class="hg-n"><b>${esc(o.nome)}</b><span>${o.suite?esc(pdSu(o.suite))+' · ':''}${esc(pdAgo(o.ult))}</span></div><div class="hg-v">${o.ab?`<b class="due">${brl(o.ab)}</b><small>em aberto</small>`:o.conf?`<b class="wait">${brl(o.conf)}</b><small>conferir PIX</small>`:`<b class="ok">${I('check')}</b><small>quitado</small>`}</div><span class="hg-ch">${I('chev')}</span></summary>
  <div class="hg-b"><div class="hg-sum"><div class="a"><small>Em aberto</small><b>${brl(o.ab)}</b></div><div class="c"><small>PIX a conferir</small><b>${brl(o.conf)}</b></div><div class="p"><small>Pago</small><b>${brl(o.pago)}</b></div></div>
  <div class="hg-tl">${o.l.slice().sort((a,b)=>(b.criado||0)-(a.criado||0)).map(p=>`<button class="hg-i" data-pdm="${esc(p.id)}"><span class="ti t-${esc(p.tipo)}">${I((PD_T[p.tipo]||['list'])[0])}</span><span class="m"><b>${p.tipo==='servico'?'Serviço · '+esc(dataLeg(p.d,p.h)):p.tipo==='pagamento'?'PIX enviado · '+esc(pdAgo(p.criado)):'Compra · '+esc(pdAgo(p.criado))}</b><small>${esc(pdItens(p))}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${esc(p.status)}">${esc((PD_ST[p.tipo]||{})[p.status]||p.status)}</span></span></button>`).join('')}</div>
- <button class="act gold" data-pdcopy="${esc(o.k)}" style="width:100%">${I('copy')}Copiar comanda para o WhatsApp</button></div></details>`).join('')}
+ ${o.ab+o.conf>0?`<button class="act" data-pdquit="${esc(o.k)}" style="width:100%;margin-bottom:8px">${I('check')}Dar baixa na comanda inteira</button>`:''}<button class="act gold" data-pdcopy="${esc(o.k)}" style="width:100%">${I('copy')}Copiar comanda para o WhatsApp</button></div></details>`).join('')}
 function pdHistList(){const q=pdQ.trim().toLowerCase();
  const l=pedCache.filter(p=>(pdF==='todos'||p.tipo===pdF)&&(!q||`${p.nome} ${p.suite} ${pdItens(p)}`.toLowerCase().includes(q))).sort((a,b)=>(b.criado||0)-(a.criado||0));
  if(!l.length)return pdEmpty('list','Nada encontrado',q?'Tente outro nome, suíte ou item.':'Ainda não há pedidos deste tipo.');
  let h='',d0='';l.slice(0,200).forEach(p=>{const d=ymd(new Date(p.criado||0));if(d!==d0){d0=d;h+=`<div class="pr-day">${d===ymd(new Date())?'Hoje':esc(dataLeg(d))}</div>`}
-  h+=`<button class="pr" data-pdm="${esc(p.id)}"><span class="ti t-${esc(p.tipo)}">${I((PD_T[p.tipo]||['list'])[0])}</span><span class="m"><b>${esc(p.nome||'Hóspede')}${p.suite?` <i>· ${esc(pdSu(p.suite))}</i>`:''}</b><small>${p.tipo==='servico'?esc(dataLeg(p.d,p.h))+' — ':''}${esc(pdItens(p))}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${esc(p.status)}">${esc((PD_ST[p.tipo]||{})[p.status]||p.status)}</span></span></button>`});
+  h+=`<button class="pr${pdSel?' selm':''}${pdSel&&pdSel.has(p.id)?' picked':''}" data-pdm="${esc(p.id)}" data-pid="${esc(p.id)}"><span class="ti t-${esc(p.tipo)}">${I((PD_T[p.tipo]||['list'])[0])}<span class="pck">${I('check')}</span></span><span class="m"><b>${esc(p.nome||'Hóspede')}${p.suite?` <i>· ${esc(pdSu(p.suite))}</i>`:''}</b><small>${p.tipo==='servico'?esc(dataLeg(p.d,p.h))+' — ':''}${esc(pdItens(p))}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${esc(p.status)}">${esc((PD_ST[p.tipo]||{})[p.status]||p.status)}</span></span></button>`});
  return h}
 function pdHist(){const F=[['todos','Todos'],['servico','Serviços'],['mercado','Compras'],['pagamento','PIX']];
- return `<div class="pd-tools"><label class="pd-search">${I('target')}<input id="pdQ" type="search" placeholder="Buscar hóspede, suíte ou item" value="${esc(pdQ)}" autocomplete="off"></label><div class="pd-chips">${F.map(([k,l])=>`<button data-pdf="${k}" class="${k===pdF?'on':''}">${l} <em>${k==='todos'?pedCache.length:pedCache.filter(p=>p.tipo===k).length}</em></button>`).join('')}</div></div><div id="pdList">${pdHistList()}</div>`}
+ return `<div class="pd-tools"><label class="pd-search">${I('target')}<input id="pdQ" type="search" placeholder="Buscar hóspede, suíte ou item" value="${esc(pdQ)}" autocomplete="off"></label><div class="pd-chips">${F.map(([k,l])=>`<button data-pdf="${k}" class="${k===pdF?'on':''}">${l} <em>${k==='todos'?pedCache.length:pedCache.filter(p=>p.tipo===k).length}</em></button>`).join('')}</div></div>${pdSelBar()}<div id="pdList">${pdHistList()}</div>`}
 function pdBadge(){const b=$('#atabs [data-tab=pedidos]');if(!b)return;const n=pedCache.length?pdStats().acao:0;let e=b.querySelector('.tb');if(!n){if(e)e.remove();return}if(!e){e=document.createElement('em');e.className='tb';b.appendChild(e)}e.textContent=n}
 function renderPed(anim){const bx=$('#pedBox');if(!bx)return;const S=pdStats();
  if(!$('#pdSeg'))bx.innerHTML=`<div id="pdHead"></div><nav class="pd-seg" id="pdSeg">${PDV.map(([k,l,ic])=>`<button data-pdv="${k}">${I(ic)}<span>${l}</span></button>`).join('')}<i class="pd-ind"></i></nav><div class="pd-body" id="pdBody"></div>`;
@@ -2133,7 +2187,7 @@ function renderPed(anim){const bx=$('#pedBox');if(!bx)return;const S=pdStats();
  const st=$('#pdStrip');if(st){const on=st.querySelector('.on');if(sx!=null&&!anim)st.scrollLeft=sx;if(on){const to=on.offsetLeft-st.clientWidth/2+on.offsetWidth/2;if(sx==null||anim)st.scrollLeft=to;else st.scrollTo({left:to,behavior:'smooth'})}}
  body.querySelectorAll('details.hg').forEach(d=>d.addEventListener('toggle',()=>{d.open?pdOpen.add(d.dataset.k):pdOpen.delete(d.dataset.k)}));
  const q=$('#pdQ');if(q)q.oninput=()=>{pdQ=q.value;$('#pdList').innerHTML=pdHistList()};
- pdBadge();if(pdNew.size)setTimeout(()=>pdNew.clear(),5000)}
+ pdBulkBar();pdBadge();if(pdNew.size)setTimeout(()=>pdNew.clear(),5000)}
 async function loadPedidos(silent){const bx=$('#pedBox');if(!bx)return;const lv=$('#pedReload');if(lv)lv.classList.add('spin');
  let L;try{L=await withTimeout(store.listPedidos(),10000)}catch(e){if(lv)lv.classList.remove('spin');if(silent&&$('#pdSeg'))return;bx.innerHTML=`<div class="mode demo">${I('alert')}<div><b>Não foi possível ler os pedidos.</b><br>${esc(e.message||e)}<br>Confira se as regras novas do Firestore (arquivo firestore.rules) foram publicadas no Firebase.</div></div>`;return}
  if(!$('#pedBox'))return;
@@ -2212,8 +2266,12 @@ async function adminClick(e){
   const sbn=t.closest('[data-sb]');if(sbn){aStreetFind(+sbn.dataset.sb);return true}
   const sxn=t.closest('[data-sx]');if(sxn&&aSMap){const r=aRefs()[+sxn.dataset.sx];delete r.ref.lat;delete r.ref.lng;setDirty(true);aStreetRender(false);return true}
   if(t.closest('#pedReload')){loadPedidos(true);return true}
-  const q_v=t.closest('[data-pdv]');if(q_v){if(pdView!==q_v.dataset.pdv){pdView=q_v.dataset.pdv;renderPed(true)}return true}
-  const q_g=t.closest('[data-pdgo]');if(q_g){pdView=q_g.dataset.pdgo;if(pdView==='agenda')pdDay=ymd(new Date());renderPed(true);const sg=$('#pdSeg');if(sg)sg.scrollIntoView({behavior:'smooth',block:'start'});return true}
+  if(pdSel){const it=t.closest('#pdBody [data-pid]');if(it&&!t.closest('.pd-selbar')){const id=it.dataset.pid;pdSel.has(id)?pdSel.delete(id):pdSel.add(id);it.classList.toggle('picked',pdSel.has(id));const sb=$('.pd-selbar.on span');if(sb)sb.innerHTML=pdSel.size?`<b>${pdSel.size}</b> selecionado${pdSel.size>1?'s':''}`:'Toque nos pedidos para marcar';pdBulkBar();return true}}
+  const q_s=t.closest('[data-pdsel]');if(q_s){const a=q_s.dataset.pdsel;if(a==='on')pdSel=new Set();else if(a==='off')pdSel=null;else{const ids=[...document.querySelectorAll('#pdBody [data-pid]')].map(x=>x.dataset.pid);pdSel=pdSel&&ids.every(i=>pdSel.has(i))?new Set():new Set(ids)}renderPed();return true}
+  const q_b=t.closest('[data-pdbulk]');if(q_b){pdBulk(q_b.dataset.pdbulk);return true}
+  const q_q=t.closest('[data-pdquit]');if(q_q){pdQuitar(q_q.dataset.pdquit);return true}
+  const q_v=t.closest('[data-pdv]');if(q_v){if(pdView!==q_v.dataset.pdv){pdView=q_v.dataset.pdv;pdSel=null;renderPed(true)}return true}
+  const q_g=t.closest('[data-pdgo]');if(q_g){pdView=q_g.dataset.pdgo;pdSel=null;if(pdView==='agenda')pdDay=ymd(new Date());renderPed(true);const sg=$('#pdSeg');if(sg)sg.scrollIntoView({behavior:'smooth',block:'start'});return true}
   const q_d=t.closest('[data-pdday]');if(q_d){pdDay=q_d.dataset.pdday;renderPed();return true}
   const q_a=t.closest('[data-pda]');if(q_a){pdSet(q_a.dataset.pda,q_a.dataset.st,q_a);return true}
   const q_m=t.closest('[data-pdm]');if(q_m){pdMore(q_m.dataset.pdm);return true}
