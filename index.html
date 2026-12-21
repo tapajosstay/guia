@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261221.092515">
+<meta name="versao" content="20261221.093000">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -942,18 +942,18 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .hg-sum small{display:block;font:11px/1.25 Outfit,sans-serif;color:var(--muted)}
 .hg-sum b{font:700 15px Outfit,sans-serif;color:#16602f}.hg-sum .a b{color:#a3352a}.hg-sum .c b{color:#1f6fb0}
 .hg-tl{margin:10px 0 12px}
-.hg-i,.pr{display:flex;gap:10px;align-items:center;width:100%;text-align:left}
+.hg-i,.pdr{display:flex;gap:10px;align-items:center;width:100%;text-align:left}
 .hg-i{padding:10px 0;border-top:1px solid #f1e8d0}
 .hg-i:first-child{border-top:0}
 .ti{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#fbf1d6;color:#a8781f}
 .ti.t-servico{background:#e6f4ec;color:#1b6b41}.ti.t-pagamento{background:#e4f0fb;color:#1f6fb0}
 .ti .i{width:18px;height:18px}
-.hg-i .m,.pr .m{flex:1;min-width:0}
-.hg-i b,.pr b{display:block;font:600 14px Outfit,sans-serif;color:var(--g8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pr b i{font-style:normal;font-weight:400;color:var(--muted)}
-.hg-i small,.pr small{display:block;font:12px Outfit,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hg-i .r,.pr .r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-.hg-i .r b,.pr .r b{font:700 14px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.hg-i .m,.pdr .m{flex:1;min-width:0}
+.hg-i b,.pdr b{display:block;font:600 14px Outfit,sans-serif;color:var(--g8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdr b i{font-style:normal;font-weight:400;color:var(--muted)}
+.hg-i small,.pdr small{display:block;font:12px Outfit,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hg-i .r,.pdr .r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.hg-i .r b,.pdr .r b{font:700 14px Outfit,sans-serif;font-variant-numeric:tabular-nums}
 .pd-tools{margin-top:16px}
 .pd-search{display:flex;align-items:center;gap:9px;height:48px;padding:0 14px;border-radius:15px;background:#fff;border:1px solid #e0d1a6;box-shadow:0 6px 16px -14px rgba(12,58,35,.6)}
 .pd-search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,174,76,.2)}
@@ -966,8 +966,8 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .pd-chips button.on{background:var(--g8);color:var(--gold2);border-color:var(--g8)}
 .pd-chips button.on em{background:rgba(246,220,138,.2)}
 .pr-day{margin:18px 2px 4px;font:700 12px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold3)}
-.pr{margin-top:6px;padding:11px 12px;border-radius:15px;background:#fff;border:1px solid #efe4c6;transition:transform .15s}
-.pr:active{transform:scale(.98)}
+.pdr{margin-top:6px;padding:11px 12px;border-radius:15px;background:#fff;border:1px solid #efe4c6;transition:transform .15s}
+.pdr:active{transform:scale(.98)}
 .pm-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .pm-when{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#f3f8f4;font:600 14px Outfit,sans-serif;color:var(--g8)}
 .pm-when .i{width:18px;height:18px;color:#1b6b41}
@@ -1001,10 +1001,10 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .pck .i{width:20px;height:20px}
 .selm .pck{opacity:1;transform:none}
 .picked .pck{background:linear-gradient(160deg,#21814c,#0f4a2c);border-color:#0f4a2c;color:#fff}
-.pq.selm,.pr.selm{cursor:pointer;transition:box-shadow .2s,border-color .2s,transform .15s}
+.pq.selm,.pdr.selm{cursor:pointer;transition:box-shadow .2s,border-color .2s,transform .15s}
 .pq.selm .pq-a,.pq.selm .pq-more{display:none}
-.pq.selm:active,.pr.selm:active{transform:scale(.98)}
-.pq.picked,.pr.picked{border-color:#2f9a62;box-shadow:0 0 0 2px rgba(47,154,98,.35),0 10px 24px -18px rgba(12,58,35,.55);background:#f6fbf7}
+.pq.selm:active,.pdr.selm:active{transform:scale(.98)}
+.pq.picked,.pdr.picked{border-color:#2f9a62;box-shadow:0 0 0 2px rgba(47,154,98,.35),0 10px 24px -18px rgba(12,58,35,.55);background:#f6fbf7}
 .pd-bulk{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:11;margin-top:14px;display:none;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:20px;background:linear-gradient(160deg,#165c37,#072a18);border:1px solid rgba(217,174,76,.5);box-shadow:0 18px 36px -12px rgba(0,0,0,.55);color:var(--cream);}
 .pd-bulk.on{display:flex;animation:pdUp .35s cubic-bezier(.2,.9,.3,1.1) both}
 @keyframes pdUp{from{transform:translateY(30px);opacity:0}}
@@ -2213,7 +2213,7 @@ function pdHistList(){const q=pdQ.trim().toLowerCase();
  const l=pedCache.filter(p=>(pdF==='todos'||p.tipo===pdF)&&(!q||`${p.nome} ${p.suite} ${pdItens(p)}`.toLowerCase().includes(q))).sort((a,b)=>(b.criado||0)-(a.criado||0));
  if(!l.length)return pdEmpty('list','Nada encontrado',q?'Tente outro nome, suíte ou item.':'Ainda não há pedidos deste tipo.');
  let h='',d0='';l.slice(0,200).forEach(p=>{const d=ymd(new Date(p.criado||0));if(d!==d0){d0=d;h+=`<div class="pr-day">${d===ymd(new Date())?'Hoje':esc(dataLeg(d))}</div>`}
-  h+=`<button class="pr${pdSel?' selm':''}${pdSel&&pdSel.has(p.id)?' picked':''}" data-pdm="${esc(p.id)}" data-pid="${esc(p.id)}"><span class="ti t-${esc(p.tipo)}">${I((PD_T[p.tipo]||['list'])[0])}<span class="pck">${I('check')}</span></span><span class="m"><b>${esc(p.nome||'Hóspede')}${p.suite?` <i>· ${esc(pdSu(p.suite))}</i>`:''}</b><small>${p.tipo==='servico'?esc(dataLeg(p.d,p.h))+' — ':''}${esc(pdItens(p))}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${esc(p.status)}">${esc((PD_ST[p.tipo]||{})[p.status]||p.status)}</span></span></button>`});
+  h+=`<button class="pdr${pdSel?' selm':''}${pdSel&&pdSel.has(p.id)?' picked':''}" data-pdm="${esc(p.id)}" data-pid="${esc(p.id)}"><span class="ti t-${esc(p.tipo)}">${I((PD_T[p.tipo]||['list'])[0])}<span class="pck">${I('check')}</span></span><span class="m"><b>${esc(p.nome||'Hóspede')}${p.suite?` <i>· ${esc(pdSu(p.suite))}</i>`:''}</b><small>${p.tipo==='servico'?esc(dataLeg(p.d,p.h))+' — ':''}${esc(pdItens(p))}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${esc(p.status)}">${esc((PD_ST[p.tipo]||{})[p.status]||p.status)}</span></span></button>`});
  return h}
 function pdHist(){const F=[['todos','Todos'],['servico','Serviços'],['mercado','Compras'],['pagamento','PIX']];
  return `<div class="pd-tools"><label class="pd-search">${I('target')}<input id="pdQ" type="search" placeholder="Buscar hóspede, suíte ou item" value="${esc(pdQ)}" autocomplete="off"></label><div class="pd-chips">${F.map(([k,l])=>`<button data-pdf="${k}" class="${k===pdF?'on':''}">${l} <em>${k==='todos'?pedCache.length:pedCache.filter(p=>p.tipo===k).length}</em></button>`).join('')}</div></div>${pdSelBar()}<div id="pdList">${pdHistList()}</div>`}
