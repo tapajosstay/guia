@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261221.080310">
+<meta name="versao" content="20261221.082005">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -790,6 +790,15 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .sph-empty{display:grid;place-items:center;gap:4px;text-align:center;aspect-ratio:4/3;border-radius:18px;border:1.5px dashed #d9c48a;background:repeating-linear-gradient(135deg,#fbf6ea 0 12px,#f6efdc 12px 24px);color:var(--muted);font:14px Outfit,sans-serif}
 .sph-empty .i{width:34px;height:34px;color:var(--gold3)}
 .sph-empty b{font:700 17px Lora,serif;color:var(--g8)}
+
+.lbx .lnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,250,240,.16);border:1px solid rgba(217,174,76,.55);color:var(--gold2);transition:opacity .2s}
+.lbx .lnav.prev{left:10px}.lbx .lnav.next{right:10px}
+.lbx .lnav.next .i{transform:rotate(180deg)}
+.lbx .lnav:disabled{opacity:0;pointer-events:none}
+.lbx .ldots{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;justify-content:center;gap:6px;z-index:2;pointer-events:none}
+.lbx .ldots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);transition:.25s}
+.lbx .ldots i.on{width:20px;border-radius:4px;background:var(--gold2)}
+.lbx .bar b.lbn{color:var(--gold2);font-weight:700}
 </style>
 <div class="ptr" id="ptr" aria-hidden="true"><div class="ptr-c"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></svg></div><span id="ptrT"></span></div>
 <div class="toast" id="toast"></div>
@@ -1126,8 +1135,7 @@ const R={
   const vbtn=(u,t)=>u?`<div class="acts"><button class="act gold" data-yt="${esc(u)}">${I('play')}${t}</button></div>`:'';
   const thumb=(ref,crop)=>ref?`<button class="thumb${crop?' crop':''}" data-zoom="${esc(ref)}" aria-label="${P?'Ampliar imagem':'Zoom image'}"><img src="${esc(/^db:/.test(ref)?'':ref)}" data-dbimg="${esc(ref)}" alt="" loading="lazy"><span>${I('zoom')}${P?'Ampliar':'Zoom'}</span></button>`:'';
   const tot=U.itens.reduce((t,i)=>t+num(i.v),0);
-  return (U.fotos.length||U.video?acc('fotos','img',P?'Fotos e vídeo':'Photos and video',P?'Conheça o Tapajós Stay':'Get to know Tapajós Stay',(U.fotos.length?`<div class="gal">${U.fotos.map(f=>`<div class="ph" data-src="${esc(f)}" data-zoom="${esc(f)}"></div>`).join('')}</div>`:'')+vbtn(U.video,P?'Assistir ao vídeo institucional':'Watch the video')):'')
-  +acc('wifi','wifi','Wi-Fi',esc(D.wifi.ssid),`<div class="wrow" style="border-top:0;padding-top:0"><div><small>${L(T.wifiNet)}</small><b>${esc(D.wifi.ssid)}</b></div></div><div class="wrow"><div><small>${L(T.wifiPass)}</small><b>${esc(D.wifi.pass)}</b></div><button class="cbtn" data-copy="${esc(D.wifi.pass)}">${I('copy','style="width:18px;height:18px"')}${L(T.copy)}</button></div>`,true)
+  return acc('wifi','wifi','Wi-Fi',esc(D.wifi.ssid),`<div class="wrow" style="border-top:0;padding-top:0"><div><small>${L(T.wifiNet)}</small><b>${esc(D.wifi.ssid)}</b></div></div><div class="wrow"><div><small>${L(T.wifiPass)}</small><b>${esc(D.wifi.pass)}</b></div><button class="cbtn" data-copy="${esc(D.wifi.pass)}">${I('copy','style="width:18px;height:18px"')}${L(T.copy)}</button></div>`,true)
   +acc('check','clock','Check-in & Check-out',`${esc(D.checkin)} · ${esc(D.checkout)}`,`<div class="kv"><div><small>Check-in</small><b>${esc(D.checkin)}</b></div><div><small>Check-out</small><b>${esc(D.checkout)}</b></div></div>`)
   +(U.acesso.img||U.acesso.video||L(U.acesso.texto)?acc('acesso','key',P?'Como acessar':'How to get in',P?'Leitor facial e fechadura da suíte':'Face reader and suite lock',(L(U.acesso.texto)?`<p>${fmt(U.acesso.texto)}</p>`:'')+thumb(U.acesso.img,1)+vbtn(U.acesso.video,P?'Assistir ao vídeo do tutorial':'Watch the tutorial video')):'')
   +(U.mapa||D.suites.length?acc('mapa','map',P?'Mapa e fotos das suítes':'Suite map and photos',P?'Encontre e conheça a sua suíte':'Find and get to know your suite',thumb(U.mapa,1)+suiteGal()):'')
@@ -1241,27 +1249,43 @@ function streetFs(h,m){if(!h)return;const P=lang==='pt';
 /* ---------- imagem ampliada e vídeo do YouTube ---------- */
 function lbx(cls,html){const d=document.createElement('div');d.className='lbx '+cls;d.innerHTML=html;app.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));return d}
 const closeLbx=()=>document.querySelectorAll('.lbx').forEach(d=>{d.classList.remove('on');d._cleanup&&d._cleanup();setTimeout(()=>d.remove(),280)});
-async function zoomImg(ref){let u=ref;if(/^db:/.test(ref))u=await store.img(ref.slice(3)).catch(()=>null);else if(/^img\/hero\./.test(ref))u='img/hero.jpeg';if(!u||/^art:/.test(u))return;
- const P=lang==='pt',d=lbx('',`<div class="bar"><span>${P?'Use dois dedos para aproximar':'Pinch with two fingers to zoom'}</span><button data-lbx-x aria-label="${P?'Fechar':'Close'}">${I('x')}</button></div><div class="sc pz"><img alt="" draggable="false"></div><div class="zbtns"><button data-pz="in" aria-label="+">${I('plus')}</button><button data-pz="out" aria-label="-">${I('minus')}</button></div>`);
- const sc=d.querySelector('.sc'),im=d.querySelector('img');let base=1,k=1,x=0,y=0,W=0,H=0;
- const apply=(anim)=>{im.style.transition=anim?'transform .25s ease':'none';im.style.transform=`translate(${x}px,${y}px) scale(${base*k})`};
+const refUrl=async ref=>{if(/^db:/.test(ref))return await store.img(ref.slice(3)).catch(()=>null);if(/^img\/hero\./.test(ref))return 'img/hero.jpeg';return /^art:/.test(ref)?null:ref};
+async function zoomImg(ref,list){list=(list&&list.length?list:[ref]).filter(r=>r&&!/^art:/.test(r));let idx=Math.max(0,list.indexOf(ref));const n=list.length;
+ const u0=await refUrl(list[idx]);if(!u0)return;
+ const P=lang==='pt',d=lbx(n>1?'gal':'',`<div class="bar"><span>${n>1?`<b class="lbn">${idx+1} / ${n}</b> · `:''}${P?(n>1?'Deslize para o lado · dois dedos para aproximar':'Use dois dedos para aproximar'):(n>1?'Swipe sideways · pinch to zoom':'Pinch with two fingers to zoom')}</span><button data-lbx-x aria-label="${P?'Fechar':'Close'}">${I('x')}</button></div><div class="sc pz"><img alt="" draggable="false"></div>${n>1?`<button class="lnav prev" aria-label="${P?'Foto anterior':'Previous photo'}">${I('back')}</button><button class="lnav next" aria-label="${P?'Próxima foto':'Next photo'}">${I('back')}</button><div class="ldots">${list.map((_,j)=>`<i${j===idx?' class="on"':''}></i>`).join('')}</div>`:''}<div class="zbtns"><button data-pz="in" aria-label="+">${I('plus')}</button><button data-pz="out" aria-label="-">${I('minus')}</button></div>`);
+ const sc=d.querySelector('.sc'),im=d.querySelector('img');let base=1,k=1,x=0,y=0,W=0,H=0,busy=false;
+ const apply=(anim)=>{im.style.transition=anim?'transform .25s ease, opacity .2s':'opacity .2s';im.style.transform=`translate(${x}px,${y}px) scale(${base*k})`};
  const clamp=()=>{const r=sc.getBoundingClientRect(),w=W*base*k,h=H*base*k;x=w<=r.width?(r.width-w)/2:Math.min(0,Math.max(r.width-w,x));y=h<=r.height?(r.height-h)/2:Math.min(0,Math.max(r.height-h,y))};
  const fit=()=>{const r=sc.getBoundingClientRect();if(!W||!r.width)return;base=Math.min(r.width/W,r.height/H);k=1;clamp();apply()};
  const zoomAt=(px,py,nk,anim)=>{nk=Math.max(1,Math.min(6,nk));const r=sc.getBoundingClientRect(),cx=px-r.left,cy=py-r.top;x=cx-(cx-x)*(nk/k);y=cy-(cy-y)*(nk/k);k=nk;clamp();apply(anim)};
- im.onload=()=>{W=im.naturalWidth;H=im.naturalHeight;im.style.width=W+'px';im.style.height=H+'px';fit()};im.src=u;
+ im.onload=()=>{W=im.naturalWidth;H=im.naturalHeight;im.style.width=W+'px';im.style.height=H+'px';fit();im.style.opacity=1;busy=false};
+ const ui=()=>{if(n<2)return;const b=d.querySelector('.lbn');if(b)b.textContent=`${idx+1} / ${n}`;d.querySelectorAll('.ldots i').forEach((t,j)=>t.classList.toggle('on',j===idx));d.querySelector('.lnav.prev').disabled=idx===0;d.querySelector('.lnav.next').disabled=idx===n-1};
+ /* troca de foto: a atual sai para o lado e a próxima entra */
+ const go=async dir=>{const j=idx+dir;if(busy||j<0||j>=n){clamp();apply(true);return}busy=true;const r=sc.getBoundingClientRect();
+  x+=dir<0?r.width:-r.width;im.style.transition='transform .22s ease, opacity .22s';im.style.transform=`translate(${x}px,${y}px) scale(${base*k})`;im.style.opacity=0;
+  const u=await refUrl(list[j]);await new Promise(res=>setTimeout(res,200));if(!u){busy=false;return}idx=j;ui();
+  im.style.transition='none';im.style.opacity=0;im.src=u;if(im.complete&&im.naturalWidth){im.onload()}};
+ im.src=u0;ui();
  const ro=new ResizeObserver(()=>{const kk=k;fit();if(kk>1){const r=sc.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,kk)}});ro.observe(sc);
  const pts=new Map();let g=null,lastTap=0;
  sc.addEventListener('pointerdown',ev=>{try{sc.setPointerCapture(ev.pointerId)}catch(_){}pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
   if(pts.size===2){const [p1,p2]=[...pts.values()];g={t:'pinch',d0:Math.hypot(p1.x-p2.x,p1.y-p2.y),k0:k}}
-  else if(pts.size===1){const now=Date.now();if(now-lastTap<300){zoomAt(ev.clientX,ev.clientY,k>1.2?1:2.6,true);lastTap=0;g=null;return}lastTap=now;g={t:'pan',sx:ev.clientX,sy:ev.clientY,x0:x,y0:y}}});
+  else if(pts.size===1){const now=Date.now();if(now-lastTap<300){zoomAt(ev.clientX,ev.clientY,k>1.2?1:2.6,true);lastTap=0;g=null;return}lastTap=now;
+   // sem zoom, arrastar para o lado troca a foto; com zoom, move a imagem
+   g=k<=1.02&&n>1?{t:'swipe',sx:ev.clientX,sy:ev.clientY,x0:x,y0:y}:{t:'pan',sx:ev.clientX,sy:ev.clientY,x0:x,y0:y}}});
  sc.addEventListener('pointermove',ev=>{if(!pts.has(ev.pointerId)||!g)return;pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
   if(g.t==='pinch'&&pts.size>=2){const [p1,p2]=[...pts.values()];zoomAt((p1.x+p2.x)/2,(p1.y+p2.y)/2,g.k0*Math.hypot(p1.x-p2.x,p1.y-p2.y)/Math.max(10,g.d0))}
+  else if(g.t==='swipe'){const dx=ev.clientX-g.sx;const edge=(dx>0&&idx===0)||(dx<0&&idx===n-1);x=g.x0+(edge?dx*.3:dx);im.style.transition='none';im.style.transform=`translate(${x}px,${y}px) scale(${base*k})`}
   else if(g.t==='pan'){x=g.x0+ev.clientX-g.sx;y=g.y0+ev.clientY-g.sy;clamp();apply()}});
- const up=ev=>{pts.delete(ev.pointerId);if(pts.size===1){const [p]=[...pts.values()];g={t:'pan',sx:p.x,sy:p.y,x0:x,y0:y}}else if(!pts.size)g=null};
+ const up=ev=>{const gg=g;pts.delete(ev.pointerId);
+  if(gg&&gg.t==='swipe'&&!pts.size){const dx=ev.clientX-gg.sx,dy=ev.clientY-gg.sy;g=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);else{clamp();apply(true)}return}
+  if(pts.size===1){const [p]=[...pts.values()];g={t:'pan',sx:p.x,sy:p.y,x0:x,y0:y}}else if(!pts.size)g=null};
  sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
  sc.addEventListener('wheel',ev=>{ev.preventDefault();zoomAt(ev.clientX,ev.clientY,k*Math.exp(-ev.deltaY*.0025))},{passive:false});
  d.querySelector('.zbtns').addEventListener('click',ev=>{const b2=ev.target.closest('[data-pz]');if(!b2)return;const r=sc.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,b2.dataset.pz==='in'?k*1.8:k/1.8,true)});
- d._cleanup=()=>ro.disconnect()}
+ if(n>1){d.querySelector('.lnav.prev').onclick=()=>{if(k>1.02)fit();go(-1)};d.querySelector('.lnav.next').onclick=()=>{if(k>1.02)fit();go(1)}}
+ const kb=ev=>{if(ev.key==='ArrowRight')go(1);else if(ev.key==='ArrowLeft')go(-1)};document.addEventListener('keydown',kb);
+ d._cleanup=()=>{ro.disconnect();document.removeEventListener('keydown',kb)}}
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:''};
 function playYT(u){const id=ytId(u);if(!id){window.open(u,'_blank','noopener');return}const P=lang==='pt',vert=/shorts\//.test(u);
  lbx(vert?'vert':'',`<div class="bar"><span>${P?'Vídeo':'Video'}</span><button data-lbx-x aria-label="${P?'Fechar':'Close'}">${I('x')}</button></div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube"></iframe></div><div class="hint"><a href="https://youtu.be/${id}" target="_blank" rel="noopener">${P?'Abrir no YouTube':'Open in YouTube'}</a></div>`)}
@@ -1727,8 +1751,7 @@ const PT=o=>(o&&(o.pt||o.en))||'';
 const TAB={
  geral:()=>box('home','Tela inicial','Textos de boas-vindas e a foto principal.',fld('Título','boasvindas.titulo')+fld('Frase em português','boasvindas.l1',{area:1,rows:2,help:'Use Enter para quebrar a linha.'})+fld('Frase em inglês','boasvindas.l2',{area:1,rows:2})+imgf('Foto principal (topo)','hero','Use uma foto horizontal. A parte de cima se mistura com o fundo verde do nome Tapajós Stay.')+imgf('Imagem do rodapé','rodape','Aparece no fim da tela inicial, entre as folhas. Use uma foto horizontal de rio ou paisagem.'))
   +box('wifi','Wi-Fi','Aparece em “Minha suíte” e no menu lateral.',`<div class="row2">${fld('Nome da rede','wifi.ssid')}${fld('Senha','wifi.pass')}</div>`),
-  apto:()=>box('img','Fotos e vídeo institucional','Galeria no topo de “Minha suíte”. Envie fotos horizontais.',list('suite.fotos','Adicionar foto',(it,i)=>'Foto '+(i+1),k=>imgf('Foto',k))+fld('Vídeo institucional (link do YouTube)','suite.video',{ph:'https://youtu.be/…',help:'Pode ser um vídeo “não listado” no YouTube. Se ficar vazio, o botão não aparece.'}))
-   +box('key','Check-in e check-out','',`<div class="row2">${fld('Check-in','checkin',{type:'time'})}${fld('Check-out','checkout',{type:'time'})}</div>`)
+  apto:()=>box('key','Check-in e check-out','',`<div class="row2">${fld('Check-in','checkin',{type:'time'})}${fld('Check-out','checkout',{type:'time'})}</div>`)
    +box('lock','Como acessar','Tutorial da entrada (leitor facial) e da fechadura da suíte.',fld('Texto','suite.acesso.texto',{bi:1,area:1,rows:2})+imgf('Imagem do tutorial','suite.acesso.img')+fld('Vídeo do tutorial (link do YouTube)','suite.acesso.video',{ph:'https://youtu.be/…'}))
    +box('map','Mapa e fotos das suítes','O mapa abre em tela cheia para o hóspede ampliar. Abaixo dele, o hóspede escolhe a suíte e vê as fotos dela.',imgf('Imagem do mapa','suite.mapa')+`<label class="lbl">Suítes (aparecem nas fotos, nos serviços e no Mercadinho)</label>`+list('suites','Adicionar suíte',it=>it,k=>fld('Nome da suíte',k,{ph:'01 · Onça Pintada'})+`<label class="lbl">Fotos desta suíte</label>`+list('suite.fs.'+k.split('.')[1],'Adicionar foto',(f,j)=>'Foto '+(j+1),kk=>imgf('Foto',kk))))
    +box('rules','Regras da casa','Cada item vira uma linha da lista. Use **texto** para negrito. “Destacar” deixa a regra em um quadro amarelo.',list('regras','Adicionar regra',it=>(it.x?'★ ':'')+PT(it),k=>fld('Regra',k,{bi:1,area:1,rows:2})+inp(k+'.x',{chk:'Destacar esta regra'})))
@@ -1923,7 +1946,7 @@ document.addEventListener('click',async e=>{
   const lx=e.target.closest('[data-lbx-x]');if(lx){closeLbx();return}
   const su=e.target.closest('[data-suite]');if(su){pickSuite(+su.dataset.suite);return}
   const sn=e.target.closest('[data-snav]');if(sn){const tr=$('#strack');tr&&tr.scrollBy({left:tr.clientWidth*(+sn.dataset.snav),behavior:'smooth'});return}
-  const zm=e.target.closest('[data-zoom]');if(zm){zoomImg(zm.dataset.zoom);return}
+  const zm=e.target.closest('[data-zoom]');if(zm){const grp=zm.closest('.strack,.gal');zoomImg(zm.dataset.zoom,grp?[...grp.querySelectorAll('[data-zoom]')].map(x=>x.dataset.zoom):null);return}
   const yt=e.target.closest('[data-yt]');if(yt){playYT(yt.dataset.yt);return}
   const et=e.target.closest('[data-et]');if(et){exploreTab(et.dataset.et);$('#page').scrollTop=Math.min($('#page').scrollTop,$('.pband')?$('.pband').offsetHeight-10:0);return}
   const fcb=e.target.closest('[data-fc]');if(fcb){food('all',fcb.dataset.fc);return}
