@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261220.225711">
+<meta name="versao" content="20261220.232902">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -587,6 +587,7 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .etabs button .i{color:var(--gold3)}
 .etabs button.on .i{color:var(--gold2)}
 .mfil{margin-bottom:-4px}
+.mhint{margin:-2px 2px -4px!important}
 .plist .pl{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px solid rgba(217,174,76,.25)}
 .plist .pl:first-child{border-top:0;padding-top:4px}
 .plist .pl b{font:700 17px Lora,serif;color:var(--g8)}
@@ -1075,7 +1076,7 @@ const mapsBtn=(q,gold,ap,sm)=>{if(!q&&!ap)return '';const c='act'+(sm?' sm':'');
 const apq=(n,end)=>end||(L(n)+', Santarém - PA');
 const aptPin=()=>({k:'apt',n:b('Tapajós Stay','Tapajós Stay'),m:b('Você está aqui','You are here'),d:b(DATA.endereco.texto,DATA.endereco.texto),q:DATA.endereco.maps,ap:DATA.endereco.texto,lat:DATA.endereco.lat,lng:DATA.endereco.lng,mx:DATA.endereco.mx,my:DATA.endereco.my,img:DATA.endereco.img||''});
 let mfil='all',etab='lugares',mview='ilu',amview='ilu';
-const allPins=()=>[aptPin(),...DATA.lugares.filter(l=>mfil==='all'||(l.c||'tur')===mfil).map(l=>({...l,ap:apq(l.n,l.end)}))];
+const allPins=()=>[aptPin(),...DATA.lugares.filter(l=>mview==='ruas'?l.c==='pe':l.c!=='pe').map(l=>({...l,ap:apq(l.n,l.end)}))];
 const R={
  apartamento(){const D=DATA,U=D.suite,P=lang==='pt';
   const acc=(id,ic,t,sub,body,open)=>`<details class="card acc" data-acc="${id}"${open?' open':''}><summary>${I(ic)}<span class="ttl">${t}${sub?`<small>${sub}</small>`:''}</span><span class="chev">${I('chev')}</span></summary><div class="accb">${body}</div></details>`;
@@ -1092,7 +1093,7 @@ const R={
   +(L(D.lixo)?acc('lixo','trash',P?'Lixo':'Trash','',`<p>${fmt(D.lixo)}</p>`):'')
   +(U.itens.length?acc('itens','list',P?'Itens da suíte e valores':'Suite items and values',P?`${U.itens.length} itens · total ${brl(tot)}`:`${U.itens.length} items · total ${brl(tot)}`,`<table class="itab">${U.itens.map(i=>`<tr><td class="q">${esc(i.q)}</td><td>${tx(i.n)}</td><td class="v">${brl(i.v)}</td></tr>`).join('')}<tr class="tot"><td></td><td>Total</td><td class="v">${brl(tot)}</td></tr></table>${L(U.aviso)?`<div class="warn">${I('alert')}<span>${fmt(U.aviso)}</span></div>`:''}`):'')},
  explore(){return `<div class="chips etabs" id="etabs">${ETABS.map(([k,ic,t])=>`<button data-et="${k}"${k===etab?' class="on"':''}>${I(ic,'style="width:18px;height:18px"')}${L(t)}</button>`).join('')}</div><div id="ebody" style="display:grid;gap:14px"></div>`},
- mapa(){const P=lang==='pt';return `<div class="mview" id="mview"><button data-mv="ilu"${mview==='ilu'?' class="on"':''}>${I('map')}${P?'Ilustrado':'Illustrated'}</button><button data-mv="ruas"${mview==='ruas'?' class="on"':''}>${I('walk')}${P?'Ruas':'Streets'}</button></div><div class="chips mfil" id="mfil">${[['all',P?'Todos':'All'],['tur',P?'Pontos turísticos':'Sights'],['pe',P?'Para ir a pé':'On foot']].map(([k,t])=>`<button data-mf="${k}"${k===mfil?' class="on"':''}>${t}</button>`).join('')}</div>${mview==='ilu'?'<div class="card mapcard vis" id="gMap"></div>':`<div class="smap" id="sMap"><div class="slf"></div><button class="sfs" data-sfs>${I('expand')}<span>${P?'Tela cheia':'Full screen'}</span></button><div class="sinfo"></div></div>`}<div class="mchips" id="mchips">${mchips()}</div>`},
+ mapa(){const P=lang==='pt';return `<div class="mview" id="mview"><button data-mv="ilu"${mview==='ilu'?' class="on"':''}>${I('map')}${P?'Ilustrado':'Illustrated'}</button><button data-mv="ruas"${mview==='ruas'?' class="on"':''}>${I('walk')}${P?'Ruas':'Streets'}</button></div><p class="sub2 mhint">${mview==='ilu'?(P?'Pontos turísticos de Santarém e região.':'Sights in Santarém and the region.'):(P?'Lugares para ir a pé, pertinho do Tapajós Stay.':'Places within walking distance of Tapajós Stay.')}</p>${mview==='ilu'?'<div class="card mapcard vis" id="gMap"></div>':`<div class="smap" id="sMap"><div class="slf"></div><button class="sfs" data-sfs>${I('expand')}<span>${P?'Tela cheia':'Full screen'}</span></button><div class="sinfo"></div></div>`}<div class="mchips" id="mchips">${mchips()}</div>`},
  comer(){const P=lang==='pt',used=new Set(DATA.restaurantes.flatMap(rcats));return (DATA.pratos.length?card(`<h4>${I('star')}${P?'Prove os sabores daqui':'Taste the local flavours'}</h4><p class="sub2">${P?'Toque em um prato para ver onde provar.':'Tap a dish to see where to try it.'}</p><div class="dish" id="dishes">${DATA.pratos.map(d=>`<button data-dish="${esc(d.id)}"><b>${tx(d.n)}</b><small>${tx(d.d)}</small></button>`).join('')}</div>`):'')
   +`<div class="chips" id="fcats"><button data-fc="all">${P?'Todos':'All'}</button>${CATS.filter(c=>used.has(c[0])).map(c=>`<button data-fc="${c[0]}">${L(c[1])}</button>`).join('')}</div><div id="flist" style="display:grid;gap:14px"></div>`},
  passeios(){return DATA.passeios.map(t=>card(`${pic(t.img)}<h4>${tx(t.n)}</h4><div class="meta">${L(t.t)?`<span>${I('timer')}${tx(t.t)}</span>`:''}${L(t.w)?`<span>${I('sun')}${tx(t.w)}</span>`:''}</div><p>${fmt(t.d)}</p><div class="acts"><a class="act gold" href="${wa(t.wa||DATA.contato.whatsapp,(lang==='pt'?'Olá! Tenho interesse no passeio: ':'Hi! I\'m interested in the tour: ')+L(t.n))}" target="_blank" rel="noopener">${I('wa')}${L(T.book)}</a></div>`)).join('')},
@@ -1122,7 +1123,7 @@ function exploreTab(k){etab=k;const P=lang==='pt',E=DATA.explore;
  if(gMap){gMap.destroy();gMap=null}sMapDestroy();
  const tur=DATA.lugares.filter(l=>(l.c||'tur')==='tur'),pe=DATA.lugares.filter(l=>l.c==='pe');let h='';
  if(k==='lugares')h=card(`${pic(E.img)}<h4>${tx(E.titulo)}</h4><p>${fmt(E.texto)}</p>`)+tur.map(p=>card(`${pic(p.img,L(p.m))}<h4>${tx(p.n)}</h4><p>${fmt(p.d)}</p>${mapsBtn(p.q,0,apq(p.n,p.end))}`)).join('')+(L(E.dica)?card(`<h4>${I('sun')}${P?'Dica do anfitrião':'Host tip'}</h4><p>${fmt(E.dica)}</p>`):'');
- else if(k==='pe')h=card(`<h4>${I('walk')}${P?'Para ir a pé':'Within walking distance'}</h4><p class="sub2">${P?'Lugares pertinho do Tapajós Stay.':'Places close to Tapajós Stay.'}</p><div class="acts" style="margin:0 0 6px"><button class="act gold sm" data-goruas>${I('map')}${P?'Ver no mapa de ruas':'See on the street map'}</button></div><div class="plist">${pe.map(p=>`<div class="pl"><b>${tx(p.n)}</b>${L(p.d)?`<small>${tx(p.d)}</small>`:''}${mapsBtn(p.q,0,apq(p.n,p.end),1)}</div>`).join('')||`<p>${P?'Nenhum lugar cadastrado ainda.':'Nothing here yet.'}</p>`}</div>`);
+ else if(k==='pe')h=card(`<h4>${I('walk')}${P?'Para ir a pé':'Within walking distance'}</h4><p class="sub2">${P?'Lugares pertinho do Tapajós Stay.':'Places close to Tapajós Stay.'}</p><div class="acts" style="margin:0 0 6px"><button class="act gold sm" data-goruas>${I('map')}${P?'Ver no mapa de ruas':'See them on the street map'}</button></div><div class="plist">${pe.map(p=>`<div class="pl"><b>${tx(p.n)}</b>${L(p.d)?`<small>${tx(p.d)}</small>`:''}${mapsBtn(p.q,0,apq(p.n,p.end),1)}</div>`).join('')||`<p>${P?'Nenhum lugar cadastrado ainda.':'Nothing here yet.'}</p>`}</div>`);
  else if(k==='passeios')h=R.passeios();
  else h=R.mapa();
  $('#ebody').innerHTML=h;
@@ -1152,7 +1153,7 @@ function renderStreetPins(fit){if(!sMap)return;const Lf=window.L,m=sMap.m,P=lang
  pins.forEach(p=>{const mk=Lf.marker([p.lat,p.lng],{icon:spinIcon(p,p.i===sMap.sel),keyboard:true,title:L(p.n),zIndexOffset:p.k==='apt'?500:0}).addTo(m);mk.on('click',ev=>{Lf.DomEvent.stopPropagation(ev);selectStreet(p.i)});sMap.mk[p.i]=mk});
  const em=sMap.host.querySelector('.sempty');em&&em.remove();
  const sem=allPins().filter(p=>!hasLL(p)).length;
- if(!pins.length)sMap.host.insertAdjacentHTML('beforeend',`<div class="sempty">${P?'Os lugares ainda não foram marcados no mapa de ruas. Use o mapa ilustrado ou os botões de rota.':'Places have not been marked on the street map yet. Use the illustrated map or the directions buttons.'}<button aria-label="${P?'Fechar aviso':'Close'}" onclick="this.parentNode.remove()">${I('x')}</button></div>`);
+ if(!pins.length)sMap.host.insertAdjacentHTML('beforeend',`<div class="sempty">${P?'Os lugares para ir a pé ainda não foram marcados neste mapa. Use os botões de rota na aba “A pé”.':'Walking-distance places have not been marked on this map yet. Use the directions buttons in the “On foot” tab.'}<button aria-label="${P?'Fechar aviso':'Close'}" onclick="this.parentNode.remove()">${I('x')}</button></div>`);
  if(fit){if(pins.length>1)m.fitBounds(pins.map(p=>[p.lat,p.lng]),{padding:[50,50],maxZoom:17});else if(pins.length===1)m.setView([pins[0].lat,pins[0].lng],16);else m.setView(SANT,14)}
 }
 function selectStreet(i){if(!sMap)return;const P=lang==='pt',p=allPins()[i];
@@ -1554,14 +1555,15 @@ function mountGuestMap(){
  $('#gMap').appendChild(gMap.el);
 }
 /* mapa do administrador: pontos arrastáveis */
-function admPins(){return [{k:'apt',n:b('Tapajós Stay','Tapajós Stay'),mx:draft.endereco.mx,my:draft.endereco.my,ref:draft.endereco},...draft.lugares.map(l=>({...l,ref:l}))].map(p=>{const r=p.ref;return new Proxy(p,{set(t,k,v){t[k]=v;if(k==='mx'||k==='my')r[k]=v;return true}})})}
+const pidOf=p=>p&&p.k==='apt'?0:p?p.li+1:-1;
+function admPins(){return [{k:'apt',n:b('Tapajós Stay','Tapajós Stay'),mx:draft.endereco.mx,my:draft.endereco.my,ref:draft.endereco,li:-1},...draft.lugares.map((l,li)=>({...l,ref:l,li})).filter(l=>l.c!=='pe')].map(p=>{const r=p.ref;return new Proxy(p,{set(t,k,v){t[k]=v;if(k==='mx'||k==='my')r[k]=v;return true}})})}
 let admPinsCache=null;
 function admInfo(i){const p=admPinsCache[i];if(!p)return '';
  if(i===0)return `<div class="tme"><div class="tme-h">${I('home')}<b>Tapajós Stay</b><button class="tmi-x" aria-label="Fechar">${I('x')}</button></div><p class="help">Arraste o ponto dourado até a hospedagem.</p><div class="btn2"><button class="act" data-pedit="0">${I('edit')}Editar dados</button></div></div>`;
- const k='lugares.'+(i-1);
- return `<div class="tme"><div class="tme-h">${I('pin')}<b>Lugar ${i}</b><button class="tmi-x" aria-label="Fechar">${I('x')}</button></div>
+ const k='lugares.'+p.li;
+ return `<div class="tme"><div class="tme-h">${I('pin')}<b>Ponto turístico</b><button class="tmi-x" aria-label="Fechar">${I('x')}</button></div>
  <div class="fg"><label>Nome</label>${inp(k+'.n.pt',{ph:'Nome do lugar'})}</div>
- <div class="btn2"><button class="act" data-pedit="${i}">${I('edit')}Editar tudo</button><button class="act danger" data-delpin="${i-1}">${I('trash')}Excluir</button></div></div>`}
+ <div class="btn2"><button class="act" data-pedit="${p.li+1}">${I('edit')}Editar tudo</button><button class="act danger" data-delpin="${p.li}">${I('trash')}Excluir</button></div></div>`}
 function mountAdminMap(){
  const host=$('#admMap');if(!host)return;
  if(aMap&&aMap.fs)return;                 // em tela cheia: não reconstrói
@@ -1569,7 +1571,7 @@ function mountAdminMap(){
  admPinsCache=admPins();
  aMap=new TMap({edit:true,pins:()=>admPinsCache,info:admInfo,
   onMove:()=>{setDirty(true)},
-  onAdd:m=>{const c={x:m.vb.x+m.vb.w/2,y:m.vb.y+m.vb.h/2},it=NEW.lugares();it.mx=+(c.x/MW*100).toFixed(2);it.my=+(c.y/MH*100).toFixed(2);draft.lugares.push(it);setDirty(true);admPinsCache=admPins();m.select(admPinsCache.length-1,false);pinSel=admPinsCache.length-1;renderPinEdit(false);toast('Lugar criado — arraste até a posição certa');const f=m.info.querySelector('input');f&&setTimeout(()=>{f.select()},80)}});
+  onAdd:m=>{const c={x:m.vb.x+m.vb.w/2,y:m.vb.y+m.vb.h/2},it=NEW.lugares();it.mx=+(c.x/MW*100).toFixed(2);it.my=+(c.y/MH*100).toFixed(2);it.c='tur';draft.lugares.push(it);setDirty(true);admPinsCache=admPins();m.select(admPinsCache.length-1,false);pinSel=draft.lugares.length;renderPinEdit(false);toast('Lugar criado — arraste até a posição certa');const f=m.info.querySelector('input');f&&setTimeout(()=>{f.select()},80)}});
  host.appendChild(aMap.el);
  if(keep){aMap.lastW=keep.lastW;aMap.vb=keep.vb;aMap.sel=keep.sel;requestAnimationFrame(()=>{aMap.apply(keep.vb);aMap.renderPins();aMap.renderInfo()})}
 }
@@ -1624,9 +1626,9 @@ const TAB={
    +box('list','Itens da suíte e valores',`O total é somado sozinho: hoje ${brl((draft.suite.itens||[]).reduce((t,i)=>t+num(i.v),0))}.`,list('suite.itens','Adicionar item',it=>`${it.q||''} ${PT(it.n)} — ${brl(it.v)}`,k=>`<div class="row2">${fld('Quantidade',k+'.q',{ph:'01'})}${fld('Valor (R$)',k+'.v',{dec:1,ph:'0,00'})}</div>`+fld('Item',k+'.n',{bi:1}))+fld('Aviso de reembolso e multa','suite.aviso',{bi:1,area:1,rows:3}))
    +box('pin','Localização (rodapé fixo)','Aparece sempre no rodapé de “Minha suíte”, com Google Maps e, no iPhone, Apple Maps.',fld('Endereço exibido','endereco.texto',{help:'Também é usado para abrir o Apple Maps. Escreva o endereço completo.'})+imgf('Foto da fachada (aparece no mapa)','endereco.img')+fld('Link do Google Maps','endereco.maps',{ph:'https://maps.app.goo.gl/...',help:'No Google Maps, abra o local, toque em Compartilhar e cole aqui o link copiado. A posição no mapa ilustrado é ajustada na aba Mapa.'})),
  explore:()=>box('compass','Apresentação da cidade','Primeiro cartão da página Explore Santarém.',fld('Título','explore.titulo',{bi:1})+fld('Texto','explore.texto',{bi:1,area:1,rows:4})+imgf('Imagem','explore.img'))
-  +box('pin','Lugares','“Ponto turístico” aparece na aba Lugares; “Para ir a pé”, na aba A pé. Todos viram pontos no mapa.',list('lugares','Adicionar lugar',it=>(it.c==='pe'?'🚶 ':'')+PT(it.n),k=>fld('Nome','%.n'.replace('%',k),{bi:1})+fld('Tipo',k+'.c',{sel:[['tur','Ponto turístico'],['pe','Para ir a pé']],re:1})+fld('Distância / etiqueta','%.m'.replace('%',k),{bi:1,ph:'~40 min de carro'})+fld('Descrição','%.d'.replace('%',k),{bi:1,area:1,rows:3})+fld('Link do Google Maps',k+'.q',{ph:'Cole o link ou escreva o endereço'})+fld('Endereço (para o Apple Maps)',k+'.end',{ph:'Se vazio, usa o nome + Santarém'})+imgf('Imagem',k+'.img')+`<p class="help">${I('map','style="width:15px;height:15px;vertical-align:-3px"')} A posição nos mapas (ilustrado e de ruas) é definida na aba <b>Mapa</b>.</p>`))
+  +box('pin','Lugares','“Ponto turístico” aparece na aba Lugares; “Para ir a pé”, na aba A pé. Todos viram pontos no mapa.',list('lugares','Adicionar lugar',it=>(it.c==='pe'?'🚶 ':'')+PT(it.n),k=>fld('Nome','%.n'.replace('%',k),{bi:1})+fld('Tipo',k+'.c',{sel:[['tur','Ponto turístico (mapa ilustrado)'],['pe','Para ir a pé (mapa de ruas)']],re:1})+fld('Distância / etiqueta','%.m'.replace('%',k),{bi:1,ph:'~40 min de carro'})+fld('Descrição','%.d'.replace('%',k),{bi:1,area:1,rows:3})+fld('Link do Google Maps',k+'.q',{ph:'Cole o link ou escreva o endereço'})+fld('Endereço (para o Apple Maps)',k+'.end',{ph:'Se vazio, usa o nome + Santarém'})+imgf('Imagem',k+'.img')+`<p class="help">${I('map','style="width:15px;height:15px;vertical-align:-3px"')} A posição nos mapas (ilustrado e de ruas) é definida na aba <b>Mapa</b>.</p>`))
   +box('sun','Dica do anfitrião','',fld('Dica','explore.dica',{bi:1,area:1})),
- mapa:()=>`<div class="mview" style="margin-bottom:12px"><button data-amv="ilu"${amview==='ilu'?' class="on"':''}>${I('map')}Mapa ilustrado</button><button data-amv="ruas"${amview==='ruas'?' class="on"':''}>${I('walk')}Mapa de ruas</button></div>`+(amview==='ruas'?box('walk','Mapa de ruas','O hóspede vê este mapa no modo “Ruas”, com zoom até a calçada. Arraste cada pino até a porta do lugar. Use “Buscar” para achar pelo endereço e depois ajuste arrastando.',`<div class="btn2" style="margin-bottom:10px"><button class="act gold" data-pnew>${I('plus')}Novo ponto</button></div><div class="smap" id="aSMap"><div class="slf"></div><button class="sfs" data-asfs>${I('expand')}<span>Tela cheia</span></button></div><div id="pinEdit"></div><div class="sleg" id="aSleg"></div><p class="help">Toque num pino ou em “Editar” para mudar nome, tipo, descrição, link e foto. Depois clique em <b>Salvar</b>.</p>`):box('map','Mapa turístico','Segure um ponto e arraste até o lugar certo. Aproxime com dois dedos, com a rodinha do mouse ou com os botões + e −. Use “Tela cheia” para trabalhar com mais espaço.',`<div id="admMap" class="admmap"></div><p class="help">Ponto dourado = Tapajós Stay. Textos, fotos, links e o tipo (ponto turístico ou “para ir a pé”) de cada lugar ficam na aba <b>Explore</b>. Depois de posicionar, clique em <b>Salvar</b>.</p><div id="pinEdit"></div>`)),
+ mapa:()=>`<div class="mview" style="margin-bottom:12px"><button data-amv="ilu"${amview==='ilu'?' class="on"':''}>${I('map')}Mapa ilustrado</button><button data-amv="ruas"${amview==='ruas'?' class="on"':''}>${I('walk')}Mapa de ruas</button></div>`+(amview==='ruas'?box('walk','Mapa de ruas — lugares para ir a pé','Aqui ficam só os lugares do tipo “Para ir a pé”, pertinho do Tapajós Stay. O hóspede vê este mapa no modo “Ruas”, com zoom até a calçada. Arraste cada pino até a porta do lugar ou use “Buscar”.',`<div class="btn2" style="margin-bottom:10px"><button class="act gold" data-pnew>${I('plus')}Novo ponto</button></div><div class="smap" id="aSMap"><div class="slf"></div><button class="sfs" data-asfs>${I('expand')}<span>Tela cheia</span></button></div><div id="pinEdit"></div><div class="sleg" id="aSleg"></div><p class="help">Toque num pino ou em “Editar” para mudar nome, tipo, descrição, link e foto. Depois clique em <b>Salvar</b>.</p>`):box('map','Mapa ilustrado — pontos turísticos','Aqui ficam só os pontos turísticos. Os lugares para ir a pé ficam no Mapa de ruas. Segure um ponto e arraste até o lugar certo. Aproxime com dois dedos, com a rodinha do mouse ou com os botões + e −. Use “Tela cheia” para trabalhar com mais espaço.',`<div id="admMap" class="admmap"></div><p class="help">Ponto dourado = Tapajós Stay. Textos, fotos, links e o tipo (ponto turístico ou “para ir a pé”) de cada lugar ficam na aba <b>Explore</b>. Depois de posicionar, clique em <b>Salvar</b>.</p><div id="pinEdit"></div>`)),
   comer:()=>box('star','Pratos típicos','O hóspede toca no prato e vê os restaurantes que servem esse prato.',list('pratos','Adicionar prato',it=>PT(it.n),k=>fld('Nome',k+'.n',{bi:1})+fld('Descrição',k+'.d',{bi:1,area:1,rows:2})))
    +box('food','Restaurantes','A ordem desta lista é a ordem no app: use as setas para subir e descer. Os marcados como destaque aparecem primeiro, com fotos.',list('restaurantes','Adicionar restaurante',it=>(it.dest?'★ ':'')+it.n,k=>fld('Nome',k+'.n',{live:1})+inp(k+'.dest',{chk:'Destaque (aparece com fotos e em primeiro)'})+`<label class="lbl">Categorias</label><div class="chkgrid">${CATS.map(c=>inp(`${k}.cs.${c[0]}`,{chk:c[1].pt})).join('')}</div><label class="lbl">Pratos que serve</label><div class="chkgrid">${draft.pratos.map(p=>inp(`${k}.t.${p.id}`,{chk:PT(p.n)||'(sem nome)'})).join('')}</div>`+`<div class="row2">${fld('Preço',k+'.p',{sel:[['$','$ (econômico)'],['$$','$$ (médio)'],['$$$','$$$ (sofisticado)']]})}${fld('Avaliação',k+'.r',{sel:[5,4,3,2,1].map(n=>[n,'★'.repeat(n)]),num:1})}</div>`+fld('Descrição',k+'.d',{bi:1,area:1,rows:2})+fld('Link do Google Maps',k+'.q',{ph:'Cole o link (se vazio, usa o nome + Santarém)'})+fld('Endereço (para o Apple Maps)',k+'.end',{ph:'Se vazio, usa o nome + Santarém'})+fld('WhatsApp (opcional)',k+'.wa',{ph:'5593999999999',num:1})+imgf('Foto principal',k+'.img')+(val(k+'.dest')?`<label class="lbl">Mais fotos do local</label>`+list(k+'.fotos','Adicionar foto',(it,i)=>'Foto '+(i+2),kk=>imgf('Foto',kk)):''))),
  passeios:()=>box('boat','Passeios','O botão “Reservar” abre o WhatsApp do anfitrião, ou o número que você informar no passeio.',list('passeios','Adicionar passeio',it=>PT(it.n),k=>fld('Nome',k+'.n',{bi:1})+fld('Descrição',k+'.d',{bi:1,area:1,rows:3})+fld('Duração',k+'.t',{bi:1,ph:'~2 h'})+fld('Melhor época / horário',k+'.w',{bi:1,ph:'Manhã'})+fld('WhatsApp para reserva (opcional)',k+'.wa',{ph:'Se vazio, usa o do anfitrião',num:1})+imgf('Imagem',k+'.img'))),
@@ -1665,50 +1667,51 @@ function pinEditor(i){if(i==null||i<0)return '';
  if(i===0)return `<div class="abox pedit"><div class="tme-h">${I('home')}<b>Tapajós Stay</b>${fim}</div>${fld('Endereço exibido','endereco.texto',{help:'Também abre o Apple Maps.'})}${fld('Link do Google Maps','endereco.maps',{ph:'https://maps.app.goo.gl/...'})}${imgf('Foto da fachada (aparece ao tocar no ponto)','endereco.img')}<div class="btn2"><button class="act gold" data-pdone>${I('check')}Concluir</button></div></div>`;
  const l=draft.lugares[i-1];if(!l)return '';const k='lugares.'+(i-1);
  return `<div class="abox pedit"><div class="tme-h">${I(l.c==='pe'?'walk':'pin')}<b>${esc(PT(l.n)||'Novo ponto')}</b>${fim}</div>
-  ${fld('Nome',k+'.n',{bi:1})}${fld('Tipo',k+'.c',{sel:[['tur','Ponto turístico (aba Lugares)'],['pe','Para ir a pé (aba A pé)']],re:1})}
+  ${fld('Nome',k+'.n',{bi:1})}${fld('Tipo',k+'.c',{sel:[['tur','Ponto turístico (mapa ilustrado)'],['pe','Para ir a pé (mapa de ruas)']],re:1,help:l.c==='pe'?(amview==='ilu'?'Este ponto aparece no Mapa de ruas.':''):(amview==='ruas'?'Este ponto aparece no Mapa ilustrado.':'')})}
   ${fld('Etiqueta curta',k+'.m',{bi:1,help:'Ex.: “A 35 km”, “Centro”, “A pé”.'})}${fld('Descrição',k+'.d',{bi:1,area:1,rows:2})}
   ${fld('Link do Google Maps',k+'.q',{ph:'Cole o link ou escreva o endereço'})}${fld('Endereço (para o Apple Maps)',k+'.end',{ph:'Se vazio, usa o nome + Santarém'})}${imgf('Imagem',k+'.img')}
   <div class="btn2"><button class="act gold" data-pdone>${I('check')}Concluir</button><button class="act danger" data-delpin="${i-1}">${I('trash')}Excluir ponto</button></div></div>`}
 function renderPinEdit(scroll){const bx=$('#pinEdit');if(!bx)return;bx.innerHTML=pinEditor(pinSel);hydrate(bx);
  if(scroll&&pinSel>=0)setTimeout(()=>{const r=bx.getBoundingClientRect();$('#admin').scrollBy({top:r.top-80,behavior:'smooth'})},60)}
-function pinSelect(i,scroll){pinSel=i;
- if(aMap&&!aMap.fs&&aMap.sel!==i)aMap.select(i,false);
- if(aSMap){aSMap.sel=i;aStreetRender(false)}
+const vIdx=(list,id)=>list?list.findIndex(p=>pidOf(p)===id):-1;
+function pinSelect(id,scroll){pinSel=id;
+ if(aMap&&!aMap.fs){const vi=vIdx(admPinsCache,id);if(aMap.sel!==vi)aMap.select(vi,false)}
+ if(aSMap){aSMap.sel=vIdx(aRefs(),id);aStreetRender(false)}
  renderPinEdit(scroll)}
 function newPin(){const it=NEW.lugares();it.mx=draft.endereco.mx;it.my=draft.endereco.my;
  if(aSMap){const c=aSMap.m.getCenter();it.lat=+c.lat.toFixed(6);it.lng=+c.lng.toFixed(6)}
  else if(aMap){const c={x:aMap.vb.x+aMap.vb.w/2,y:aMap.vb.y+aMap.vb.h/2};it.mx=+(c.x/MW*100).toFixed(2);it.my=+(c.y/MH*100).toFixed(2)}
- draft.lugares.push(it);setDirty(true);admPinsCache=admPins();const i=draft.lugares.length;
- if(aMap&&!aMap.fs){aMap.renderPins();aMap.select(i,false)}
+ it.c=aSMap?'pe':'tur';draft.lugares.push(it);setDirty(true);admPinsCache=admPins();const i=draft.lugares.length;
+ if(aMap&&!aMap.fs)aMap.renderPins();
  pinSelect(i,true);toast(aSMap?'Ponto criado no centro do mapa — arraste até o lugar certo':'Ponto criado — arraste até a posição certa');
  setTimeout(()=>{const f=document.querySelector('#pinEdit input');f&&f.select()},350)}
 /* mapa de ruas do painel */
-const aRefs=()=>[{k:'apt',n:b('Tapajós Stay','Tapajós Stay'),ref:draft.endereco,q:draft.endereco.texto},...draft.lugares.map(l=>({n:l.n,ref:l,c:l.c,q:l.end||(PT(l.n)+', Santarém, Pará')}))];
+const aRefs=()=>[{k:'apt',n:b('Tapajós Stay','Tapajós Stay'),ref:draft.endereco,q:draft.endereco.texto,li:-1},...draft.lugares.map((l,li)=>({n:l.n,ref:l,c:l.c,li,q:l.end||(PT(l.n)+', Santarém, Pará')})).filter(r=>r.c==='pe')];
 function aSMapDestroy(){if(aSMap){try{aSKeep={c:aSMap.m.getCenter(),z:aSMap.m.getZoom()};aSMap.m.remove()}catch(_){}aSMap=null}document.querySelectorAll('#app > .smap.fs').forEach(h=>{if(h._ph&&h._ph.isConnected)h._ph.remove();h.remove()})}
 async function mountAdminStreet(){const host=$('#aSMap');if(!host)return;
  try{await loadLeaflet()}catch(_){host.querySelector('.slf').innerHTML='<p style="padding:20px">Não foi possível carregar o mapa de ruas. Verifique a internet.</p>';return}
  if(!host.isConnected)return;aSMapDestroy();
  const m=window.L.map(host.querySelector('.slf'),{maxZoom:19,zoomSnap:.5}).setView(SANT,14);tiles(m);
- aSMap={m,mk:{},sel:pinSel,host};fsBtn(host,()=>aSMap&&aSMap.m);if(aSKeep){m.setView(aSKeep.c,aSKeep.z,{animate:false});aStreetRender(false)}else aStreetRender(true);renderPinEdit(false);
+ aSMap={m,mk:{},sel:vIdx(aRefs(),pinSel),host};fsBtn(host,()=>aSMap&&aSMap.m);if(aSKeep){m.setView(aSKeep.c,aSKeep.z,{animate:false});aStreetRender(false)}else aStreetRender(true);renderPinEdit(false);
 }
 const aShowMap=()=>{const h=$('#aSMap');if(h&&!h.classList.contains('fs')){const r=h.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-70)$('#admin').scrollBy({top:r.top-90,behavior:'smooth'})}};
 function aStreetRender(fit){if(!aSMap)return;const Lf=window.L,m=aSMap.m,rs=aRefs(),host=aSMap.host;Object.values(aSMap.mk).forEach(x=>x.remove());aSMap.mk={};
  rs.forEach((r,i)=>{if(!hasLL(r.ref))return;const mk=Lf.marker([r.ref.lat,r.ref.lng],{icon:spinIcon(r,i===aSMap.sel),draggable:true,autoPan:true,zIndexOffset:r.k==='apt'?500:0}).addTo(m);
-  mk.on('dragend',()=>{const ll=mk.getLatLng();r.ref.lat=+ll.lat.toFixed(6);r.ref.lng=+ll.lng.toFixed(6);setDirty(true);if(pinSel!==i)pinSelect(i,false);else aStreetRender(false)});
-  mk.on('click',ev=>{window.L.DomEvent.stopPropagation(ev);if(host.classList.contains('fs'))fsCard(i);else pinSelect(i,true)});aSMap.mk[i]=mk});
+  mk.on('dragend',()=>{const ll=mk.getLatLng();r.ref.lat=+ll.lat.toFixed(6);r.ref.lng=+ll.lng.toFixed(6);setDirty(true);if(pinSel!==pidOf(r))pinSelect(pidOf(r),false);else aStreetRender(false)});
+  mk.on('click',ev=>{window.L.DomEvent.stopPropagation(ev);if(host.classList.contains('fs'))fsCard(i);else pinSelect(pidOf(r),true)});aSMap.mk[i]=mk});
  const pos=rs.filter(r=>hasLL(r.ref));
  if(fit){if(pos.length>1)m.fitBounds(pos.map(r=>[r.ref.lat,r.ref.lng]),{padding:[40,40],maxZoom:17});else if(pos.length===1)m.setView([pos[0].ref.lat,pos[0].ref.lng],16)}
- const lg=$('#aSleg');if(lg)lg.innerHTML=rs.map((r,i)=>{const ok=hasLL(r.ref);return `<div class="r${i===aSMap.sel?' on':''}">${I(r.k==='apt'?'home':r.c==='pe'?'walk':'pin','style="width:18px;height:18px;color:var(--gold3)"')}<b>${esc(PT(r.n))}</b><button data-pedit="${i}">Editar</button>${ok?`<button data-sv="${i}">Ver</button><button data-sb="${i}">Buscar</button><button data-sx="${i}" aria-label="Tirar do mapa de ruas" title="Tirar do mapa de ruas">${I('x','style="width:14px;height:14px"')}</button>`:`<small>sem posição</small><button data-sc="${i}">Pôr no centro</button><button data-sb="${i}">Buscar</button>`}</div>`}).join('');
+ const lg=$('#aSleg');if(lg)lg.innerHTML=rs.map((r,i)=>{const ok=hasLL(r.ref);return `<div class="r${i===aSMap.sel?' on':''}">${I(r.k==='apt'?'home':r.c==='pe'?'walk':'pin','style="width:18px;height:18px;color:var(--gold3)"')}<b>${esc(PT(r.n))}</b><button data-pedit="${pidOf(r)}">Editar</button>${ok?`<button data-sv="${i}">Ver</button><button data-sb="${i}">Buscar</button><button data-sx="${i}" aria-label="Tirar do mapa de ruas" title="Tirar do mapa de ruas">${I('x','style="width:14px;height:14px"')}</button>`:`<small>sem posição</small><button data-sc="${i}">Pôr no centro</button><button data-sb="${i}">Buscar</button>`}</div>`}).join('');
 }
 function fsCard(i){if(!aSMap)return;const r=aRefs()[i];aSMap.sel=i;aStreetRender(false);let c=aSMap.host.querySelector('.sinfo');if(!c){c=document.createElement('div');c.className='sinfo';aSMap.host.appendChild(c)}
  c.innerHTML=`<div class="tmi" style="padding:14px 16px;border-radius:18px;background:#fffaf0;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);display:flex;align-items:center;gap:10px"><b style="flex:1;font:700 16px Lora,serif;color:var(--g8)">${esc(PT(r.n))}</b><button class="act gold sm" data-fse>${I('edit')}Editar</button><button class="act sm" data-fsx aria-label="Fechar">${I('x')}</button></div>`;
- c.querySelector('[data-fse]').onclick=e=>{e.stopPropagation();c.innerHTML='';streetFs(aSMap.host,aSMap.m);pinSelect(i,true)};
+ c.querySelector('[data-fse]').onclick=e=>{e.stopPropagation();c.innerHTML='';streetFs(aSMap.host,aSMap.m);pinSelect(pidOf(r),true)};
  c.querySelector('[data-fsx]').onclick=e=>{e.stopPropagation();c.innerHTML=''}}
 async function aStreetFind(i){const r=aRefs()[i];if(!r||!aSMap)return;toast('Buscando “'+PT(r.n)+'”…');
  try{const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&accept-language=pt-BR&viewbox=-55.25,-2.25,-54.45,-3.1&q='+encodeURIComponent(r.q||PT(r.n)+', Santarém, Pará');
   const res=await withTimeout(fetch(u,{headers:{'Accept':'application/json'}}).then(x=>x.json()),10000);
   if(!res||!res.length){toast('Não encontrado. Use “Pôr no centro” e arraste o pino.');return}
-  r.ref.lat=+(+res[0].lat).toFixed(6);r.ref.lng=+(+res[0].lon).toFixed(6);aSMap.sel=i;setDirty(true);aStreetRender(false);aShowMap();aSMap.m.flyTo([r.ref.lat,r.ref.lng],17);toast('Encontrado — confira e ajuste arrastando o pino')}
+  r.ref.lat=+(+res[0].lat).toFixed(6);r.ref.lng=+(+res[0].lon).toFixed(6);aSMap.sel=i;pinSel=pidOf(r);renderPinEdit(false);setDirty(true);aStreetRender(false);aShowMap();aSMap.m.flyTo([r.ref.lat,r.ref.lng],17);toast('Encontrado — confira e ajuste arrastando o pino')}
  catch(e){toast('Busca indisponível agora. Posicione arrastando o pino.')}}
 
 async function loadPedidos(){const bx=$('#pedBox');if(!bx)return;
@@ -1758,8 +1761,8 @@ async function adminClick(e){
   else{const j=ac.dataset.act==='up'?i-1:i+1;if(j<0||j>=arr.length)return true;[arr[i],arr[j]]=[arr[j],arr[i]];const a=openSet.has(p+'.'+i),bb=openSet.has(p+'.'+j);openSet.delete(p+'.'+i);openSet.delete(p+'.'+j);a&&openSet.add(p+'.'+j);bb&&openSet.add(p+'.'+i)}
   setDirty(true);rerenderTab();return true}
   const amv=t.closest('[data-amv]');if(amv){amview=amv.dataset.amv;aSKeep=null;rerenderTab();return true}
-  const sv=t.closest('[data-sv]');if(sv&&aSMap){const r=aRefs()[+sv.dataset.sv];pinSel=aSMap.sel=+sv.dataset.sv;aStreetRender(false);renderPinEdit(false);aShowMap();aSMap.m.flyTo([r.ref.lat,r.ref.lng],18);return true}
-  const scn=t.closest('[data-sc]');if(scn&&aSMap){const r=aRefs()[+scn.dataset.sc],c=aSMap.m.getCenter();r.ref.lat=+c.lat.toFixed(6);r.ref.lng=+c.lng.toFixed(6);pinSel=aSMap.sel=+scn.dataset.sc;setDirty(true);aStreetRender(false);renderPinEdit(false);aShowMap();toast('Pino colocado no centro — arraste até o lugar certo');return true}
+  const sv=t.closest('[data-sv]');if(sv&&aSMap){const r=aRefs()[+sv.dataset.sv];aSMap.sel=+sv.dataset.sv;pinSel=pidOf(r);aStreetRender(false);renderPinEdit(false);aShowMap();aSMap.m.flyTo([r.ref.lat,r.ref.lng],18);return true}
+  const scn=t.closest('[data-sc]');if(scn&&aSMap){const r=aRefs()[+scn.dataset.sc],c=aSMap.m.getCenter();r.ref.lat=+c.lat.toFixed(6);r.ref.lng=+c.lng.toFixed(6);aSMap.sel=+scn.dataset.sc;pinSel=pidOf(r);setDirty(true);aStreetRender(false);renderPinEdit(false);aShowMap();toast('Pino colocado no centro — arraste até o lugar certo');return true}
   const sbn=t.closest('[data-sb]');if(sbn){aStreetFind(+sbn.dataset.sb);return true}
   const sxn=t.closest('[data-sx]');if(sxn&&aSMap){const r=aRefs()[+sxn.dataset.sx];delete r.ref.lat;delete r.ref.lng;setDirty(true);aStreetRender(false);return true}
   if(t.closest('#pedReload')){loadPedidos();return true}
@@ -1807,7 +1810,7 @@ document.addEventListener('click',async e=>{
   const et=e.target.closest('[data-et]');if(et){exploreTab(et.dataset.et);$('#page').scrollTop=Math.min($('#page').scrollTop,$('.pband')?$('.pband').offsetHeight-10:0);return}
   const fcb=e.target.closest('[data-fc]');if(fcb){food('all',fcb.dataset.fc);return}
   const mv=e.target.closest('[data-mv]');if(mv){mview=mv.dataset.mv;exploreTab('mapa');return}
-  if(e.target.closest('[data-goruas]')){mview='ruas';mfil='pe';exploreTab('mapa');document.querySelectorAll('#etabs button').forEach(x=>x.classList.toggle('on',x.dataset.et==='mapa'));return}
+  if(e.target.closest('[data-goruas]')){mview='ruas';exploreTab('mapa');document.querySelectorAll('#etabs button').forEach(x=>x.classList.toggle('on',x.dataset.et==='mapa'));return}
   if(e.target.closest('.sinfo .tmi-x')){selectStreet(-1);return}
   const mf=e.target.closest('[data-mf]');if(mf){mapFilter(mf.dataset.mf);return}
   const ds=e.target.closest('[data-dish]');if(ds){const c=ds.dataset.dish,n=c===curDish?'all':c;food(n);const fl=$('#flist');if(n!=='all'&&fl)$('#page').scrollBy({top:fl.getBoundingClientRect().top-96,behavior:'smooth'});return}
