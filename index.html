@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261221.123830">
+<meta name="versao" content="20261221.141542">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -1079,6 +1079,15 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 
 .svpg{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(217,174,76,.4);font:600 14px Outfit,sans-serif;color:var(--muted)}
 
+.mt-h{display:flex;align-items:center;gap:8px;margin:6px 4px 10px;font:700 18px Lora,serif;color:var(--g8)}
+.mt-h .i{width:20px;height:20px;color:var(--gold3)}
+.mt-h:not(:first-child){margin-top:22px}
+.appc{display:flex;align-items:center;gap:14px}
+.appi{flex:none;width:56px;height:56px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(160deg,#196a40,#0c3a23);color:var(--gold2);box-shadow:0 8px 16px -10px rgba(7,42,24,.8)}
+.appi .i{width:28px;height:28px}
+.appt h4{margin:0;font:700 19px Lora,serif;color:var(--g8)}
+.appt p{margin:3px 0 0;font:14px Outfit,sans-serif;color:var(--muted)}
+
 .locbar .rota{display:inline-flex;align-items:center;gap:6px}
 .rapps{display:grid;gap:10px}
 .rapp{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #e6d9b5;text-decoration:none;color:var(--g8)}
@@ -1241,6 +1250,7 @@ const DEF={
   {n:'Barco Encanto do Rio',d:b('Passeios de barco pelo Tapajós.','Boat tours on the Tapajós.'),off:'10%',code:'TAPAJOS10',wa:''},
   {n:'Arte Ribeirinha',d:b('Artesanato e cerâmica tapajônica.','Crafts and Tapajônica pottery.'),off:'15%',code:'STAY15',wa:''}
  ],
+ apps:[{n:'Urbano Norte',d:b('Corridas por aplicativo em Santarém.','Ride-hailing app in Santarém.'),and:'br.com.urbanonorte.passenger.drivermachine',ios:'https://apps.apple.com/br/app/id1244757393',sch:''}],
  motoristas:[
   {n:'Carlos Mendes',car:b('Sedan com ar · 4 lugares','Air-conditioned sedan · 4 seats'),l:b('Português','Portuguese'),wa:'5593999990001',img:''},
   {n:'Ana Souza',car:b('SUV · 6 lugares · aeroporto','SUV · 6 seats · airport runs'),l:b('Português, inglês','Portuguese, English'),wa:'5593999990002',img:''}
@@ -1279,7 +1289,7 @@ const S=[
  {id:'servicos',ic:'bell',t:b('Serviços','Services'),s:b('Limpeza, enxoval e lavanderia com dia e horário marcados.','Cleaning, linen and laundry, booked for the day and time you choose.')},
  {id:'mercadinho',ic:'cart',t:b('Mercadinho','Mini market'),s:b('Pegue, adicione à comanda e pague no PIX.','Grab it, add it to your tab and pay by PIX.')},
  {id:'parceiros',ic:'hand',t:b('Parceiros','Partners'),s:b('Descontos exclusivos para hóspedes.','Exclusive discounts for guests.')},
- {id:'motoristas',ic:'car',t:b('Motoristas particulares','Private drivers'),s:b('Motoristas de confiança, indicados por nós.','Trusted drivers we recommend.')},
+ {id:'motoristas',ic:'car',t:b('Motoristas','Drivers'),s:b('Corrida por aplicativo e motoristas de confiança.','Ride-hailing apps and trusted drivers.')},
  {id:'contato',ic:'phone',t:b('Contatos','Contacts'),s:b('Anfitrião, emergências e telefones úteis.','Host, emergencies and useful numbers.')}
 ];
 
@@ -1316,6 +1326,11 @@ const digits=s=>String(s||'').replace(/\D/g,'');
 const wa=(n,msg)=>'https://wa.me/'+digits(n)+(msg?'?text='+encodeURIComponent(msg):'');
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const amaps=q=>'https://maps.apple.com/?q='+encodeURIComponent(q);
+/* abre o app de transporte do próprio celular; sem o app, vai para a loja */
+function openApp(a){if(!a)return;const ua=navigator.userAgent,play=a.and?'https://play.google.com/store/apps/details?id='+encodeURIComponent(a.and):'';
+ if(/android/i.test(ua)&&a.and){location.href=`intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${a.and};S.browser_fallback_url=${encodeURIComponent(play)};end`;return}
+ if(isIOS&&a.ios){if(a.sch){const t=Date.now();location.href=a.sch;setTimeout(()=>{if(!document.hidden&&Date.now()-t<3000)location.href=a.ios},1600);return}location.href=a.ios;return}
+ window.open(play||a.ios,'_blank','noopener')}
 /* escolha do app de mapas para a rota até o Tapajós Stay */
 function rotaSheet(){const P=lang==='pt',E=DATA.endereco||{},ll=hasLL(E)?`${E.lat},${E.lng}`:'',rua=String(E.rua||'').trim(),txt=rua?(/santar[eé]m/i.test(rua)?rua:rua+', Santarém - PA'):(E.texto||''),lk=String(E.maps||'').trim(),isLink=/^https?:\/\//i.test(lk);
  const dest=encodeURIComponent(ll||txt||lk);
@@ -1480,7 +1495,8 @@ const R={
   +`<div class="chips" id="fcats"><button data-fc="all">${P?'Todos':'All'}</button>${CATS.filter(c=>used.has(c[0])).map(c=>`<button data-fc="${c[0]}">${L(c[1])}</button>`).join('')}</div><div id="flist" style="display:grid;gap:14px"></div>`},
  passeios(){return DATA.passeios.map(t=>card(`${pic(t.img)}<h4>${tx(t.n)}</h4><div class="meta">${L(t.t)?`<span>${I('timer')}${tx(t.t)}</span>`:''}${L(t.w)?`<span>${I('sun')}${tx(t.w)}</span>`:''}</div><p>${fmt(t.d)}</p><div class="acts"><a class="act gold" href="${wa(t.wa||DATA.contato.whatsapp,(lang==='pt'?'Olá! Tenho interesse no passeio: ':'Hi! I\'m interested in the tour: ')+L(t.n))}" target="_blank" rel="noopener">${I('wa')}${L(T.book)}</a></div>`)).join('')},
  parceiros(){return DATA.parceiros.map(p=>card(`<div class="person"><div class="av">${I('tag','style="width:26px;height:26px"')}</div><div style="flex:1"><h4>${esc(p.n)}</h4><div style="color:var(--muted);font-size:15px">${tx(p.d)}</div></div><b style="font:800 24px Cinzel,serif;color:var(--gold3)">${esc(p.off)}</b></div>${p.code?`<div class="code"><b>${esc(p.code)}</b><button class="cbtn" data-copy="${esc(p.code)}">${I('copy','style="width:18px;height:18px"')}${L(T.copy)}</button></div>`:''}${p.wa?`<div class="acts"><a class="act" href="${wa(p.wa)}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a></div>`:''}`)).join('')+(DATA.parceiros.length?`<p class="note">${lang==='pt'?'Apresente o código no estabelecimento.':'Show the code at the venue.'}</p>`:'')},
- motoristas(){return DATA.motoristas.map(d=>card(`<div class="person">${d.img?`<div class="av" data-src="${esc(d.img)}"></div>`:`<div class="av">${esc(String(d.n).split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join(''))}</div>`}<div><h4>${esc(d.n)}</h4><div class="stars">★★★★★</div></div></div><div class="meta" style="margin-top:12px">${L(d.car)?`<span>${I('car')}${tx(d.car)}</span>`:''}${L(d.l)?`<span>${I('chat')}${tx(d.l)}</span>`:''}</div>${d.wa?`<div class="acts"><a class="act gold" href="${wa(d.wa,lang==='pt'?'Olá! Sou hóspede do Tapajós Stay e gostaria de uma corrida.':'Hi! I\'m a Tapajós Stay guest and would like a ride.')}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a></div>`:''}`)).join('')},
+ motoristas(){const P=lang==='pt',A=(DATA.apps||[]).filter(a=>a.n&&(a.and||a.ios));
+  return (A.length?`<h3 class="mt-h">${I('car')}${P?'Motorista por aplicativo':'Ride-hailing app'}</h3>`+A.map((a,i)=>card(`<div class="appc"><div class="appi">${I('car')}</div><div class="appt"><h4>${esc(a.n)}</h4>${L(a.d)?`<p>${tx(a.d)}</p>`:''}</div></div><div class="acts"><button class="act gold" data-app="${i}" style="width:100%">${I('ext')}${P?'Abrir o '+esc(a.n):'Open '+esc(a.n)}</button></div><p class="note" style="margin:8px 0 0">${P?'Abre o aplicativo no seu celular. Se ainda não tiver, leva você à loja para instalar.':'Opens the app on your phone. If you don’t have it yet, takes you to the store to install it.'}</p>`)).join('')+(DATA.motoristas.length?`<h3 class="mt-h">${I('chat')}${P?'Motoristas particulares':'Private drivers'}</h3>`:''):'')+DATA.motoristas.map(d=>card(`<div class="person">${d.img?`<div class="av" data-src="${esc(d.img)}"></div>`:`<div class="av">${esc(String(d.n).split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join(''))}</div>`}<div><h4>${esc(d.n)}</h4><div class="stars">★★★★★</div></div></div><div class="meta" style="margin-top:12px">${L(d.car)?`<span>${I('car')}${tx(d.car)}</span>`:''}${L(d.l)?`<span>${I('chat')}${tx(d.l)}</span>`:''}</div>${d.wa?`<div class="acts"><a class="act gold" href="${wa(d.wa,lang==='pt'?'Olá! Sou hóspede do Tapajós Stay e gostaria de uma corrida.':'Hi! I\'m a Tapajós Stay guest and would like a ride.')}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a></div>`:''}`)).join('')},
  servicos(){const V=DATA.servicos,P=lang==='pt';
   return `<div class="chips etabs two" id="svtabs"><button data-svt="novo"${svtab==='novo'?' class="on"':''}>${I('bell','style="width:18px;height:18px"')}${P?'Solicitar':'Request'}</button><button data-svt="meus"${svtab==='meus'?' class="on"':''}>${I('list','style="width:18px;height:18px"')}${P?'Minha comanda':'My tab'}<span class="cnt" id="svCnt"></span></button></div><div id="svNovo" class="svpane"${svtab==='novo'?'':' hidden'}>`+card(`<h4>${I('bell')}${P?'Serviços Tapajós Stay':'Tapajós Stay services'}</h4><p>${fmt(V.texto)}</p>`)
   +card(`<h4>${I('list')}${P?'1. Escolha os serviços':'1. Choose the services'}</h4><div id="svcList">${V.itens.map((x,i)=>`<div class="svc"><div class="n"><b>${tx(x.n)}</b>${L(x.d)?`<small>${tx(x.d)}</small>`:''}</div><span class="pr">${brl(x.v)}</span>${qtyCtl('sv',i,svcQ[i]||0)}</div>`).join('')}</div>`)
@@ -2083,6 +2099,7 @@ const NEW={
  restaurantes:()=>({n:'Novo restaurante',c:'reg',cs:{reg:true},d:b('',''),p:'$$',r:5,q:'',wa:'',img:'',t:{},dest:false,fotos:[],end:''}),
  passeios:()=>({n:b('Novo passeio',''),d:b('',''),t:b('',''),w:b('',''),img:'',wa:''}),
  parceiros:()=>({n:'Novo parceiro',d:b('',''),off:'',code:'',wa:''}),
+ apps:()=>({n:'Novo aplicativo',d:b('',''),and:'',ios:'',sch:''}),
  motoristas:()=>({n:'Novo motorista',car:b('',''),l:b('Português','Portuguese'),wa:'',img:''}),
   emergencias:()=>({num:'',l:b('','')}),
   suites:()=>'Nova suíte',fotos:()=>'',
@@ -2121,7 +2138,7 @@ const TAB={
    +box('pix','PIX','O QR Code e o “copia e cola” são gerados com o valor exato do carrinho.',fld('Chave PIX','mercadinho.pix.chave',{ph:'CPF, CNPJ, e-mail, telefone ou chave aleatória',help:'Telefone no formato +5565999999999. Sem a chave, o botão de pagar manda o hóspede falar com você.'})+`<div class="row2">${fld('Nome do recebedor','mercadinho.pix.nome')}${fld('Cidade','mercadinho.pix.cidade')}</div>`),
   pedidos:()=>`<div id="pedBox"><div class="pd-skel"></div></div>`,
  parceiros:()=>box('hand','Parceiros','Estabelecimentos com desconto para hóspedes.',list('parceiros','Adicionar parceiro',it=>it.n,k=>fld('Nome',k+'.n',{live:1})+fld('Descrição',k+'.d',{bi:1})+`<div class="row2">${fld('Desconto',k+'.off',{ph:'10%'})}${fld('Código do cupom',k+'.code',{ph:'TAPAJOS10'})}</div>`+fld('WhatsApp (opcional)',k+'.wa',{num:1}))),
- motoristas:()=>box('car','Motoristas particulares','',list('motoristas','Cadastrar motorista',it=>it.n,k=>fld('Nome',k+'.n',{live:1})+fld('WhatsApp',k+'.wa',{ph:'5593999999999',num:1,help:'Somente números, com 55 e DDD.'})+fld('Veículo',k+'.car',{bi:1,ph:'Sedan com ar · 4 lugares'})+fld('Idiomas',k+'.l',{bi:1})+imgf('Foto (opcional)',k+'.img'))),
+ motoristas:()=>box('car','Motorista por aplicativo','Botão que abre o app de corridas instalado no celular do hóspede. Se ele não tiver o app, vai para a App Store ou o Google Play.',list('apps','Cadastrar aplicativo',it=>it.n,k=>fld('Nome do app',k+'.n',{live:1})+fld('Descrição',k+'.d',{bi:1})+fld('Android: ID do app no Google Play',k+'.and',{ph:'br.com.urbanonorte.passenger.drivermachine',help:'Está no link do Google Play, depois de “id=”.'})+fld('iPhone: link da App Store',k+'.ios',{ph:'https://apps.apple.com/br/app/id...'})+fld('iPhone: link para abrir o app (opcional)',k+'.sch',{ph:'ex.: urbanonorte://',help:'Se a empresa informar o endereço de abertura do app, o iPhone abre o app direto; sem ele, abre a página do app na App Store, onde aparece o botão “Abrir”.'})))+box('car','Motoristas particulares','',list('motoristas','Cadastrar motorista',it=>it.n,k=>fld('Nome',k+'.n',{live:1})+fld('WhatsApp',k+'.wa',{ph:'5593999999999',num:1,help:'Somente números, com 55 e DDD.'})+fld('Veículo',k+'.car',{bi:1,ph:'Sedan com ar · 4 lugares'})+fld('Idiomas',k+'.l',{bi:1})+imgf('Foto (opcional)',k+'.img'))),
  contato:()=>box('chat','Contato do anfitrião','Usado em Contatos e nos botões de reserva.',fld('WhatsApp','contato.whatsapp',{num:1,ph:'5593999999999',help:'Somente números, com 55 e DDD.'})+`<div class="row2">${fld('Telefone exibido','contato.phone')}${fld('E-mail','contato.email',{type:'email'})}</div>`+fld('Mensagem','contato.texto',{bi:1,area:1,rows:2}))
    +box('cross','Saúde','UPA, hospitais e planos de saúde, com rota no mapa.',list('saude','Adicionar local',it=>PT(it.n),k=>fld('Nome',k+'.n',{bi:1})+fld('Endereço',k+'.end',{help:'Aparece para o hóspede e abre o Apple Maps.'})+fld('Link do Google Maps',k+'.q',{ph:'Cole o link ou escreva o endereço'})))
   +box('alert','Telefones de emergência','',list('emergencias','Adicionar telefone',it=>`${it.num} — ${PT(it.l)}`,k=>`<div class="row2">${fld('Número',k+'.num',{num:1})}${fld('Nome (PT)',k+'.l.pt')}</div>`+fld('Nome (EN)',k+'.l.en'))),
@@ -2555,6 +2572,7 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('#buyOk')){buyOk();return}
   if(e.target.closest('#payOpen')){payKind='merc';pixSheet();return}
   if(e.target.closest('[data-rota]')){rotaSheet();return}
+  {const ap=e.target.closest('[data-app]');if(ap){openApp((DATA.apps||[]).filter(a=>a.n&&(a.and||a.ios))[+ap.dataset.app]);return}}
   if(e.target.closest('#svPay')){payKind='svc';pixSheet();return}
   if(e.target.closest('#cmdPay')){payKind='all';pixSheet();return}
   if(e.target.closest('#paid')){paid();return}
