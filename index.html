@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261221.103527">
+<meta name="versao" content="20261221.104108">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -1081,6 +1081,10 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 
 /* comanda do hóspede */
 .cartbar[hidden]{display:none!important}
+/* rodapé sempre colado embaixo, mesmo com pouco conteúdo */
+#page:not(.hide):has(> .cartbar.on:not([hidden])){display:flex;flex-direction:column}
+#page:has(> .cartbar.on:not([hidden]))>*{flex-shrink:0}
+#page>.cartbar{margin-top:auto}
 .cmdbar .t span{display:block;color:rgba(248,241,222,.8)}
 .cmdbar .act:disabled{opacity:.45}
 details.cmd{border-radius:22px;background:#fffaf0;border:1px solid rgba(217,174,76,.35);box-shadow:0 12px 28px -22px rgba(12,58,35,.6);overflow:hidden}
@@ -1657,7 +1661,7 @@ function cmdTotais(){const sp=svPg(),ps=svcAll||[];svcPs=ps.filter(p=>svOk(p)&&!
 function updCmdBar(){const bar=$('#cmdbar');const vis=(cur==='mercadinho'&&mktab==='meus')||(cur==='servicos'&&svtab==='meus');
  const cb=$('#cartbar');if(cb)cb.hidden=cur==='mercadinho'&&mktab==='meus';
  if(!bar)return;bar.hidden=!vis;if(!vis)return;const P=lang==='pt',T=cmdTotais();
- $('#cmdT').textContent=brl(T.t);$('#cmdS').textContent=T.t>0?(P?'Total da comanda':'Tab total'):(P?'Tudo pago. Obrigado!':'All paid. Thank you!');
+ $('#cmdT').textContent=brl(T.t);$('#cmdS').textContent=T.t>0?(P?'Total da comanda':'Tab total'):(comprasL().length||T.ps.length?(P?'Tudo pago. Obrigado!':'All paid. Thank you!'):(P?'Sua comanda está vazia':'Your tab is empty'));
  const bt=$('#cmdPay');bt.disabled=T.t<=0}
 async function renderComanda(ctx){const sel=ctx==='merc'?'#comprasBox':'#meusPed';if(!$(sel))return;
  const draw=()=>{const box=$(sel);if(!box)return;const P=lang==='pt',T=cmdTotais(),op=cmdOpen[ctx],l=comprasL();
