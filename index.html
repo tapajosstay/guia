@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261222.103810">
+<meta name="versao" content="20261222.110032">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -288,7 +288,7 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
 .phead .back{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--gold2)}
 .phead .back:hover{background:rgba(255,255,255,.08)}
 .phead h2{flex:1;margin:0;font:700 18px/1.2 Cinzel,serif;letter-spacing:.04em;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.phead .lang{--w:40px;--h:32px;font-size:14px;flex:none}
+.phead .lang{--w:44px;--h:32px;font-size:13px;flex:none}
 .pband{position:relative;overflow:hidden;padding:30px 22px 58px;color:var(--cream);background:radial-gradient(120% 100% at 80% 0%,#1d6b40,var(--g8) 55%,var(--g9))}
 .pband .big{width:66px;height:66px;display:grid;place-items:center;border-radius:20px;border:1.5px solid var(--gold);color:var(--gold2);background:rgba(255,255,255,.05);margin-bottom:14px;animation:pop .7s var(--ease) both}
 .pband .big svg{width:38px;height:38px}
@@ -338,6 +338,8 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
 .code{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 10px 10px 14px;border:1.5px dashed var(--gold3);border-radius:14px;background:var(--cream)}
 .code b{font:700 18px Outfit,sans-serif;letter-spacing:.12em;color:var(--g8)}
 .code .cbtn{color:var(--g8);border-color:var(--gold3)}
+.card .cbtn,.code .cbtn{background:var(--goldg);color:#2d1f05;border-color:transparent;font-weight:600;box-shadow:0 6px 14px -8px rgba(168,120,31,.8)}
+.card .cbtn:hover{filter:brightness(1.05);background:var(--goldg)}
 .person{display:flex;align-items:center;gap:14px}
 .av{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 20px Cinzel,serif;color:var(--gold2);background:radial-gradient(circle at 30% 30%,#1d6b40,var(--g9));border:2px solid var(--gold)}
 .person h4{margin:0}
@@ -801,7 +803,7 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 .lbx .bar b.lbn{color:var(--gold2);font-weight:700}
 
 /* tela inicial: PT/EN igual às outras páginas e menu menor */
-#home .lang{--w:40px;--h:32px;font-size:14px}
+#home .lang{--w:44px;--h:32px;font-size:13px}
 #home .burger{width:42px;height:42px;align-content:center;border-radius:50%;border:1.5px solid var(--gold);background:rgba(7,42,24,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #home .burger span{width:20px;height:3px;margin:2px 0;background:linear-gradient(90deg,#fff1c4,#f3cf72 45%,#e8bb4f);animation:none;box-shadow:0 1px 3px rgba(0,0,0,.45)}
 #home .burger:hover span:nth-child(2){width:14px}
