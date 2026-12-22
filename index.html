@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261222.170257">
+<meta name="versao" content="20261222.170453">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -1401,6 +1401,7 @@ const DEF={
   {n:'Barco Encanto do Rio',d:b('Passeios de barco pelo Tapajós.','Boat tours on the Tapajós.'),off:'10%',code:'TAPAJOS10',wa:''},
   {n:'Arte Ribeirinha',d:b('Artesanato e cerâmica tapajônica.','Crafts and Tapajônica pottery.'),off:'15%',code:'STAY15',wa:''}
  ],
+ recibo:{nome:'Rogério Cardoso da Silva',doc:'CPF 040.093.279-28'},
  apps:[{n:'Urbano Norte',d:b('Corridas por aplicativo em Santarém.','Ride-hailing app in Santarém.'),and:'br.com.urbanonorte.passenger.drivermachine',ios:'https://apps.apple.com/br/app/id1244757393',sch:''}],
  motoristas:[
   {n:'Carlos Mendes',car:b('Sedan com ar · 4 lugares','Air-conditioned sedan · 4 seats'),l:b('Português','Portuguese'),wa:'5593999990001',img:''},
@@ -1895,6 +1896,7 @@ function rcbDados(){const l=comprasL().filter(c=>c.rs==='pago'),sv=(svcAll||[]).
 function rcbLinhas(){const P=lang==='pt',R=rcbDados(),E=DATA.endereco||{},g=guest||{nome:hosp.nome,suite:hosp.suite},o=[];
  const ln=(t,a)=>o.push({t,a:a||'l'}),kv=(k,v,b)=>o.push({k,v,b}),hr=c=>o.push({hr:c||'-'});
  ln('TAPAJÓS STAY','t');if(E.rua)ln(E.rua,'c');ln(E.texto&&!/tapaj/i.test(E.texto)?E.texto:'Santarém - PA','c');if(DATA.contato&&DATA.contato.whatsapp)ln('WhatsApp '+DATA.contato.whatsapp,'c');
+ const RC=DATA.recibo||{};if(RC.nome||RC.doc){hr('.');if(RC.nome)ln((P?'Emitente: ':'Issuer: ')+RC.nome,'c');if(RC.doc)ln(RC.doc,'c')}
  hr();ln(P?'RECIBO DE PAGAMENTO':'PAYMENT RECEIPT','cb');hr();
  kv(P?'Emitido em':'Issued',new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}));
  if(g.nome)kv(P?'Hóspede':'Guest',g.nome);if(g.suite)kv(P?'Suíte':'Suite',g.suite);hr();
@@ -2367,7 +2369,7 @@ const TAB={
  passeios:()=>box('boat','Passeios','O botão “Reservar” abre o WhatsApp do anfitrião, ou o número que você informar no passeio.',list('passeios','Adicionar passeio',it=>PT(it.n),k=>fld('Nome',k+'.n',{bi:1})+fld('Descrição',k+'.d',{bi:1,area:1,rows:3})+fld('Duração',k+'.t',{bi:1,ph:'~2 h'})+fld('Melhor época / horário',k+'.w',{bi:1,ph:'Manhã'})+fld('WhatsApp para reserva (opcional)',k+'.wa',{ph:'Se vazio, usa o do anfitrião',num:1})+imgf('Imagem',k+'.img'))),
   servicos:()=>box('bell','Serviços','O hóspede escolhe os serviços, o dia e o horário. O pedido entra na aba Pedidos e vai para o WhatsApp do anfitrião (aba Contatos).',fld('Texto de apresentação','servicos.texto',{bi:1,area:1,rows:2})+list('servicos.itens','Adicionar serviço',it=>`${PT(it.n)} — ${brl(it.v)}`,k=>fld('Nome',k+'.n',{bi:1})+`<div class="row2">${fld('Valor (R$)',k+'.v',{dec:1,ph:'0,00'})}${fld('Detalhe',k+'.d.pt',{ph:'Segunda a sexta'})}</div>`+fld('Detalhe em inglês (opcional)',k+'.d.en')))
    +box('cal','Agenda','Dias e horários que o hóspede pode escolher. Um horário some da lista quando lota.',`<label class="lbl">Dias da semana</label><div class="chkgrid">${['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'].map((d,i)=>inp('servicos.dias.'+i,{chk:d})).join('')}</div>`+fld('Horários','servicos.horarios',{ph:'09:00, 10:00, 14:00',help:'Separe por vírgula, no formato 09:00.'})+`<div class="row2">${fld('Atendimentos por horário','servicos.vagas',{num:1})}${fld('Dias à frente na agenda','servicos.prazo',{num:1})}</div>`),
-  mercadinho:()=>box('cart','Mercadinho','O hóspede adiciona ao carrinho (fica salvo no celular dele) e paga tudo no PIX quando quiser.',fld('Texto','mercadinho.texto',{bi:1,area:1,rows:2})+imgf('Foto (opcional)','mercadinho.foto'))
+  mercadinho:()=>box('list','Recibo do hóspede','Dados do emitente que saem no recibo de pagamento (Minha comanda › Recibo).',fld('Nome do emitente','recibo.nome',{ph:'Nome completo'})+fld('Documento','recibo.doc',{ph:'CPF 000.000.000-00 ou CNPJ'}))+box('cart','Mercadinho','O hóspede adiciona ao carrinho (fica salvo no celular dele) e paga tudo no PIX quando quiser.',fld('Texto','mercadinho.texto',{bi:1,area:1,rows:2})+imgf('Foto (opcional)','mercadinho.foto'))
    +box('tag','Produtos','',list('mercadinho.produtos','Adicionar produto',it=>`${PT(it.n)} — ${brl(it.v)}`,k=>fld('Nome',k+'.n',{bi:1})+fld('Preço (R$)',k+'.v',{dec:1,ph:'0,00'})+`<div class="row2">${fld('Quantidade padrão na suíte',k+'.padrao',{num:1,ph:'ex.: 6'})}${fld('Avisar quando restar',k+'.min',{num:1,ph:'1'})}</div>`+imgf('Foto (opcional)',k+'.img')))
    +box('pix','PIX','O QR Code e o “copia e cola” são gerados com o valor exato do carrinho.',fld('Chave PIX','mercadinho.pix.chave',{ph:'CPF, CNPJ, e-mail, telefone ou chave aleatória',help:'Telefone no formato +5565999999999. Sem a chave, o botão de pagar manda o hóspede falar com você.'})+`<div class="row2">${fld('Nome do recebedor','mercadinho.pix.nome')}${fld('Cidade','mercadinho.pix.cidade')}</div>`),
   pedidos:()=>`<div id="pedBox"><div class="pd-skel"></div></div>`,
