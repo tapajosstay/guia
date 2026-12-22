@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261222.091448">
+<meta name="versao" content="20261222.103810">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -1079,6 +1079,11 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 
 .svpg{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(217,174,76,.4);font:600 14px Outfit,sans-serif;color:var(--muted)}
 
+.gonly{display:flex;gap:12px;align-items:flex-start;margin:0 16px 16px;padding:16px;border-radius:20px;background:#fff7e3;border:1.5px solid rgba(217,174,76,.6);box-shadow:0 10px 24px -18px rgba(12,58,35,.6)}
+.gonly>.i{flex:none;width:26px;height:26px;color:var(--gold3);margin-top:2px}
+.gonly b{display:block;font:700 17px Lora,serif;color:var(--g8)}
+.gonly p{margin:4px 0 12px;font:14px/1.45 Outfit,sans-serif;color:var(--muted)}
+
 /* ===== estoque, reposição e relatórios ===== */
 .atabs.solo{display:none}
 .savebar[hidden]{display:none!important}
@@ -1821,13 +1826,19 @@ function openGate(step,edit){let g=$('#gate');if(!g){g=document.createElement('d
   g.dataset.su=G.suite||''}
  g.hidden=false;requestAnimationFrame(()=>g.classList.add('on'));document.documentElement.classList.add('gated')}
 function gateRelang(){const g=$('#gate');if(g&&!g.hidden){const two=!!$('#gForm');openGate(two?2:1,two&&!$('[data-gate=voltar]'))}}
+/* serviços e mercadinho são exclusivos para hóspedes identificados */
+function guestOnlyCard(id){const P=lang==='pt';return `<div class="gonly">${I('key')}<div><b>${P?'Exclusivo para hóspedes':'For guests only'}</b><p>${id==='servicos'?(P?'Para solicitar serviços, informe seu nome, sua suíte e a senha que o anfitrião enviou.':'To request services, enter your name, suite and the password your host sent.'):(P?'Para comprar no mercadinho, informe seu nome, sua suíte e a senha que o anfitrião enviou.':'To buy from the mini market, enter your name, suite and the password your host sent.')}</p><button class="act gold" data-gate-edit>${I('key')}${P?'Sou hóspede — informar':'I’m a guest — enter details'}</button></div></div>`}
+function guestOnlySheet(){const P=lang==='pt';sheet(`<h4>${I('key','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Exclusivo para hóspedes':'For guests only'}</h4><p>${P?'Serviços e compras no mercadinho são só para quem está hospedado no Tapajós Stay. Informe seu nome, sua suíte e a senha que o anfitrião enviou.':'Services and mini market purchases are only for Tapajós Stay guests. Enter your name, suite and the password your host sent.'}</p><button class="act gold" style="width:100%" data-close data-gate-edit>${I('key')}${P?'Sou hóspede — informar':'I’m a guest — enter details'}</button>`)}
+document.addEventListener('click',e=>{if(guest||e.target.closest('#admin,#gate'))return;
+ const t=e.target.closest('#page [data-q],#svcSend,#buyOpen,#payOpen,#svPay,#cmdPay,#repOpen,#repSend,#buyOk,#paid');
+ if(t&&(cur==='servicos'||cur==='mercadinho'||t.closest('#sheet'))){e.preventDefault();e.stopImmediatePropagation();guestOnlySheet()}},true);
 function closeGate(){const g=$('#gate');if(!g)return;g.classList.remove('on');document.documentElement.classList.remove('gated');setTimeout(()=>{g.hidden=true},350)}
 function gateSubmit(){const P=lang==='pt',g=$('#gate'),n=$('#gNome').value.trim(),su=g.dataset.su||'',pw=$('#gSenha').value.trim();
  if(!n){toast(P?'Digite o seu nome':'Please enter your name');$('#gNome').focus();return}
  if((DATA.suites||[]).length&&!su){toast(P?'Escolha a sua suíte':'Please choose your suite');return}
  if(!pw){toast(P?'Digite a senha da suíte':'Please enter the suite password');$('#gSenha').focus();return}
  saveGuest({nome:n.slice(0,60),suite:su,senha:pw.slice(0,40),em:Date.now()});closeGate();renderHome();
- if(cur==='apartamento')show('apartamento','none');toast((P?'Bem-vindo, ':'Welcome, ')+gFirst()+'!')}
+ if(cur==='apartamento'||cur==='servicos'||cur==='mercadinho')show(cur,'none');toast((P?'Bem-vindo, ':'Welcome, ')+gFirst()+'!')}
 document.addEventListener('click',e=>{const g=e.target.closest('#gate');if(!g)return;
  const su=e.target.closest('[data-gsu]');if(su){g.dataset.su=su.dataset.gsu;g.querySelectorAll('[data-gsu]').forEach(b=>b.classList.toggle('on',b===su));return}
  const a=e.target.closest('[data-gate]');if(!a)return;const k=a.dataset.gate;
@@ -2004,6 +2015,7 @@ async function show(id,dir){
  page.innerHTML=`<header class="phead"><button class="back" data-go="" aria-label="${L(T.back)}">${I('back')}</button><h2>${L(s.t)}</h2>${langSw()}</header>${band(s.ic,L(s.t),L(s.s),id==='apartamento'&&guest?`<button class="gchip" data-gate-edit>${I('key')}<span><b>${esc(guest.suite?(lang==='pt'?'Suíte ':'Suite ')+guest.suite:(guest.nome||''))}</b><small>${lang==='pt'?'Senha':'Password'}: ${esc(guest.senha||'')}</small></span></button>`:'')}<div class="pbody">${R[id]()}</div>${AFTER[id]?AFTER[id]():''}`;
  showView(page,dir);page.scrollTop=0;cur=id;
  if(id==='explore')exploreTab(etab);if(id==='comer')food(curDish,curCat);
+ if((id==='servicos'||id==='mercadinho')&&!guest){const pb=$('#page .pband');if(pb)pb.insertAdjacentHTML('afterend',guestOnlyCard(id))}
  if(id==='servicos'){svcUpd();loadAgenda();renderMeus('servico')}if(id==='mercadinho'){updCartBar();if(mktab==='meus')renderCompras();else mkCnt();repStatus()}updCmdBar();
  hydrate(page);reveal();mark();
  setTimeout(()=>{conferirVersao(false);conferirConteudo(false)},400);
@@ -2945,7 +2957,7 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('#buyOk')){buyOk();return}
   if(e.target.closest('#payOpen')){payKind='merc';pixSheet();return}
   if(e.target.closest('[data-rota]')){rotaSheet();return}
-  if(e.target.closest('[data-gate-edit]')){openGate(2,!!guest);return}
+  if(e.target.closest('[data-gate-edit]')){if($('#modal.on'))closeSheet();openGate(2,!!guest);return}
   if(e.target.closest('[data-gate-clear]')){(async()=>{const P=lang==='pt';if(!(await ask(P?'Apagar seu nome, suíte e senha deste celular? Na próxima vez que abrir o app, vamos perguntar de novo se você é hóspede.':'Remove your name, suite and password from this phone? Next time you open the app we will ask again if you are a guest.',P?'Limpar':'Clear')))return;clearGuest();renderHome();show('apartamento','none');toast(P?'Dados apagados':'Details cleared')})();return}
   {const ap=e.target.closest('[data-app]');if(ap){openApp((DATA.apps||[]).filter(a=>a.n&&(a.and||a.ios))[+ap.dataset.app]);return}}
   if(e.target.closest('#svPay')){payKind='svc';pixSheet();return}
