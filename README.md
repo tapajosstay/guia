@@ -39,3 +39,9 @@ Sem esse passo, o hóspede ainda consegue mandar o pedido pelo WhatsApp, mas ele
 - `firestore.rules` — regras de segurança do Firestore
 - `qrcode.min.js` — gera o QR Code do PIX (biblioteca qrcode-generator, licença MIT)
 - `vendor/leaflet.js`, `vendor/leaflet.css` — mapa de ruas (Leaflet, licença BSD) com o mapa aberto do OpenStreetMap; posicione os pinos no painel › Mapa › Mapa de ruas
+
+## Estoque, repositora e relatórios (dez/2026)
+- **Regras do Firestore:** publique de novo o `firestore.rules` (Firestore › Regras › colar › Publicar). Ele libera o estoque, a lista da equipe e os pedidos de reposição.
+- **Acesso da repositora:** no painel, aba **Estoque** › “Acesso da repositora”, informe o e-mail e uma senha dela. Ela entra pelo menu › Administrador e vê só a aba Estoque.
+- **Estoque:** cada suíte tem a sua contagem. As compras do hóspede descontam sozinhas; depois de repor, a repositora conta e salva. Em Mercadinho › Produtos defina a “Quantidade padrão na suíte” e o “Avisar quando restar”.
+- **Relatórios:** aba Relatórios, por período (dia, semana, mês ou datas livres) e por suíte, com PDF e planilha.

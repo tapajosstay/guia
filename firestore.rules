@@ -8,6 +8,24 @@ service cloud.firestore {
         && request.auth.token.email in ['tapajosstay@gmail.com'];
     }
 
+    // Repositora(s): e-mails liberados pelo admin no painel (aba Estoque)
+    function isRepo() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/equipe/lista)
+        && request.auth.token.email in get(/databases/$(database)/documents/equipe/lista).data.repos;
+    }
+
+    // Lista da equipe: só quem está logado lê; só o admin altera
+    match /equipe/{doc} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    // Estoque do mercadinho de cada suíte (contagem): admin e repositora
+    match /estoque/{suite} {
+      allow read, write: if isAdmin() || isRepo();
+    }
+
     // Conteúdo do site: todos leem, só o admin altera
     match /site/{doc} {
       allow read: if true;
@@ -20,12 +38,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Pedidos de serviços, compras do Mercadinho e avisos de pagamento PIX.
+    // Pedidos de serviços, compras do Mercadinho, avisos de pagamento PIX e pedidos de reposição.
     // O hóspede cria o pedido e consulta só o seu (pelo código);
     // a lista completa, as mudanças de status e a exclusão são só do admin.
     match /pedidos/{id} {
       allow create: if request.resource.data.status == 'pendente'
-        && request.resource.data.tipo in ['servico', 'mercado', 'pagamento']
+        && request.resource.data.tipo in ['servico', 'mercado', 'pagamento', 'reposicao']
         && request.resource.data.nome is string
         && request.resource.data.nome.size() <= 80
         && request.resource.data.itens is list
@@ -34,7 +52,12 @@ service cloud.firestore {
         && (!('aut' in request.resource.data) || request.resource.data.aut is bool)
         && (!('refs' in request.resource.data) || (request.resource.data.refs is list && request.resource.data.refs.size() <= 100));
       allow get: if true;
-      allow list, update, delete: if isAdmin();
+      allow list: if isAdmin() || isRepo();
+      // a repositora só muda o status dos pedidos de reposição
+      allow update: if isAdmin()
+        || (isRepo() && resource.data.tipo == 'reposicao'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow delete: if isAdmin();
     }
 
     // Horários ocupados da agenda (sem dados pessoais): todos leem para ver o que está livre
