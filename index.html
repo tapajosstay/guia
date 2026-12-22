@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261222.110032">
+<meta name="versao" content="20261222.170257">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -1081,6 +1081,21 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 
 .svpg{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(217,174,76,.4);font:600 14px Outfit,sans-serif;color:var(--muted)}
 
+/* recibo */
+.rcb-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:20px;background:#fff;border:1.5px dashed rgba(168,120,31,.55);text-align:left;color:var(--g8)}
+.rcb-btn>.i:first-child{flex:none;width:26px;height:26px;color:var(--gold3)}
+.rcb-btn>.i:last-child{flex:none;width:20px;height:20px;color:var(--gold3);margin-left:auto}
+.rcb-btn span{display:flex;flex-direction:column}.rcb-btn b{font:700 15px Outfit,sans-serif}.rcb-btn small{font:13px Outfit,sans-serif;color:var(--muted)}
+.rcb{position:relative;margin:4px auto 0;max-width:320px;padding:18px 16px 20px;background:#fff;color:#1a1a1a;font:12.5px/1.45 "Courier New",Courier,monospace;box-shadow:0 10px 24px -14px rgba(0,0,0,.45);
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 51% repeat-x;
+ mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 51% repeat-x}
+.rc-l{white-space:pre-wrap;word-break:break-word}
+.rc-c,.rc-cb,.rc-cs{text-align:center}.rc-b,.rc-cb{font-weight:700}.rc-s,.rc-cs{font-size:11px;color:#666}
+.rc-t{text-align:center;font-size:16px;font-weight:700;letter-spacing:.12em}
+.rc-kv{display:flex;justify-content:space-between;gap:10px}.rc-kv span:last-child{white-space:nowrap}
+.rc-kv.b1{font-weight:700}.rc-kv.b2{font-weight:800;font-size:15px;margin:2px 0}
+.rc-hr{height:0;margin:6px 0;border-top:1.5px dashed #999}.rc-hr.rc-eq{border-top:3px double #555}.rc-hr.rc-dot{border-top:1.5px dotted #bbb}
+
 .gonly{display:flex;gap:12px;align-items:flex-start;margin:0 16px 16px;padding:16px;border-radius:20px;background:#fff7e3;border:1.5px solid rgba(217,174,76,.6);box-shadow:0 10px 24px -18px rgba(12,58,35,.6)}
 .gonly>.i{flex:none;width:26px;height:26px;color:var(--gold3);margin-top:2px}
 .gonly b{display:block;font:700 17px Lora,serif;color:var(--g8)}
@@ -1862,7 +1877,7 @@ async function fetchSvcs(){const ids=meus();if(!ids.length){svcAll=[];return svc
  const ps=(await Promise.all(ids.slice(0,20).map(id=>store.getPedido(id).then(p=>p&&{...p,id}).catch(()=>null)))).filter(p=>p&&p.tipo==='servico');
  const hoje=ymd(new Date());ps.sort((a,b)=>{const fa=a.d<hoje||a.status==='concluido'||a.status==='cancelado',fb=b.d<hoje||b.status==='concluido'||b.status==='cancelado';return fa-fb||(fa?(b.d+b.h).localeCompare(a.d+a.h):(a.d+a.h).localeCompare(b.d+b.h))});
  svcAll=ps;return ps}
-async function syncCompras(){const l=comprasL(),comR=l.filter(c=>c.rid&&!c.pago&&c.rs!=='cancelado');if(!comR.length)return false;
+async function syncCompras(){const l=comprasL(),comR=l.filter(c=>c.rid&&c.rs!=='pago'&&c.rs!=='cancelado');if(!comR.length)return false;
  const rs=await Promise.all(comR.map(c=>store.getPedido(c.rid).then(p=>p&&p.status).catch(()=>null)));let mud=false;
  comR.forEach((c,i)=>{if(rs[i]&&rs[i]!==c.rs&&rs[i]!=='pendente'){c.rs=rs[i];mud=true}});
  if(mud){const all=comprasL();all.forEach(x=>{const y=comR.find(c=>c.id===x.id);if(y)x.rs=y.rs});saveCompras(all)}return mud}
@@ -1874,6 +1889,37 @@ function svCard(p,sp){const P=lang==='pt',n={pendente:1,confirmado:2,concluido:3
  <div class="msg${c?' c':''}">${L(MSG[p.status]||b('',''))}</div>
  <div class="it">${(p.itens||[]).map(i=>`${i.q}× ${esc(i.n)}`).join('<br>')}</div><div class="tt"><span>Total</span><span>${brl(p.total)}</span></div>${tag?`<div class="svpg"><span>${P?'Pagamento':'Payment'}</span>${tag}</div>`:p.status==='pendente'?`<p class="note" style="text-align:left;margin:8px 0 0">${P?'O pagamento fica disponível quando o anfitrião confirmar.':'Payment becomes available once the host confirms.'}</p>`:''}
  <div class="acts"><a class="act sm" href="${wa(DATA.contato.whatsapp,(P?'Olá! Sobre a minha solicitação ':'Hi! About my request ')+cod+' ('+dataLeg(p.d,p.h)+')')}" target="_blank" rel="noopener">${I('wa')}${P?'Falar sobre este pedido':'Ask about this request'}</a></div></div>`,'vis')}
+/* ===== recibo do hóspede: só o que o anfitrião confirmou como pago ===== */
+function rcbDados(){const l=comprasL().filter(c=>c.rs==='pago'),sv=(svcAll||[]).filter(p=>p.pg&&p.status!=='cancelado');
+ const tM=l.reduce((t,c)=>t+num(c.total),0),tS=sv.reduce((t,p)=>t+num(p.total),0);return {l,sv,tM,tS,t:tM+tS}}
+function rcbLinhas(){const P=lang==='pt',R=rcbDados(),E=DATA.endereco||{},g=guest||{nome:hosp.nome,suite:hosp.suite},o=[];
+ const ln=(t,a)=>o.push({t,a:a||'l'}),kv=(k,v,b)=>o.push({k,v,b}),hr=c=>o.push({hr:c||'-'});
+ ln('TAPAJÓS STAY','t');if(E.rua)ln(E.rua,'c');ln(E.texto&&!/tapaj/i.test(E.texto)?E.texto:'Santarém - PA','c');if(DATA.contato&&DATA.contato.whatsapp)ln('WhatsApp '+DATA.contato.whatsapp,'c');
+ hr();ln(P?'RECIBO DE PAGAMENTO':'PAYMENT RECEIPT','cb');hr();
+ kv(P?'Emitido em':'Issued',new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}));
+ if(g.nome)kv(P?'Hóspede':'Guest',g.nome);if(g.suite)kv(P?'Suíte':'Suite',g.suite);hr();
+ if(R.l.length){ln(P?'MERCADINHO':'MINI MARKET','b');R.l.forEach(c=>{ln(dh(c.em),'s');c.itens.forEach(i=>{kv(`${i.q} x ${i.n}`,brl(num(i.v)*(+i.q||0)));if(+i.q>1)ln(`   ${brl(i.v)} ${P?'cada':'each'}`,'s')})});kv('Subtotal',brl(R.tM),1);if(R.sv.length)hr('.')}
+ if(R.sv.length){ln(P?'SERVIÇOS':'SERVICES','b');R.sv.forEach(p=>{ln(dataLeg(p.d,p.h),'s');(p.itens||[]).forEach(i=>kv(`${i.q} x ${i.n}`,brl(num(i.v)*(+i.q||0))))});kv('Subtotal',brl(R.tS),1)}
+ hr('=');kv(P?'TOTAL PAGO':'TOTAL PAID',brl(R.t),2);hr('=');
+ kv(P?'Forma de pagamento':'Payment method','PIX');ln(P?'Pagamento confirmado pelo anfitrião.':'Payment confirmed by the host.','s');hr();
+ ln(P?'Obrigado pela preferência!':'Thank you for staying with us!','c');ln(P?'Documento sem valor fiscal':'Not a tax invoice','cs');return {o,R}}
+function rcbSheet(){const P=lang==='pt',{o,R}=rcbLinhas();
+ if(!R.t){sheet(`<h4>${I('list','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Recibo':'Receipt'}</h4><p>${P?'Ainda não há pagamentos confirmados. O recibo mostra só o que o anfitrião já conferiu e deu baixa. Se você já pagou, aguarde a confirmação.':'There are no confirmed payments yet. The receipt shows only what your host has already checked and confirmed. If you have paid, please wait for the confirmation.'}</p><button class="act gold" style="width:100%" data-close>OK</button>`);return}
+ const html=o.map(x=>x.hr?`<div class="rc-hr rc-${x.hr==='='?'eq':x.hr==='.'?'dot':'dash'}"></div>`:x.k!=null?`<div class="rc-kv${x.b?' b'+x.b:''}"><span>${esc(x.k)}</span><span>${esc(x.v)}</span></div>`:`<div class="rc-l rc-${x.a}">${esc(x.t)}</div>`).join('');
+ sheet(`<h4>${I('list','style="vertical-align:-4px;color:var(--g6)"')} ${P?'Recibo':'Receipt'}</h4><p class="sub2" style="margin:-4px 0 12px">${P?'Só aparece o que o anfitrião confirmou como pago.':'Only what your host has confirmed as paid.'}</p><div class="rcb">${html}</div><button class="act gold" id="rcbPdf" style="width:100%;margin-top:14px">${I('dl')}${P?'Baixar recibo (PDF)':'Download receipt (PDF)'}</button>`)}
+async function rcbPdf(){const P=lang==='pt',{o,R}=rcbLinhas();if(!R.t)return;toast(P?'Gerando recibo…':'Creating receipt…');let J;try{J=await pdJsPDF()}catch(e){toast(e.message);return}
+ const W=80,M=5,cw=W-2*M,cl=s=>String(s==null?'':s).replace(/\s*·\s*/g,' - ').replace(/[–—]/g,'-').replace(/[^\x20-\x7E\u00A0-\u00FF]/g,'');
+ const probe=new J({unit:'mm',format:[W,200]});const H=(x)=>{probe.setFont('courier',x.b||x.a==='b'||x.a==='cb'?'bold':'normal');probe.setFontSize(x.b===2?10.5:x.a==='s'||x.a==='cs'?7.5:8.5);
+  if(x.hr)return 3.4;if(x.a==='t')return 5.4;if(x.k!=null){const kl=probe.splitTextToSize(cl(x.k),cw-probe.getTextWidth(cl(x.v))-3);return kl.length*3.7+(x.b===2?1.5:0.3)}return probe.splitTextToSize(cl(x.t),cw).length*(x.a==='s'||x.a==='cs'?3.2:3.8)+0.4};
+ const tot=o.reduce((t,x)=>t+H(x),0)+16,doc=new J({unit:'mm',format:[W,Math.max(90,tot)]});let y=8;doc.setTextColor(20,20,20);
+ o.forEach(x=>{const bold=x.b||x.a==='b'||x.a==='cb'||x.a==='t';doc.setFont('courier',bold?'bold':'normal');doc.setFontSize(x.a==='t'?12:x.b===2?10.5:x.a==='s'||x.a==='cs'?7.5:8.5);
+  if(x.hr){doc.setDrawColor(120,120,120);doc.setLineDashPattern(x.hr==='='?[]:x.hr==='.'?[0.3,0.9]:[1.2,0.8],0);doc.setLineWidth(x.hr==='='?0.45:0.25);const ly=y-1.4;doc.line(M,ly,W-M,ly);if(x.hr==='=')doc.line(M,ly+0.8,W-M,ly+0.8);doc.setLineDashPattern([],0);y+=3.4;return}
+  if(x.k!=null){const v=cl(x.v),kl=doc.splitTextToSize(cl(x.k),cw-doc.getTextWidth(v)-3);doc.text(kl,M,y);doc.text(v,W-M,y+(kl.length-1)*3.7,{align:'right'});y+=kl.length*3.7+(x.b===2?1.5:0.3);return}
+  const t=doc.splitTextToSize(cl(x.t),cw),c=x.a==='c'||x.a==='cb'||x.a==='cs'||x.a==='t',lh=x.a==='t'?5:x.a==='s'||x.a==='cs'?3.2:3.8;if(x.a==='s')doc.setTextColor(90,90,90);
+  doc.text(t,c?W/2:M,y,c?{align:'center'}:{});doc.setTextColor(20,20,20);y+=t.length*lh+0.4});
+ const g=guest||{},nome=`Recibo Tapajos Stay ${g.suite?'Suite '+pdSuKey(g.suite).padStart(2,'0')+' ':''}${new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')}.pdf`,blob=doc.output('blob');
+ if(isIOS&&navigator.canShare){const f=new File([blob],nome,{type:'application/pdf'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nome});return}catch(e){if(e&&e.name==='AbortError')return}}}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast(P?'Recibo baixado ✓':'Receipt downloaded ✓')}
 function cmdTotais(){const sp=svPg(),ps=svcAll||[];svcPs=ps.filter(p=>svOk(p)&&!p.pg&&!sp[p.id]);
  const m=emAberto(),s=svcPs.reduce((t,p)=>t+num(p.total),0);return {m,s,t:m+s,sp,ps}}
 function updCmdBar(){const bar=$('#cmdbar');const vis=(cur==='mercadinho'&&mktab==='meus')||(cur==='servicos'&&svtab==='meus');
@@ -1891,7 +1937,8 @@ async function renderComanda(ctx){const sel=ctx==='merc'?'#comprasBox':'#meusPed
   const nm=l.length,ns=T.ps.length;
   const sM=sec('merc','cart',P?'Mercadinho':'Mini market',P?`${nm} compra${nm===1?'':'s'}`:`${nm} purchase${nm===1?'':'s'}`,T.m,mBody);
   const sS=sec('svc','bell',P?'Serviços':'Services',P?`${ns} solicitaç${ns===1?'ão':'ões'}`:`${ns} request${ns===1?'':'s'}`,T.s,sBody);
-  box.innerHTML=ctx==='merc'?sM+sS:sS+sM;
+  const R=rcbDados();
+  box.innerHTML=(ctx==='merc'?sM+sS:sS+sM)+`<button class="rcb-btn" data-rcb>${I('list')}<span><b>${P?'Recibo do que já foi pago':'Receipt of what has been paid'}</b><small>${R.t?(P?`${brl(R.t)} confirmado pelo anfitrião`:`${brl(R.t)} confirmed by your host`):(P?'Disponível após a confirmação do pagamento':'Available once your payment is confirmed')}</small></span>${I('dl')}</button>`;
   box.querySelectorAll('details.cmd').forEach(d=>d.addEventListener('toggle',()=>{op[d.dataset.cmd]=d.open}));
   hydrate(box);updCmdBar()};
  draw();await Promise.all([syncCompras().catch(()=>{}),fetchSvcs().catch(()=>{})]);draw()}
@@ -2964,6 +3011,8 @@ document.addEventListener('click',async e=>{
   {const ap=e.target.closest('[data-app]');if(ap){openApp((DATA.apps||[]).filter(a=>a.n&&(a.and||a.ios))[+ap.dataset.app]);return}}
   if(e.target.closest('#svPay')){payKind='svc';pixSheet();return}
   if(e.target.closest('#cmdPay')){payKind='all';pixSheet();return}
+  if(e.target.closest('[data-rcb]')){(async()=>{await Promise.all([syncCompras().catch(()=>{}),fetchSvcs().catch(()=>{})]);rcbSheet()})();return}
+  if(e.target.closest('#rcbPdf')){rcbPdf();return}
   if(e.target.closest('#paid')){paid();return}
   const mp=e.target.closest('[data-mp]');if(mp&&gMap){gMap.select(+mp.dataset.mp);return}
   if(mp&&sMap){selectStreet(+mp.dataset.mp);return}
