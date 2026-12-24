@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261224.122423">
+<meta name="versao" content="20261224.181530">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -1081,6 +1081,18 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 
 .svpg{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(217,174,76,.4);font:600 14px Outfit,sans-serif;color:var(--muted)}
 
+.cm-hs{margin:12px 12px 0;padding:12px;border-radius:16px;background:#fffaf0;border:1px solid #efe2bd}
+.cm-hs .cm-l{margin:0 0 8px}
+.cm-hs .pd-chips{margin-top:0}
+.cm-hs .pd-chips button{height:auto;min-height:40px;padding:6px 13px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.cm-hs .pd-chips button small{font:500 11.5px Outfit,sans-serif;opacity:.8}
+.cm-ph{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.cm-ph button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid #efe2bd;background:#fff;text-align:left;font:14px Outfit,sans-serif;color:var(--ink)}
+.cm-ph .av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--g8);color:var(--gold2);font:700 13px Outfit,sans-serif}
+.cm-ph .m{flex:1;min-width:0}.cm-ph .m b{display:block;font-weight:600}.cm-ph .m small{color:var(--muted);font-size:12.5px}
+.cm-ph .r{text-align:right;font-variant-numeric:tabular-nums}.cm-ph .r b{display:block}.cm-ph .r small{font-size:12px}
+.cm-ph .r .due{color:#a3352a}.cm-ph .r .ok{color:#16602f}
+
 .wlock{display:flex;gap:12px;align-items:flex-start;text-align:left}
 .wlock>.i{flex:none;width:24px;height:24px;color:var(--gold3);margin-top:2px}
 .wlock b{display:block;font:700 15px Outfit,sans-serif;color:var(--g8)}
@@ -1327,7 +1339,7 @@ details.cmd[open]>summary{border-bottom:1px solid rgba(217,174,76,.3);background
 <symbol id="i-food" viewBox="0 0 24 24"><path d="M5 3v6a2.5 2.5 0 0 0 5 0V3M7.5 3v18"/><path d="M18 21V3c-2.5 1.2-3.5 4.2-3.5 7.5 0 2 1.2 3.2 3.5 3.2"/></symbol>
 <symbol id="i-boat" viewBox="0 0 24 24"><path d="M2 20c1.7 0 1.7-1.2 3.3-1.2S7 20 8.7 20s1.6-1.2 3.3-1.2 1.6 1.2 3.3 1.2 1.6-1.2 3.3-1.2S20.3 20 22 20"/><path d="M4 16.5 2.5 12h19L19 16.5"/><path d="M6 12V9h10l2.5 3"/><path d="M9 9V6h4v3M8 10.5h1M11 10.5h1M14 10.5h1"/></symbol>
 <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol>
-<symbol id="i-moto" viewBox="0 0 24 24"><circle cx="5" cy="16.5" r="3"/><circle cx="19" cy="16.5" r="3"/><path d="M5 16.5h4.5l3.5-6h3.5l3 6"/><path d="M13 10.5 11.5 7H9"/><path d="M15 7h2.5l-1 3.5"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2.2-5.2A2 2 0 0 1 8 5.5h8a2 2 0 0 1 1.8 1.3L20 12v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M4 12h16"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/><path d="M6 17v2M18 17v2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol><symbol id="i-moto" viewBox="0 0 24 24"><circle cx="5" cy="16.5" r="3"/><circle cx="19" cy="16.5" r="3"/><path d="M5 16.5h4.5l3.5-6h3.5l3 6"/><path d="M13 10.5 11.5 7H9"/><path d="M15 7h2.5l-1 3.5"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2.2-5.2A2 2 0 0 1 8 5.5h8a2 2 0 0 1 1.8 1.3L20 12v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M4 12h16"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/><path d="M6 17v2M18 17v2"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M14.5 9.5a2 2 0 0 1-2 2H6.5L3 14.5V4.5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 2 2z"/><path d="M6.5 7h.01M9 7h.01M11.5 7h.01"/><path d="M17.5 9h1.5a2 2 0 0 1 2 2v10.5L17.5 18.5H12a2 2 0 0 1-2-2v-1"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -2793,7 +2805,8 @@ async function pdSet(id,st,el){const p=pedCache.find(x=>x.id===id);if(!p||p.stat
   toast(M[st]||'Status atualizado ✓')}
  catch(err){p.status=old;ch.forEach(([c,s])=>c.status=s);renderPed();toast('Erro: '+(err.message||err))}}
 /* ===== Comandas por suíte e período ===== */
-let pdSuite='',pdPer='mes',pdIniD='',pdFimD='';
+let pdSuite='',pdPer='mes',pdIniD='',pdFimD='',pdHsel='';
+const pdHk=n=>String(n||'Hóspede').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
 const pdSuKey=x=>{const m=String(x||'').match(/\d+/);return m?String(+m[0]):String(x||'').trim().toLowerCase()};
 const pdSuNome=k=>{const s=(DATA.suites||[]).find(x=>pdSuKey(x)===k);return s?'Suíte '+s:(k?'Suíte '+k:'Sem suíte')};
 const pdDateOf=p=>p.tipo==='servico'&&p.d?p.d:ymd(new Date(p.criado||0));
@@ -2809,13 +2822,14 @@ function pdRangeLbl(){const [a,b,l]=pdRange();if(l)return l.charAt(0).toUpperCas
 /* situação de cada linha da comanda: pago | pix (aguardando conferência) | aberto */
 function pdLinhaSt(p,S){if(p.tipo==='mercado')return p.status==='pago'?'pago':S.conf.has(p.id)?'pix':'aberto';return p.pg?'pago':S.conf.has(p.id)?'pix':'aberto'}
 const PD_LST={pago:['pago','Pago'],pix:['concluido','PIX a conferir'],aberto:['pendente','Em aberto']};
-function pdComanda(k){const S=pdStats(),[a,b]=pdRange();
- const inR=p=>{const d=pdDateOf(p);return d>=a&&d<=b},inS=p=>!k||pdSuKey(p.suite)===k;
+function pdComanda(k,hk){if(hk===undefined)hk=k&&k===pdSuite?pdHsel:'';const S=pdStats(),[a,b]=pdRange();
+ const inR=p=>{const d=pdDateOf(p);return d>=a&&d<=b},inS0=p=>!k||pdSuKey(p.suite)===k,inS=p=>inS0(p)&&(!hk||pdHk(p.nome)===hk);
+ const hospAll=[];pedCache.filter(p=>inS0(p)&&inR(p)&&(p.tipo==='mercado'||p.tipo==='servico'||p.tipo==='pagamento')&&p.status!=='cancelado').forEach(p=>{const n=String(p.nome||'Hóspede').trim()||'Hóspede',key=pdHk(n);if(!hospAll.some(x=>x.k===key))hospAll.push({k:key,n})});
  const linhas=pedCache.filter(p=>inS(p)&&inR(p)&&((p.tipo==='mercado'&&p.status!=='cancelado')||(p.tipo==='servico'&&(p.status==='confirmado'||p.status==='concluido')))).sort((x,y)=>(pdDateOf(x)+(x.h||'')).localeCompare(pdDateOf(y)+(y.h||''))||(x.criado||0)-(y.criado||0));
  const pix=pedCache.filter(p=>inS(p)&&inR(p)&&p.tipo==='pagamento'&&p.status!=='cancelado').sort((x,y)=>(x.criado||0)-(y.criado||0));
  const t={total:0,pago:0,pix:0,aberto:0};linhas.forEach(p=>{const v=num(p.total),s=pdLinhaSt(p,S);t.total+=v;t[s]+=v});
  const hosp=[...new Set(linhas.concat(pix).map(p=>p.nome||'Hóspede'))];
- return {k,linhas,pix,t,hosp,S}}
+ return {k,linhas,pix,t,hosp,S,hk,hospAll}}
 function pdComandas(S){const su=(DATA.suites||[]).map(pdSuKey);pedCache.forEach(p=>{const k=pdSuKey(p.suite);if(k&&!su.includes(k))su.push(k)});
  const chip=(k,top,sub)=>`<button class="cm-s${pdSuite===k?' on':''}" data-pdsu="${esc(k)}"><b>${top}</b><small>${sub}</small></button>`;
  const PER=[['hoje','Hoje'],['7','7 dias'],['mes','Este mês'],['ant','Mês passado'],['tudo','Tudo'],['custom','Escolher datas']];
@@ -2829,13 +2843,16 @@ function pdComandas(S){const su=(DATA.suites||[]).map(pdSuKey);pedCache.forEach(
   h+=rows.length?rows.map(({k,c})=>`<button class="cm-card" data-pdsu="${esc(k)}"><span class="cm-n">${esc(k.padStart(2,'0'))}</span><span class="m"><b>${esc(pdSuNome(k))}</b><small>${esc(c.hosp.join(', ')||'—')} · ${c.linhas.length} lançamento${c.linhas.length===1?'':'s'}</small></span><span class="r">${c.t.aberto+c.t.pix?`<b class="due">${brl(c.t.aberto+c.t.pix)}</b><small>a receber</small>`:`<b class="ok">${brl(c.t.total)}</b><small>quitada</small>`}</span>${I('chev')}</button>`).join(''):pdEmpty('list','Nenhum lançamento',`Nada registrado em ${esc(pdRangeLbl().toLowerCase())}.`);
   return h}
  const c=pdComanda(pdSuite);
- h+=`<div class="cm-doc"><div class="cm-head"><div><small>Comanda</small><h4>${esc(pdSuNome(pdSuite))}</h4><p>${esc(pdRangeLbl())}${c.hosp.length?' · '+esc(c.hosp.join(', ')):''}</p></div><span class="cm-badge ${c.t.aberto+c.t.pix?'due':'ok'}">${c.t.aberto+c.t.pix?'Em aberto':'Quitada'}</span></div>`;
+ if(c.hospAll.length>1){const per=c.hospAll.map(x=>({...x,c:pdComanda(pdSuite,x.k)}));
+  h+=`<div class="cm-hs"><p class="cm-l">${I('user')}Hóspedes nesta suíte · ${per.length} comandas</p><div class="pd-chips"><button data-pdh="" class="${!pdHsel?'on':''}">Todos<small>suíte inteira</small></button>${per.map(x=>`<button data-pdh="${esc(x.k)}" class="${pdHsel===x.k?'on':''}">${esc(x.n)}<small>${brl(x.c.t.total)}</small></button>`).join('')}</div>${!pdHsel?`<div class="cm-ph">${per.map(x=>{const due=x.c.t.aberto+x.c.t.pix;return `<button data-pdh="${esc(x.k)}"><span class="av">${esc(x.n.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</span><span class="m"><b>${esc(x.n)}</b><small>${x.c.linhas.length} lançamento${x.c.linhas.length===1?'':'s'}</small></span><span class="r"><b>${brl(x.c.t.total)}</b><small class="${due?'due':'ok'}">${due?brl(due)+' em aberto':'quitada'}</small></span>${I('chev')}</button>`}).join('')}</div>`:''}</div>`}
+ const hN=pdHsel?(c.hospAll.find(x=>x.k===pdHsel)||{}).n:'';
+ h+=`<div class="cm-doc"><div class="cm-head"><div><small>Comanda${hN?' de '+esc(hN):''}</small><h4>${esc(pdSuNome(pdSuite))}</h4><p>${esc(pdRangeLbl())}${c.hosp.length?' · '+esc(c.hosp.join(', ')):''}</p></div><span class="cm-badge ${c.t.aberto+c.t.pix?'due':'ok'}">${c.t.aberto+c.t.pix?'Em aberto':'Quitada'}</span></div>`;
  if(!c.linhas.length&&!c.pix.length)return h+`<div class="cm-none">${I('list')}<span>Nenhum lançamento nesta suíte no período escolhido.</span></div></div>`;
  let d0='';c.linhas.forEach(p=>{const d=pdDateOf(p),s=pdLinhaSt(p,c.S),L=PD_LST[s];if(d!==d0){d0=d;h+=`<div class="cm-day">${esc(dataLeg(d))}</div>`}
-  h+=`<button class="cm-li" data-pdm="${esc(p.id)}"><span class="ti t-${esc(p.tipo)}">${I(p.tipo==='servico'?'bell':'cart')}</span><span class="m"><b>${p.tipo==='servico'?'Serviço'+(p.h?' · '+esc(p.h):''):'Mercadinho'}</b><small>${esc(pdItens(p))}${c.hosp.length>1?' · '+esc(p.nome||''):''}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${L[0]}">${L[1]}</span></span></button>`});
+  h+=`<button class="cm-li" data-pdm="${esc(p.id)}"><span class="ti t-${esc(p.tipo)}">${I(p.tipo==='servico'?'bell':'cart')}</span><span class="m"><b>${p.tipo==='servico'?'Serviço'+(p.h?' · '+esc(p.h):''):'Mercadinho'}</b><small>${esc(pdItens(p))}${!pdHsel&&c.hospAll.length>1?' · '+esc(p.nome||''):''}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${L[0]}">${L[1]}</span></span></button>`});
  if(c.pix.length)h+=`<div class="cm-day">Pagamentos por PIX</div>`+c.pix.map(p=>`<button class="cm-li" data-pdm="${esc(p.id)}"><span class="ti t-pagamento">${I('pix')}</span><span class="m"><b>PIX de ${esc(p.nome||'hóspede')}</b><small>${esc(new Date(p.criado||0).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</small></span><span class="r"><b>${brl(p.total)}</b><span class="stt ${esc(p.status)}">${esc(PD_ST.pagamento[p.status]||p.status)}</span></span></button>`).join('');
  h+=`<div class="cm-sum"><div><span>Consumo no período</span><b>${brl(c.t.total)}</b></div><div><span>Pago</span><b class="g">${brl(c.t.pago)}</b></div>${c.t.pix?`<div><span>PIX a conferir</span><b class="b">${brl(c.t.pix)}</b></div>`:''}<div class="tot"><span>Em aberto</span><b>${brl(c.t.aberto+c.t.pix)}</b></div></div></div>
- <div class="cm-acts"><button class="act gold" data-pdpdf style="width:100%">${I('dl')}Baixar PDF da comanda</button>${c.t.aberto+c.t.pix?`<button class="act" data-pdquit style="width:100%">${I('check')}Dar baixa na comanda inteira</button>`:''}<button class="act cm-ghost" data-pdcopy style="width:100%">${I('copy')}Copiar para o WhatsApp</button></div>`;
+ <div class="cm-acts"><button class="act gold" data-pdpdf style="width:100%">${I('dl')}Baixar PDF da comanda</button>${c.t.aberto+c.t.pix?`<button class="act" data-pdquit style="width:100%">${I('check')}${hN?'Dar baixa na comanda de '+esc(hN.split(' ')[0]):'Dar baixa na comanda inteira'}</button>`:''}<button class="act cm-ghost" data-pdcopy style="width:100%">${I('copy')}Copiar para o WhatsApp</button></div>`;
  return h}
 async function pdApply(items){const ch=[];
  items=items.map(([p,x])=>[p,typeof x==='string'?{status:x}:x]);
@@ -2852,7 +2869,7 @@ async function pdQuitar(){if(!pdSuite)return;const c=pdComanda(pdSuite);
  if(await pdApply(it))toast(`Comanda da ${pdSuNome(pdSuite)} quitada ✓`)}
 async function pdCopy(){if(!pdSuite)return;const c=pdComanda(pdSuite);
  const ln=c.linhas.map(p=>`• ${pdBr(pdDateOf(p)).slice(0,5)} — ${p.tipo==='servico'?'Serviço: ':''}${pdItens(p)}: ${brl(p.total)} (${PD_LST[pdLinhaSt(p,c.S)][1].toLowerCase()})`);
- const txt=`*Tapajós Stay — comanda*\n${pdSuNome(pdSuite)}${c.hosp.length?' · '+c.hosp.join(', '):''}\n${pdRangeLbl()}\n\n${ln.join('\n')}\n\nConsumo: ${brl(c.t.total)}\nPago: ${brl(c.t.pago)}\n*Em aberto: ${brl(c.t.aberto+c.t.pix)}*`;
+ const txt=`*Tapajós Stay — comanda${pdHsel&&c.hosp.length?' de '+c.hosp[0]:''}*\n${pdSuNome(pdSuite)}${c.hosp.length?' · '+c.hosp.join(', '):''}\n${pdRangeLbl()}\n\n${ln.join('\n')}\n\nConsumo: ${brl(c.t.total)}\nPago: ${brl(c.t.pago)}\n*Em aberto: ${brl(c.t.aberto+c.t.pix)}*`;
  try{await navigator.clipboard.writeText(txt);toast('Comanda copiada — é só colar no WhatsApp')}catch(_){sheet(`<h4>Comanda</h4><p class="help">Selecione e copie o texto:</p><textarea readonly style="width:100%;height:240px;font:14px Outfit,sans-serif">${esc(txt)}</textarea>`)}}
 function pdJsPDF(){if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve(window.jspdf.jsPDF);
  return new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/jspdf.umd.min.js';s.onload=()=>window.jspdf?res(window.jspdf.jsPDF):rej(new Error('Gerador de PDF indisponível'));s.onerror=()=>rej(new Error('Sem conexão para gerar o PDF'));document.head.appendChild(s)})}
@@ -2968,7 +2985,8 @@ async function adminClick(e){
   const q_s=t.closest('[data-pdsel]');if(q_s){const a=q_s.dataset.pdsel;if(a==='on')pdSel=new Set();else if(a==='off')pdSel=null;else{const ids=[...document.querySelectorAll('#pdBody [data-pid]')].map(x=>x.dataset.pid);pdSel=pdSel&&ids.every(i=>pdSel.has(i))?new Set():new Set(ids)}renderPed();return true}
   const q_b=t.closest('[data-pdbulk]');if(q_b){pdBulk(q_b.dataset.pdbulk);return true}
   const q_q=t.closest('[data-pdquit]');if(q_q){pdQuitar();return true}
-  const q_su=t.closest('[data-pdsu]');if(q_su){pdSuite=q_su.dataset.pdsu;renderPed();if(pdSuite){const f=$('.cm-doc');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}return true}
+  const q_h=t.closest('[data-pdh]');if(q_h){pdHsel=q_h.dataset.pdh;renderPed();const f=$('.cm-hs')||$('.cm-doc');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});return true}
+  const q_su=t.closest('[data-pdsu]');if(q_su){if(pdSuite!==q_su.dataset.pdsu)pdHsel='';pdSuite=q_su.dataset.pdsu;renderPed();if(pdSuite){const f=$('.cm-doc');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}return true}
   const q_p=t.closest('[data-pdper]');if(q_p){if(q_p.dataset.pdper==='custom'&&pdPer!=='custom'){const r=pdRange();pdIniD=r[0]>'0000-00-00'?r[0]:ymd(new Date());pdFimD=r[1]<'9999'?r[1]:ymd(new Date())}pdPer=q_p.dataset.pdper;renderPed();return true}
   if(t.closest('[data-pdpdf]')){pdPdf();return true}
   const q_v=t.closest('[data-pdv]');if(q_v){if(pdView!==q_v.dataset.pdv){pdView=q_v.dataset.pdv;pdSel=null;renderPed(true)}return true}
