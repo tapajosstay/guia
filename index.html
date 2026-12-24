@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261224.111740">
+<meta name="versao" content="20261224.112543">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -269,7 +269,6 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
       <p class="tag2">Your Amazon experience starts here.</p>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="gloc hloc" id="hloc"></div>
     <div style="text-align:center"><button class="chip" id="installChip"><svg class="i" style="width:18px;height:18px"><use href="#i-dl"/></svg><span data-t="installShort"></span></button></div>
     <div class="hfoot">
       <div class="river" id="rodPh" data-src="img/rodape.jpg"></div>
@@ -1629,7 +1628,6 @@ function renderHome(){
  $('.tag').innerHTML=esc(w.l1).replace(/\n/g,'<br>');
  $('.tag2').innerHTML=esc(w.l2).replace(/\n/g,'<br>');
  const hp=$('#heroPh');if(DATA.hero&&!/^img\/hero\.(jpg|jpeg|webp)$/.test(DATA.hero)){hp.dataset.src=DATA.hero}else{delete hp.dataset.src;delete hp.dataset.h;hp.style.backgroundImage=''}
- {const h=$('#hloc');if(h)h.innerHTML=locBox()}
  $('#grid').innerHTML=S.map((s,i)=>`<button class="btn" style="--n:${i}" data-go="${s.id}"><span class="ic">${I(s.ic)}</span><span class="lb">${L(s.t)}</span></button>`).join('');
  $('#dnav').innerHTML=`<a href="#" data-go="">${I('home')}<span>${lang==='pt'?'Início':'Home'}</span></a>`+S.map((s,i)=>`<a href="#${s.id}" data-go="${s.id}" style="transition-delay:${80+i*40}ms">${I(s.ic)}<span>${L(s.t)}</span></a>`).join('')+`<div class="dnav-adm"><a href="#admin" data-go="admin" style="transition-delay:${80+S.length*40}ms">${I('lock')}<span>${L(T.admin)}</span></a></div>`;
  $('#dwifi').innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">${I('wifi')}<b>Wi-Fi</b></div>${L(T.wifiNet)}: <strong>${esc(DATA.wifi.ssid)}</strong><br>${L(T.wifiPass)}: <strong>${esc(DATA.wifi.pass)}</strong> <button class="cbtn" style="min-height:34px;margin-top:8px" data-copy="${esc(DATA.wifi.pass)}">${I('copy','style="width:16px;height:16px"')}${L(T.copy)}</button>`;
