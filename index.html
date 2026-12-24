@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="20261223.155149">
+<meta name="versao" content="20261224.111740">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tapajós Stay</title>
 <meta name="claude:search" content="Guia digital instalável para hóspedes do Tapajós Stay, hospedagem com suítes em Santarém, no Pará, à beira do rio Tapajós. Tela inicial verde-floresta e dourada com foto de praia amazônica, oito botões de seções, menu lateral e seletor de idioma português/inglês. Funciona como um app de boas-vindas (welcome book) com Wi-Fi, regras da casa, passeios, mapa interativo dos rios Tapajós e Amazonas, restaurantes, parceiros, motoristas e contato, e tem um painel de administrador para editar todo o conteúdo.">
@@ -269,6 +269,7 @@ opacity:0;transform:translateY(24px) rotateX(18deg);transition:transform .35s va
       <p class="tag2">Your Amazon experience starts here.</p>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="gloc hloc" id="hloc"></div>
     <div style="text-align:center"><button class="chip" id="installChip"><svg class="i" style="width:18px;height:18px"><use href="#i-dl"/></svg><span data-t="installShort"></span></button></div>
     <div class="hfoot">
       <div class="river" id="rodPh" data-src="img/rodape.jpg"></div>
@@ -1081,6 +1082,20 @@ textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparen
 
 .svpg{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(217,174,76,.4);font:600 14px Outfit,sans-serif;color:var(--muted)}
 
+.gloc{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 14px;border-radius:18px;background:rgba(7,42,24,.6);border:1px solid rgba(246,220,138,.35);text-align:left;color:var(--cream)}
+.gloc>.i{flex:none;width:22px;height:22px;color:var(--gold2)}
+.gloc .t{flex:1;min-width:0}
+.gloc .t b{display:block;font:600 11.5px/1.3 Outfit,sans-serif;color:var(--gold2);letter-spacing:.06em;text-transform:uppercase}
+.gloc .t span{display:block;font:14px/1.3 Outfit,sans-serif;margin-top:2px}
+.gloc .rota{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;background:var(--goldg);color:#2d1f05;font:600 13px Outfit,sans-serif;box-shadow:0 8px 18px -10px rgba(217,174,76,.9)}
+.gloc .rota .i{width:17px;height:17px}
+.gfoot{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.ginst{align-self:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(246,220,138,.6);background:rgba(217,174,76,.12);color:var(--gold2);font:600 14px Outfit,sans-serif}
+.ginst .i{width:18px;height:18px}
+.hloc{margin:14px 0 2px;background:linear-gradient(160deg,#0f4a2c,#0a311d);border-color:rgba(217,174,76,.55);box-shadow:0 14px 28px -18px rgba(12,58,35,.8)}
+.hloc:empty{display:none}
+html.gated .modal{position:fixed;z-index:3500}
+
 /* recibo */
 .rcb-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:20px;background:#fff;border:1.5px dashed rgba(168,120,31,.55);text-align:left;color:var(--g8)}
 .rcb-btn>.i:first-child{flex:none;width:26px;height:26px;color:var(--gold3)}
@@ -1614,6 +1629,7 @@ function renderHome(){
  $('.tag').innerHTML=esc(w.l1).replace(/\n/g,'<br>');
  $('.tag2').innerHTML=esc(w.l2).replace(/\n/g,'<br>');
  const hp=$('#heroPh');if(DATA.hero&&!/^img\/hero\.(jpg|jpeg|webp)$/.test(DATA.hero)){hp.dataset.src=DATA.hero}else{delete hp.dataset.src;delete hp.dataset.h;hp.style.backgroundImage=''}
+ {const h=$('#hloc');if(h)h.innerHTML=locBox()}
  $('#grid').innerHTML=S.map((s,i)=>`<button class="btn" style="--n:${i}" data-go="${s.id}"><span class="ic">${I(s.ic)}</span><span class="lb">${L(s.t)}</span></button>`).join('');
  $('#dnav').innerHTML=`<a href="#" data-go="">${I('home')}<span>${lang==='pt'?'Início':'Home'}</span></a>`+S.map((s,i)=>`<a href="#${s.id}" data-go="${s.id}" style="transition-delay:${80+i*40}ms">${I(s.ic)}<span>${L(s.t)}</span></a>`).join('')+`<div class="dnav-adm"><a href="#admin" data-go="admin" style="transition-delay:${80+S.length*40}ms">${I('lock')}<span>${L(T.admin)}</span></a></div>`;
  $('#dwifi').innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">${I('wifi')}<b>Wi-Fi</b></div>${L(T.wifiNet)}: <strong>${esc(DATA.wifi.ssid)}</strong><br>${L(T.wifiPass)}: <strong>${esc(DATA.wifi.pass)}</strong> <button class="cbtn" style="min-height:34px;margin-top:8px" data-copy="${esc(DATA.wifi.pass)}">${I('copy','style="width:16px;height:16px"')}${L(T.copy)}</button>`;
@@ -1833,12 +1849,13 @@ const gFirst=()=>guest&&guest.nome?String(guest.nome).trim().split(/\s+/)[0]:'';
 function saveGuest(g){guest=g;LS.set('ts-guest',JSON.stringify(g));hosp.nome=g.nome;hosp.suite=g.suite;LS.set('ts-hosp',JSON.stringify(hosp))}
 function clearGuest(){guest=null;try{localStorage.removeItem('ts-guest')}catch(_){}hosp={nome:'',suite:''};LS.set('ts-hosp',JSON.stringify(hosp))}
 function gateLogo(){const t=document.getElementById('tplLogo');return t?t.innerHTML.replace(/id="(lg\w+)"/g,'id="$1_gt"').replace(/url\(#(lg\w+)\)/g,'url(#$1_gt)'):''}
+function locBox(){const E=DATA.endereco||{},P=lang==='pt';if(!(E.maps||E.texto||E.rua))return '';return `${I('pin')}<div class="t">${E.rua?`<b>${esc(E.texto||'Tapajós Stay')}</b><span>${esc(E.rua)}</span>`:`<b>${P?'Localização':'Location'}</b><span>${esc(E.texto||'')}</span>`}</div><button class="rota" data-rota>${I('ext')}${P?'Ver rota':'Directions'}</button>`}
 function openGate(step,edit){let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';g.className='gate';document.body.appendChild(g)}
  const P=lang==='pt',G=guest||{nome:hosp.nome||'',suite:hosp.suite||'',senha:''};
  const lg=`<div class="glang">${langSw()}</div>`;
  if(step!==2){g.innerHTML=`<div class="gbg"></div><div class="gwrap">${lg}<div class="logo">${gateLogo()}</div><h2>${P?'Seja bem-vindo!':'Welcome!'}</h2><p class="gsub">${P?'Você já está hospedado no Tapajós Stay?':'Are you staying at Tapajós Stay?'}</p>
   <button class="gbtn gold" data-gate="sou">${I('key')}<span><b>${P?'Sou hóspede':'I’m a guest'}</b><small>${P?'Informe seu nome, sua suíte e a senha':'Enter your name, suite and password'}</small></span></button>
-  <button class="gbtn" data-gate="nao">${I('compass')}<span><b>${P?'Ainda não sou hóspede':'Not a guest yet'}</b><small>${P?'Conhecer o guia e Santarém':'Explore the guide and Santarém'}</small></span></button></div>`}
+  <button class="gbtn" data-gate="nao">${I('compass')}<span><b>${P?'Ainda não sou hóspede':'Not a guest yet'}</b><small>${P?'Conhecer o guia e Santarém':'Explore the guide and Santarém'}</small></span></button><div class="gfoot">${locBox()?`<div class="gloc">${locBox()}</div>`:''}${standalone()?'':`<button class="ginst" data-gate="inst">${I('dl')}${P?'Instalar o app no celular':'Install the app on your phone'}</button>`}</div></div>`}
  else{const su=DATA.suites||[];g.innerHTML=`<div class="gbg"></div><div class="gwrap">${lg}${edit?'':`<button class="gback" data-gate="voltar">${I('back')}${P?'Voltar':'Back'}</button>`}<div class="logo sm">${gateLogo()}</div><h2>${edit?(P?'Sua suíte':'Your suite'):(P?'Que bom ter você aqui!':'Glad to have you here!')}</h2><p class="gsub">${P?'Preencha uma vez só: fica salvo neste celular.':'Fill this in once: it stays saved on this phone.'}</p>
   <form class="gform" id="gForm" autocomplete="off"><label>${P?'Seu nome':'Your name'}<input id="gNome" value="${esc(G.nome)}" maxlength="60" autocomplete="given-name" required></label>
   <label>${P?'Sua suíte':'Your suite'}</label><div class="gsu">${su.map(x=>{const pt=String(x).split(/\s*[·–—-]\s*/);return `<button type="button" class="${G.suite===x?'on':''}" data-gsu="${esc(x)}"><b>${esc(pt[0])}</b><small>${esc(pt.slice(1).join(' ')||'')}</small></button>`}).join('')}</div>
@@ -1863,7 +1880,7 @@ function gateSubmit(){const P=lang==='pt',g=$('#gate'),n=$('#gNome').value.trim(
 document.addEventListener('click',e=>{const g=e.target.closest('#gate');if(!g)return;
  const su=e.target.closest('[data-gsu]');if(su){g.dataset.su=su.dataset.gsu;g.querySelectorAll('[data-gsu]').forEach(b=>b.classList.toggle('on',b===su));return}
  const a=e.target.closest('[data-gate]');if(!a)return;const k=a.dataset.gate;
- if(k==='sou')openGate(2);else if(k==='voltar')openGate(1);else if(k==='nao'||k==='fechar')closeGate();
+ if(k==='sou')openGate(2);else if(k==='voltar')openGate(1);else if(k==='nao'||k==='fechar')closeGate();else if(k==='inst')install();
  else if(k==='olho'){const i=$('#gSenha');i.type=i.type==='password'?'text':'password'}});
 document.addEventListener('submit',e=>{if(e.target.id==='gForm'){e.preventDefault();gateSubmit()}});
 const saveHosp=()=>{const n=$('#hNome'),su=$('#hSuite');if(n)hosp.nome=n.value.trim();if(su)hosp.suite=su.value;LS.set('ts-hosp',JSON.stringify(hosp))};
@@ -2098,7 +2115,7 @@ const openMenu=()=>app.classList.add('menu-open'),closeMenu=()=>app.classList.re
 
 /* ---------- diálogos ---------- */
 let sheetClose=null;
-function sheet(html){if(sheetClose){const f=sheetClose;sheetClose=null;f()}const sh=$('#sheet');sh.style.transform='';sh.scrollTop=0;sh.innerHTML=`<div class="shead"><div class="grab"></div><button class="shx" data-close aria-label="${lang==='pt'?'Fechar':'Close'}">${I('x')}</button></div>${html}`;$('#modal').classList.add('on')}
+function sheet(html){if(sheetClose){const f=sheetClose;sheetClose=null;f()}{const m=$('#modal'),gt=document.documentElement.classList.contains('gated'),to=gt?document.body:$('#app');if(m.parentElement!==to)to.appendChild(m)}const sh=$('#sheet');sh.style.transform='';sh.scrollTop=0;sh.innerHTML=`<div class="shead"><div class="grab"></div><button class="shx" data-close aria-label="${lang==='pt'?'Fechar':'Close'}">${I('x')}</button></div>${html}`;$('#modal').classList.add('on')}
 const closeSheet=()=>{$('#modal').classList.remove('on');const sh=$('#sheet');sh.style.transform='';if(sheetClose){const f=sheetClose;sheetClose=null;f()}};
 /* arrastar a janela para baixo fecha (pela alça, pelo topo ou quando o conteúdo já está no início) */
 (()=>{const sh=$('#sheet');let y0=null,dy=0,t0=0,on=false;
